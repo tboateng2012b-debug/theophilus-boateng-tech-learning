@@ -36,3 +36,5 @@ This site is for lawful education, defensive security and explicitly authorized 
 - `privacy.html`: transparency notice describing current static-site behaviour and hosting considerations.
 
 The curriculum is educational content, not a claim of live instruction, accreditation or certification. The privacy notice must be reviewed and expanded before collecting learner information or introducing accounts, payments, analytics or live AI services.
+
+- `glossary.html`: beginner-friendly explanations of cybersecurity, networking, defensive operations and AI security terms.
