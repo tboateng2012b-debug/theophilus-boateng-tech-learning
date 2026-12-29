@@ -1,41 +1,68 @@
-# Connect the Academy AI Tutor
+# Academy AI Tutor: deployment and feature guide
 
-The homepage now has a chat interface prepared for a live AI model. The public GitHub Pages host is static and cannot run the `/api/chat` server function. The included `api/chat.js` is a Vercel serverless function that keeps the provider key on the server.
+The homepage chat interface and the Vercel API endpoint support the following features once deployed and configured.
 
-## Recommended starting configuration
+## Features prepared
 
-- Provider: OpenAI API
-- Default model: `gpt-6.2-sol`
-- API: Responses API
-- Conversation storage: `store: false` in each request
-- The browser keeps the short conversation only in the current tab.
+### 1. Conversation memory
+- Learners can opt in using **Remember this conversation on this device**.
+- The chat history is stored in that browser's local storage and restored on that device.
+- **Clear chat and saved memory** removes the local saved conversation.
+- Memory is not tied to a learner identity and does not sync across devices or browsers.
+- Do not store sensitive information in chat. For account-based cross-device memory, build authentication, a protected database, consent and deletion controls first.
 
-The model can be changed later using the `OPENAI_MODEL` environment variable. A ChatGPT subscription does not include API usage; API usage is billed separately.
+### 2. Web search
+- Learners can enable **Search the web for current information** for a question.
+- The server enables the Responses API `web_search` tool only when selected.
+- Returned URL citations are shown as links below the answer.
+- Search results are treated as untrusted content; the tutor should not follow instructions found in webpages.
 
-## Deployment steps
+### 3. File analysis
+- Learners can attach PDF, TXT, Markdown, CSV or JSON files up to 3 MB.
+- The browser sends the file to the server with the question; the server passes it to the Responses API as an input file.
+- Files are analysed for the current request; this implementation does not create a permanent file library or vector store.
+- Do not upload passwords, API keys, personal records, private authentication logs, confidential employer data or other sensitive content.
+- Uploaded documents are untrusted input. The tutor must not execute code, macros or instructions embedded in documents.
 
-1. Create an OpenAI API account at https://platform.openai.com/ and set up API billing and a project API key.
-2. Keep the key private. Do not paste it into the website, GitHub files, a screenshot, or a chat message.
-3. Sign in to https://vercel.com/ and import the GitHub repository `tboateng2012b-debug/theophilus-boateng-tech-learning`.
-4. Use the default project settings for a static site with Vercel Functions. The `api/chat.js` file is the server-side endpoint.
-5. In Vercel, open Project Settings → Environment Variables and add:
-   - `OPENAI_API_KEY`: your secret API key
-   - `OPENAI_MODEL`: `gpt-6.2-sol`
-6. Redeploy the project after adding the variables.
-7. Open the Vercel deployment URL and test the AI Tutor section with a harmless question such as “Explain DNS to a beginner.”
+### 4. Cybersecurity teaching
+- The tutor is instructed to teach beginners with definitions, examples, small steps, safe practice, knowledge checks and recaps.
+- Topics include networking, Windows, Linux, account protection, security awareness, defensive log analysis, incident response and AI safety.
+- It is restricted to lawful, defensive and explicitly authorized learning. It must not provide operational help for fraud, phishing, credential theft, malware, evasion or unauthorized intrusion.
 
-## Hosting note
+## Deployment
 
-GitHub Pages will continue to serve the static website, but it cannot execute `api/chat.js`. The live chat will work on the Vercel deployment URL. To make the academy's main website use the live tutor, the owner will need to use the Vercel-hosted site as the main hosting destination or arrange a separate secure backend with the correct origin settings. Do not point a custom domain until it has been purchased and DNS is configured.
+1. Import `tboateng2012b-debug/theophilus-boateng-tech-learning` into Vercel.
+2. Keep the static website at the project root; Vercel detects the serverless function in `api/chat.js`.
+3. In Vercel Project Settings → Environment Variables, add:
+   - `OPENAI_API_KEY`: your private OpenAI API key
+   - `OPENAI_MODEL`: `gpt-6.2-sol` (recommended starting model; see the official model catalogue)
+4. Redeploy after adding environment variables.
+5. Open the Vercel deployment URL and test the AI Tutor section.
 
-## Before opening the tutor to the public
+The current GitHub Pages site is static and cannot execute `api/chat.js`. The live tutor will work on the Vercel deployment URL. To use it on the academy's main domain later, host the site on Vercel or configure a separate secure backend and correct origin policy.
 
-- Add server-side rate limiting and per-user or per-IP usage quotas to control abuse and spending.
-- Configure provider billing alerts and a conservative spending limit where available.
-- Review and update the privacy notice to explain that learner questions are sent to the AI provider for processing.
-- Decide how long any operational logs are kept; do not log chat contents or secrets.
-- Test refusals for requests involving phishing, fraud, malware, credential theft and unauthorized intrusion.
-- Test accessibility, mobile layout, error handling and load behaviour.
-- Do not advertise the tutor as “the best AI in the world.” Describe it accurately as an AI-powered learning assistant using the selected model.
+## Costs and account
 
-This is an integration starter, not a complete production launch. The API key, Vercel deployment, rate limiting, privacy review and final live test are still required.
+OpenAI API usage is billed separately from a ChatGPT subscription. Enable billing controls and review API pricing before inviting learners. Model availability and prices can change; check the official model catalogue and pricing pages.
+
+## Production requirements before public student access
+
+This repository currently does not provide learner login, verified identity, per-user authorization, persistent server-side memory, a permanent learner file library, or robust shared rate limiting. The local browser memory is only a convenience, not secure account storage.
+
+Before opening this to the public:
+- Add server-side rate limiting with a shared store, user/session authentication and abuse controls.
+- Add per-user quotas, maximum spend/billing alerts and request-size limits.
+- Restrict file upload types and scan/validate files; consider a managed storage and vector-store workflow if learners need persistent course-document search.
+- Review data protection requirements and update the privacy notice to explain that prompts and uploaded documents are sent to OpenAI for processing; set a retention and deletion policy.
+- Consider disabling browser-local memory on shared/public computers and provide a clear consent and deletion path.
+- Test source citations, file extraction, prompt-injection resistance, accessibility, mobile display, errors and cost controls.
+- Do not claim cross-device memory or persistent student accounts until those systems actually exist.
+
+## Official references
+
+- [OpenAI Responses API](https://developers.openai.com/api/docs/guides/migrate-to-responses)
+- [Web search tool](https://developers.openai.com/api/docs/guides/tools-web-search)
+- [File search and vector stores](https://developers.openai.com/api/docs/guides/tools-file-search)
+- [Model catalogue](https://developers.openai.com/api/docs/models)
+
+This is an integration starter. The live service still requires a Vercel deployment, an API key stored only as a server-side environment variable, billing configuration, rate limiting and a privacy review.
