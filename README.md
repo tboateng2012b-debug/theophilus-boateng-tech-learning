@@ -2,26 +2,30 @@
 
 A responsive static educational website for cybersecurity, ethical security testing, AI literacy and digital safety.
 
-## Live site
-The intended GitHub Pages address is: https://tboateng2012b-debug.github.io/theophilus-boateng-tech-learning/
+## Intended GitHub Pages address
+https://tboateng2012b-debug.github.io/theophilus-boateng-tech-learning/
 
-## Included
+## Included in the website
 - Responsive homepage and navigation
-- Cybersecurity course pathway outlines
+- Cybersecurity and AI course pathway outlines
 - Educational profiles for WormGPT, FraudGPT, HackGPT, Burp Suite / Burp AI, HexStrike AI, CAI, CyberSecEval, PentestGPT, AutoGPT and Kali Linux
-- Browser-only phishing, account-security and incident-response exercises
-- Static AI tutor preview (not connected to a live AI model)
-- Scholarship, corporate training and partnership information
-- Certificate verification placeholder (not connected to a certificate database)
-- GitHub Actions Pages deployment workflow
+- Browser-based phishing-awareness, account-security and incident-response exercises
+- AI tutor preview with prepared responses (not connected to a live AI model)
+- Scholarship and opportunity section
+- Corporate training and partnership section
+- Certificate verification preview (not connected to an issuing database)
+- FAQ and responsible-use guidance
 
-## Production launch items still required
-1. Add verified contact email, phone/WhatsApp and social links.
-2. Connect a secure server-side contact form if desired.
-3. Connect a live AI provider through a backend; never publish API keys in browser JavaScript.
-4. Build a real learner database, course delivery, assessments and certificate issuance/verification before advertising those services.
-5. Purchase the custom domain before configuring its DNS. The existing CNAME file references `theophilusboateng.com`; remove or update it if a different domain is chosen.
-6. Review course content, privacy notices, accessibility and applicable legal requirements before accepting learners or payments.
+## Publish
+The repository includes a GitHub Actions workflow for Pages deployment. If the site has not published automatically, open **Settings → Pages** and choose **GitHub Actions** as the build and deployment source. Check the Actions tab for the deployment result.
 
-## Responsible-use policy
-This site is for lawful education, defensive security and explicitly authorized testing only. Content about criminal AI services is limited to threat awareness and detection. Do not use the material to facilitate fraud, credential theft, unauthorized access, malware deployment or evasion.
+## Production work still needed
+1. Supply verified academy contact details and social links.
+2. Connect a live AI tutor through a secure server-side backend and an AI provider account. Never put API keys in public browser code.
+3. Build a secure learner database, course delivery, assessments and certificate issuance/verification before advertising those services.
+4. Add verified scholarship listings, complete lesson materials and instructor profiles.
+5. Purchase the custom domain before adding it to GitHub Pages and configuring Namecheap DNS.
+6. Review privacy, accessibility and applicable legal requirements before accepting learners or payments.
+
+## Responsible use
+This site is for lawful education, defensive security and explicitly authorized testing only. WormGPT and FraudGPT are discussed solely for threat awareness and detection. Do not use the material to facilitate fraud, credential theft, unauthorized access, malware deployment or evasion.
