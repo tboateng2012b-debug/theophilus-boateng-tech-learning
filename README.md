@@ -10,7 +10,7 @@ https://tboateng2012b-debug.github.io/theophilus-boateng-tech-learning/
 - Cybersecurity and AI course pathway outlines
 - Educational profiles for WormGPT, FraudGPT, HackGPT, Burp Suite / Burp AI, HexStrike AI, CAI, CyberSecEval, PentestGPT, AutoGPT and Kali Linux
 - Browser-based phishing-awareness, account-security and incident-response exercises
-- AI tutor chat interface prepared for a live OpenAI-powered backend (requires Vercel deployment and private API configuration)
+- AI tutor chat interface prepared for an OpenAI backend, with opt-in browser-local memory, optional web search with citations, PDF/text/CSV/JSON document analysis and defensive cybersecurity teaching
 - Scholarship and opportunity section
 - Corporate training and partnership section
 - Certificate verification preview (not connected to an issuing database)
@@ -21,7 +21,7 @@ The repository includes a GitHub Actions workflow for Pages deployment. If the s
 
 ## Production work still needed
 1. Supply verified academy contact details and social links.
-2. Complete the AI tutor setup in `AI_TUTOR_SETUP.md`: deploy the included `api/chat.js` serverless function on Vercel, configure `OPENAI_API_KEY` and `OPENAI_MODEL` as server-side environment variables, add rate limiting and review privacy. GitHub Pages cannot run the API function. Never put API keys in public browser code.
+2. Complete the AI tutor setup in `AI_TUTOR_SETUP.md`: deploy the included `api/chat.js` serverless function on Vercel, configure `OPENAI_API_KEY` and `OPENAI_MODEL` as server-side environment variables, add robust rate limiting and review privacy. GitHub Pages cannot run the API function. Never put API keys in public browser code.
 3. Build a secure learner database, course delivery, assessments and certificate issuance/verification before advertising those services.
 4. Add verified scholarship listings, complete lesson materials and instructor profiles.
 5. Purchase the custom domain before adding it to GitHub Pages and configuring Namecheap DNS.
