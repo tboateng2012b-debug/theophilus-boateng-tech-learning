@@ -29,3 +29,10 @@ The repository includes a GitHub Actions workflow for Pages deployment. If the s
 
 ## Responsible use
 This site is for lawful education, defensive security and explicitly authorized testing only. WormGPT and FraudGPT are discussed solely for threat awareness and detection. Do not use the material to facilitate fraud, credential theft, unauthorized access, malware deployment or evasion.
+
+
+## Additional pages
+- `courses.html`: detailed self-study curriculum for cybersecurity foundations, ethical security testing and AI/defensive security.
+- `privacy.html`: transparency notice describing current static-site behaviour and hosting considerations.
+
+The curriculum is educational content, not a claim of live instruction, accreditation or certification. The privacy notice must be reviewed and expanded before collecting learner information or introducing accounts, payments, analytics or live AI services.
