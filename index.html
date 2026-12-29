@@ -1,388 +1,64 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Theophilus Boateng Cybersecurity Academy. Learn cybersecurity, ethical hacking, AI and digital defense.">
-<title>Theophilus Boateng | Cybersecurity Academy</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Theophilus Boateng Tech Learning — practical cybersecurity, AI security and digital safety education.">
+<meta name="theme-color" content="#071426">
+<title>Theophilus Boateng Tech Learning | Cybersecurity & AI</title>
 <style>
-:root {
-  --bg:#071426;
-  --panel:#10233c;
-  --blue:#147bff;
-  --cyan:#22d3ee;
-  --white:#f4f8ff;
-  --muted:#a7b8cc;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{
-  background:var(--bg);
-  color:var(--white);
-  font-family:Arial,sans-serif;
-  line-height:1.7;
-}
-a{text-decoration:none;color:inherit}
-header{
-  position:sticky;top:0;z-index:20;
-  background:#071426ed;
-  border-bottom:1px solid #203650;
-  padding:17px 6%;
-  display:flex;align-items:center;
-  justify-content:space-between;
-}
-.logo{font-size:20px;font-weight:900;letter-spacing:1px}
-.logo span{color:var(--cyan)}
-nav{display:flex;gap:20px;align-items:center}
-nav a{font-size:12px;color:#c4d3e5}
-nav a:hover{color:var(--cyan)}
-.btn{
-  display:inline-block;padding:12px 23px;
-  border-radius:6px;background:var(--blue);
-  color:white;font-weight:bold;border:0;cursor:pointer;
-}
-.btn:hover{background:#075ac8}
-.menu{display:none;background:none;color:white;border:0;font-size:25px}
-section{padding:85px 8%}
-.hero{
-  min-height:610px;display:flex;
-  align-items:center;
-  background:
-  radial-gradient(ellipse at 85% 40%,#075a8a55,transparent 45%),
-  linear-gradient(120deg,#071426,#0b2039);
-}
-.hero-content{max-width:800px}
-.tag{color:var(--cyan);font-weight:bold;letter-spacing:3px;font-size:12px}
-h1{font-size:clamp(38px,6vw,67px);line-height:1.12;margin:22px 0}
-h1 span,.gradient{color:var(--cyan)}
-p{color:var(--muted);margin:14px 0}
-.hero-buttons{display:flex;gap:15px;flex-wrap:wrap;margin-top:28px}
-.outline{border:1px solid var(--cyan);background:transparent}
-.stats{
- display:grid;grid-template-columns:repeat(4,1fr);
- gap:18px;padding:35px 8%;background:#0b1d32;
-}
-.stat{text-align:center}
-.stat strong{display:block;font-size:32px;color:var(--cyan)}
-.stat small{color:var(--muted)}
-.heading{text-align:center;margin-bottom:45px}
-.heading h2{font-size:clamp(27px,4vw,40px);margin:10px}
-.grid{
- display:grid;grid-template-columns:repeat(3,1fr);
- gap:22px;
-}
-.card{
- background:var(--panel);padding:27px;
- border:1px solid #1d3857;border-radius:12px;
- transition:.3s;
-}
-.card:hover{transform:translateY(-6px);border-color:var(--cyan)}
-.card .icon{font-size:30px;margin-bottom:15px}
-.card h3{margin-bottom:10px}
-.card p{font-size:14px}
-.card a{color:var(--cyan);font-weight:bold;font-size:13px}
-.dark-section{background:#0b1d32}
-.split{
- display:grid;grid-template-columns:1fr 1fr;
- gap:50px;align-items:center;
-}
-.feature-box{
- padding:30px;background:#102b45;
- border-radius:14px;border:1px solid #254563;
-}
-.feature-box strong{color:var(--cyan);font-size:35px}
-.list{list-style:none;margin-top:20px}
-.list li{margin:12px 0;color:#c3d3e4}
-.list li:before{content:"✓ ";color:var(--cyan);font-weight:bold}
-.activity{margin-top:15px;padding:15px;background:#071426;border-radius:8px}
-.activity span{color:var(--cyan)}
-.quote{font-style:italic}
-.faq-item{
- border-bottom:1px solid #29405b;padding:18px 0;
-}
-.faq-question{
- width:100%;background:none;border:0;color:white;
- text-align:left;font-size:16px;font-weight:bold;
- cursor:pointer;display:flex;justify-content:space-between;
-}
-.faq-answer{display:none;padding-top:12px;color:var(--muted)}
-.faq-item.open .faq-answer{display:block}
-.contact-form{max-width:650px;margin:auto}
-input,textarea{
- width:100%;padding:15px;margin:9px 0;
- background:#10233c;border:1px solid #29435e;
- border-radius:7px;color:white;font:inherit;
-}
-textarea{min-height:140px}
-footer{padding:55px 8%;background:#040d19}
-.footer-grid{
- display:grid;grid-template-columns:2fr 1fr 1fr;
- gap:35px;
-}
-footer a{display:block;color:var(--muted);margin:7px 0}
-footer a:hover{color:var(--cyan)}
-.copyright{
- border-top:1px solid #26374c;
- margin-top:35px;padding-top:20px;
- color:#8295ab;font-size:13px;
-}
-@media(max-width:900px){
- nav{display:none;position:absolute;top:70px;left:0;
- width:100%;background:#071426;padding:25px;
- flex-direction:column}
- nav.show{display:flex}
- .menu{display:block}
- .grid{grid-template-columns:repeat(2,1fr)}
- .stats{grid-template-columns:repeat(2,1fr)}
- .split{grid-template-columns:1fr}
-}
-@media(max-width:550px){
- .grid{grid-template-columns:1fr}
- .footer-grid{grid-template-columns:1fr}
- section{padding:65px 6%}
-}
+:root{--bg:#071426;--panel:#10243d;--panel2:#0b1c30;--cyan:#35d9ed;--blue:#267cff;--text:#f3f7ff;--muted:#afc0d4;--line:#24405e}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,Segoe UI,sans-serif}a{color:inherit;text-decoration:none}header{position:sticky;top:0;z-index:9;background:#061326ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:13px 5%;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:900;letter-spacing:.04em}.brand span{color:var(--cyan)}nav{display:flex;gap:17px;align-items:center}nav a{font-size:.86rem;color:var(--muted)}nav a:hover{color:var(--cyan)}.menu{display:none;background:none;border:0;color:white;font-size:1.5rem}.btn{display:inline-block;border:0;border-radius:8px;padding:11px 18px;background:var(--blue);color:white;font-weight:750;cursor:pointer}.btn.alt{background:transparent;border:1px solid var(--cyan)}.hero{padding:100px 8% 85px;background:radial-gradient(ellipse at 85% 20%,#075a8a66,transparent 38%),linear-gradient(120deg,#071426,#0b2441)}.hero-inner{max-width:850px}.eyebrow{color:var(--cyan);font-size:.78rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}h1{font-size:clamp(2.5rem,6vw,4.8rem);line-height:1.07;margin:.5em 0}h1 span,.cyan{color:var(--cyan)}h2{font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.2;margin:.25em 0 .5em}h3{margin:.25em 0 .5em}p{color:var(--muted)}section{padding:76px 7%}.dark{background:var(--panel2)}.center{text-align:center;max-width:800px;margin:0 auto 36px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:23px}.card:hover{border-color:var(--cyan)}.card p{font-size:.94rem}.pill{display:inline-block;border:1px solid #2e5a78;border-radius:50px;padding:3px 9px;color:#bdefff;font-size:.72rem;margin:4px 3px 4px 0}.split{display:grid;grid-template-columns:1.1fr .9fr;gap:35px;align-items:center}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px}.ticks{padding-left:1.2rem;color:var(--muted)}.ticks li{margin:.5em 0}.tool-card{min-height:220px}.tool-card a,.textlink{color:var(--cyan);font-weight:700}.notice{border-left:3px solid var(--cyan);background:#0d2b43;padding:15px 18px;border-radius:0 9px 9px 0;color:#d6e8f7;margin:18px 0}.demo{width:100%;padding:12px;border-radius:8px;border:1px solid #36536f;background:#071426;color:white;font:inherit;margin:6px 0}.result{min-height:48px;background:#071426;border:1px solid var(--line);border-radius:8px;padding:12px;color:#d9e8f7;white-space:pre-wrap}.faq{border-bottom:1px solid var(--line);padding:16px 0}.faq button{width:100%;background:none;border:0;color:white;text-align:left;font:700 1rem inherit;cursor:pointer}.answer{display:none}.faq.open .answer{display:block}footer{padding:45px 7%;background:#040d19;border-top:1px solid var(--line)}.foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}.small{font-size:.82rem;color:#91a7be}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.anchor{scroll-margin-top:90px}
+@media(max-width:900px){nav{display:none;position:absolute;top:60px;left:0;right:0;background:#061326;flex-direction:column;padding:20px}nav.show{display:flex}.menu{display:block}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:1fr}}
+@media(max-width:580px){.grid{grid-template-columns:1fr}section{padding:58px 6%}.hero{padding:76px 6%}}
 </style>
 </head>
 <body>
-
-<header>
- <a class="logo" href="#">THEOPHILUS <span>BOATENG.</span></a>
- <button class="menu" onclick="toggleMenu()">☰</button>
- <nav id="navigation">
-  <a href="#home">HOME</a>
-  <a href="#courses">COURSES</a>
-  <a href="#academy">ACADEMY</a>
-  <a href="#scholarships">SCHOLARSHIPS</a>
-  <a href="#about">ABOUT</a>
-  <a href="#partners">PARTNERS</a>
-  <a href="#contact">CONTACT</a>
-  <a class="btn" href="#contact">GET STARTED</a>
- </nav>
-</header>
-
-<section class="hero" id="home">
- <div class="hero-content">
-  <div class="tag">WELCOME TO THE FUTURE OF CYBERSECURITY</div>
-  <h1>EMPOWERING THE NEXT GENERATION OF <span>CYBER DEFENDERS.</span></h1>
-  <p>Master cybersecurity, ethical hacking, artificial intelligence and digital protection through practical learning, expert guidance and career-focused training.</p>
-  <div class="hero-buttons">
-   <a class="btn" href="#courses">EXPLORE COURSES →</a>
-   <a class="btn outline" href="#about">DISCOVER MORE</a>
-  </div>
- </div>
-</section>
-
-<div class="stats">
- <div class="stat"><strong>50+</strong><small>Expert Courses</small></div>
- <div class="stat"><strong>100+</strong><small>Lab Scenarios</small></div>
- <div class="stat"><strong>24/7</strong><small>Learning Support</small></div>
- <div class="stat"><strong>20+</strong><small>Certifications</small></div>
-</div>
-
-<section id="about">
- <div class="split">
-  <div>
-   <div class="tag">ABOUT THE FOUNDER</div>
-   <h2>THEOPHILUS BOATENG</h2>
-   <h3 class="gradient">Building a Safer Digital Future</h3>
-   <p>Welcome to my cybersecurity learning platform. My vision is to empower individuals, students and organizations with the knowledge and practical skills needed to navigate today's digital world safely.</p>
-   <p>Through cybersecurity education, ethical hacking awareness, technology innovation and professional development, we aim to prepare the next generation of digital defenders.</p>
-   <a href="#contact" class="btn">CONNECT WITH ME</a>
-  </div>
-  <div class="feature-box">
-   <div class="tag">OUR MISSION</div>
-   <h2>Learn. Practice. <span class="gradient">Protect.</span></h2>
-   <p>Making cybersecurity education accessible, practical and career-focused.</p>
-   <ul class="list">
-    <li>Practical cybersecurity education</li>
-    <li>Ethical hacking awareness</li>
-    <li>Digital safety and protection</li>
-    <li>AI and technology innovation</li>
-    <li>Career development opportunities</li>
-   </ul>
-  </div>
- </div>
-</section>
-
-<section class="dark-section" id="courses">
- <div class="heading">
-  <div class="tag">LEARN AND GROW</div>
-  <h2>OUR EXPERT <span class="gradient">COURSES</span></h2>
-  <p>Develop valuable skills through structured learning pathways.</p>
- </div>
- <div class="grid">
-  <div class="card"><div class="icon">🛡️</div><h3>Cybersecurity Fundamentals</h3><p>Understand digital security, threats, vulnerabilities and defensive strategies.</p><a href="#contact">Learn More →</a></div>
-  <div class="card"><div class="icon">💻</div><h3>Ethical Hacking</h3><p>Learn authorized security testing and responsible vulnerability assessment.</p><a href="#contact">Learn More →</a></div>
-  <div class="card"><div class="icon">🌐</div><h3>Network Security</h3><p>Explore network protection, monitoring and secure infrastructure.</p><a href="#contact">Learn More →</a></div>
-  <div class="card"><div class="icon">☁️</div><h3>Cloud Security</h3><p>Understand cloud environments, identity management and security controls.</p><a href="#contact">Learn More →</a></div>
-  <div class="card"><div class="icon">🤖</div><h3>Artificial Intelligence</h3><p>Discover AI, machine learning and responsible AI applications.</p><a href="#contact">Learn More →</a></div>
-  <div class="card"><div class="icon">🔍</div><h3>Digital Forensics</h3><p>Learn digital evidence principles and incident investigation fundamentals.</p><a href="#contact">Learn More →</a></div>
- </div>
-</section>
-
-<section id="academy">
- <div class="heading">
-  <div class="tag">THE LEARNING EXPERIENCE</div>
-  <h2>CYBERSECURITY <span class="gradient">ACADEMY</span></h2>
-  <p>A learning environment designed to build confidence and practical skills.</p>
- </div>
- <div class="grid">
-  <div class="card"><div class="icon">🧪</div><h3>Virtual Labs</h3><p>Practice security concepts in safe, authorized learning environments.</p></div>
-  <div class="card"><div class="icon">🧠</div><h3>AI Learning Assistant</h3><p>Get learning guidance and explanations whenever you need them.</p></div>
-  <div class="card"><div class="icon">🏆</div><h3>CTF Challenges</h3><p>Build problem-solving skills through educational security challenges.</p></div>
-  <div class="card"><div class="icon">📜</div><h3>Certification Preparation</h3><p>Prepare for recognized professional cybersecurity certifications.</p></div>
-  <div class="card"><div class="icon">👨‍💻</div><h3>Career Development</h3><p>Develop your CV, interview skills and professional portfolio.</p></div>
-  <div class="card"><div class="icon">👥</div><h3>Expert Mentorship</h3><p>Learn from experienced technology and cybersecurity professionals.</p></div>
- </div>
-</section>
-
-<section class="dark-section" id="scholarships">
- <div class="split">
-  <div>
-   <div class="tag">OPPORTUNITIES FOR EVERYONE</div>
-   <h2>YOUR FUTURE STARTS WITH <span class="gradient">OPPORTUNITY.</span></h2>
-   <p>We believe financial limitations should not prevent talented people from accessing technology education.</p>
-   <p>Explore potential scholarships, internships and training opportunities.</p>
-   <a class="btn" href="#contact">ENQUIRE NOW</a>
-  </div>
-  <div class="feature-box">
-   <h3>Opportunities</h3>
-   <ul class="list">
-    <li>Cybersecurity scholarships</li>
-    <li>Technology internships</li>
-    <li>Student mentorship</li>
-    <li>Professional development</li>
-    <li>Industry collaboration</li>
-   </ul>
-  </div>
- </div>
-</section>
-
-<section id="partners">
- <div class="heading">
-  <div class="tag">GROWING TOGETHER</div>
-  <h2>PARTNERS & <span class="gradient">CORPORATE TRAINING</span></h2>
-  <p>Building stronger cybersecurity capabilities through education and collaboration.</p>
- </div>
- <div class="grid">
-  <div class="card"><div class="icon">🏢</div><h3>Corporate Training</h3><p>Customized cybersecurity awareness and workforce development programs.</p></div>
-  <div class="card"><div class="icon">🤝</div><h3>Partnerships</h3><p>Working with educational institutions and technology organizations.</p></div>
-  <div class="card"><div class="icon">🎓</div><h3>Academic Collaboration</h3><p>Supporting students and institutions through technology education.</p></div>
- </div>
-</section>
-
-<section class="dark-section">
- <div class="heading">
-  <div class="tag">OUR COMMITMENT</div>
-  <h2>BUILDING TOMORROW'S <span class="gradient">DIGITAL DEFENDERS</span></h2>
- </div>
- <div class="grid">
-  <div class="card"><h3>Practical Learning</h3><p>We believe real understanding comes through practice and application.</p></div>
-  <div class="card"><h3>Innovation</h3><p>We embrace emerging technologies and responsible innovation.</p></div>
-  <div class="card"><h3>Digital Responsibility</h3><p>We encourage ethical conduct and responsible technology use.</p></div>
- </div>
-</section>
-
-<section>
- <div class="heading">
-  <div class="tag">COMMON QUESTIONS</div>
-  <h2>FREQUENTLY ASKED <span class="gradient">QUESTIONS</span></h2>
- </div>
- <div style="max-width:800px;margin:auto">
-  <div class="faq-item">
-   <button class="faq-question" onclick="faq(this)">01. What can I learn here? <span>+</span></button>
-   <div class="faq-answer">You can explore cybersecurity, ethical hacking, network security, cloud security, AI and digital forensics.</div>
-  </div>
-  <div class="faq-item">
-   <button class="faq-question" onclick="faq(this)">02. Can beginners join? <span>+</span></button>
-   <div class="faq-answer">Yes. Learning pathways can start with foundational concepts before progressing to advanced topics.</div>
-  </div>
-  <div class="faq-item">
-   <button class="faq-question" onclick="faq(this)">03. Are there internships? <span>+</span></button>
-   <div class="faq-answer">Contact us to enquire about available internship and professional development opportunities.</div>
-  </div>
-  <div class="faq-item">
-   <button class="faq-question" onclick="faq(this)">04. Can organizations receive training? <span>+</span></button>
-   <div class="faq-answer">Yes. Organizations can enquire about customized cybersecurity awareness and workforce training.</div>
-  </div>
-  <div class="faq-item">
-   <button class="faq-question" onclick="faq(this)">05. How do I get started? <span>+</span></button>
-   <div class="faq-answer">Send a message using our contact form to discuss your learning goals.</div>
-  </div>
- </div>
-</section>
-
-<section class="dark-section" id="contact">
- <div class="heading">
-  <div class="tag">LET'S CONNECT</div>
-  <h2>START YOUR <span class="gradient">CYBERSECURITY JOURNEY</span></h2>
-  <p>Have a question, training request or partnership idea? Send us a message.</p>
- </div>
- <form class="contact-form" onsubmit="sendMessage(event)">
-  <input id="name" placeholder="Your full name" required>
-  <input id="email" type="email" placeholder="Your email address" required>
-  <input id="phone" type="tel" placeholder="Your phone number">
-  <textarea id="message" placeholder="How can we help you?" required></textarea>
-  <button class="btn" type="submit">SEND MESSAGE →</button>
- </form>
-</section>
-
-<footer>
- <div class="footer-grid">
-  <div>
-   <div class="logo">THEOPHILUS <span>BOATENG.</span></div>
-   <p>Empowering the next generation of cyber defenders through cybersecurity education, innovation and digital responsibility.</p>
-  </div>
-  <div>
-   <h3>Explore</h3>
-   <a href="#home">Home</a>
-   <a href="#courses">Courses</a>
-   <a href="#academy">Academy</a>
-   <a href="#scholarships">Scholarships</a>
-  </div>
-  <div>
-   <h3>Connect</h3>
-   <a href="#contact">Contact Us</a>
-   <a href="#partners">Partnerships</a>
-   <a href="#about">About Us</a>
-  </div>
- </div>
- <div class="copyright">
-  © 2026 Theophilus Boateng. All rights reserved.
- </div>
-</footer>
-
+<header><a class="brand" href="#home">THEOPHILUS <span>BOATENG</span></a><button class="menu" aria-label="Open menu" onclick="document.querySelector('nav').classList.toggle('show')">☰</button><nav><a href="#courses">Courses</a><a href="#ai-tools">AI & Security Tools</a><a href="#labs">Labs</a><a href="#tutor">AI Tutor</a><a href="#scholarships">Scholarships</a><a href="#about">About</a><a href="#contact" class="btn">Get in touch</a></nav></header>
+<main>
+<section class="hero anchor" id="home"><div class="hero-inner"><div class="eyebrow">Learn • Build • Defend</div><h1>Build the skills to protect our <span>digital future.</span></h1><p>Welcome to Theophilus Boateng Tech Learning: a practical learning hub for cybersecurity, ethical security testing, artificial intelligence and digital safety. Start with the fundamentals and grow through guided projects and safe labs.</p><div class="actions"><a class="btn" href="#courses">Explore learning paths</a><a class="btn alt" href="#labs">Try a learning lab</a></div></div></section>
+<section class="dark"><div class="grid"><div class="card"><div class="eyebrow">01 / Learn</div><h3>Structured pathways</h3><p>Clear topics from beginner foundations to specialist skills.</p></div><div class="card"><div class="eyebrow">02 / Practice</div><h3>Safe simulations</h3><p>Scenario-based exercises designed for authorized environments.</p></div><div class="card"><div class="eyebrow">03 / Grow</div><h3>Career readiness</h3><p>Build a portfolio, prepare for certifications and develop professional habits.</p></div></div></section>
+<section id="about" class="anchor"><div class="split"><div><div class="eyebrow">About the platform</div><h2>Technology education with responsibility at its core.</h2><p>Theophilus Boateng Tech Learning is designed to make cybersecurity and AI education approachable, practical and ethical. The goal is to help learners understand risks, strengthen systems and make safer decisions online.</p><p>Whether you are a student, career changer, professional or organization, use this site as a starting point for continuous learning.</p></div><div class="panel"><h3 class="cyan">Our learning principles</h3><ul class="ticks"><li>Permission first: test only systems you own or are authorized to assess.</li><li>Defence first: understand how to prevent, detect and respond to threats.</li><li>Evidence based: verify claims and document your work.</li><li>Responsible AI: protect privacy and check AI-generated output.</li><li>Accessible learning: explain concepts clearly and build confidence step by step.</li></ul></div></div></section>
+<section id="courses" class="dark anchor"><div class="center"><div class="eyebrow">Learning pathways</div><h2>Explore our courses</h2><p>Use these outlines as a study roadmap. Course lessons, instructor sessions and assessments can be added as the academy grows.</p></div><div class="grid">
+<div class="card"><span class="pill">Beginner</span><h3>Cybersecurity foundations</h3><p>Security principles, CIA triad, common threats, risk, passwords, MFA and safe browsing.</p></div>
+<div class="card"><span class="pill">Beginner → Intermediate</span><h3>Networking & system security</h3><p>TCP/IP, DNS, firewalls, Linux basics, Windows hardening, logs and endpoint protection.</p></div>
+<div class="card"><span class="pill">Intermediate</span><h3>Ethical hacking & web security</h3><p>Rules of engagement, OWASP Top 10, secure testing methodology and responsible reporting.</p></div>
+<div class="card"><span class="pill">Intermediate</span><h3>Cloud & identity security</h3><p>Shared responsibility, IAM, least privilege, cloud logging, backups and configuration reviews.</p></div>
+<div class="card"><span class="pill">Intermediate</span><h3>Digital forensics & incident response</h3><p>Evidence handling, timelines, log review, containment, recovery and post-incident learning.</p></div>
+<div class="card"><span class="pill">All levels</span><h3>AI literacy & AI security</h3><p>How AI systems work, prompt safety, data privacy, model risks and AI-assisted defence.</p></div>
+</div></section>
+<section id="ai-tools" class="anchor"><div class="center"><div class="eyebrow">AI and cybersecurity toolkit</div><h2>Understand the tools shaping security</h2><p>These are educational profiles—not hosted integrations or promises of access. Availability, licensing and capabilities can change; verify official documentation before using any tool.</p></div><div class="grid">
+<div class="card tool-card"><span class="pill">Threat awareness</span><h3>WormGPT</h3><p>Study the criminal-AI threat concept, phishing risks and indicators defenders can use to identify suspicious messages. No operational access or attack instructions.</p></div>
+<div class="card tool-card"><span class="pill">Threat awareness</span><h3>FraudGPT</h3><p>Explore AI-enabled fraud narratives, social-engineering patterns, detection signals and user-protection controls.</p></div>
+<div class="card tool-card"><span class="pill">Security research</span><h3>HackGPT</h3><p>Discuss AI-assisted security research and the importance of authorization, validation and safe testing boundaries.</p></div>
+<div class="card tool-card"><span class="pill">Web security</span><h3>Burp Suite / Burp AI</h3><p>Learn HTTP inspection, proxy workflows, web application testing and how AI assistance can support analysis in approved labs.</p></div>
+<div class="card tool-card"><span class="pill">Security automation</span><h3>HexStrike AI</h3><p>Study agentic security workflow concepts, tool orchestration, oversight and safeguards for authorized assessments.</p></div>
+<div class="card tool-card"><span class="pill">AI security</span><h3>CAI</h3><p>Explore AI-assisted security workflows, agent permissions, human review and safe evaluation practices. Confirm the exact project/version you intend to study.</p></div>
+<div class="card tool-card"><span class="pill">Evaluation</span><h3>CyberSecEval</h3><p>Learn how cybersecurity-focused AI evaluations measure model behaviour, risks and safety boundaries.</p></div>
+<div class="card tool-card"><span class="pill">Pentest learning</span><h3>PentestGPT</h3><p>Understand how language models can assist authorized penetration-testing study, note-taking and reasoning—with human verification.</p></div>
+<div class="card tool-card"><span class="pill">Automation</span><h3>AutoGPT</h3><p>Learn autonomous-agent concepts, task planning, tool permissions, sandboxing and monitoring.</p></div>
+<div class="card tool-card"><span class="pill">Defensive platform</span><h3>Kali Linux</h3><p>Explore a security-testing Linux distribution, command-line foundations and controlled lab use.</p></div>
+<div class="card tool-card"><span class="pill">Defensive essentials</span><h3>Wireshark & SIEM</h3><p>Practice traffic interpretation, log correlation, alert triage and incident investigation with sample data.</p></div>
+<div class="card tool-card"><span class="pill">Secure development</span><h3>OWASP resources</h3><p>Study common application weaknesses, secure coding practices and defensive verification.</p></div>
+</div><div class="notice"><strong>Safety boundary:</strong> This academy teaches ethical, authorized cybersecurity. Do not use tools to access accounts, devices or networks without permission, steal information, evade detection or commit fraud.</div></section>
+<section id="labs" class="dark anchor"><div class="center"><div class="eyebrow">Practice zone</div><h2>Safe learning labs</h2><p>Short, browser-based knowledge exercises. These are learning simulations, not real scans or penetration tests.</p></div><div class="grid">
+<div class="card"><span class="pill">Awareness exercise</span><h3>Spot the phishing clues</h3><p>A message says your account will close today and asks you to verify your password through an unfamiliar link. What is the safest first action?</p><select class="demo" id="phish"><option value="">Choose an answer</option><option value="a">Click the link quickly</option><option value="b">Do not click; verify through the official website or known support channel</option><option value="c">Reply with your password</option></select><button class="btn" onclick="checkPhish()">Check answer</button><div class="result" id="phishResult" aria-live="polite">Your feedback will appear here.</div></div>
+<div class="card"><span class="pill">Defensive checklist</span><h3>Secure an account</h3><p>Mark the protections you would enable for an important account.</p><label><input type="checkbox" class="securityCheck"> Unique password from a password manager</label><br><label><input type="checkbox" class="securityCheck"> Multi-factor authentication</label><br><label><input type="checkbox" class="securityCheck"> Recovery options reviewed</label><br><label><input type="checkbox" class="securityCheck"> Login alerts enabled</label><button class="btn" onclick="checkSecurity()">Review my checklist</button><div class="result" id="securityResult">Tick the controls you have enabled.</div></div>
+<div class="card"><span class="pill">Incident response</span><h3>First response decision</h3><p>A staff member reports a suspicious attachment was opened. What should happen first?</p><select class="demo" id="incident"><option value="">Choose an answer</option><option value="a">Delete all logs</option><option value="b">Follow the incident plan, report promptly and isolate the affected device as instructed</option><option value="c">Forward the attachment to colleagues</option></select><button class="btn" onclick="checkIncident()">Check answer</button><div class="result" id="incidentResult">Your feedback will appear here.</div></div>
+</div></section>
+<section id="tutor" class="anchor"><div class="split"><div><div class="eyebrow">Study companion</div><h2>AI tutor preview</h2><p>Ask a basic cybersecurity learning question. This lightweight on-page demo returns prepared guidance; it is not connected to a live AI model and does not send your text anywhere.</p><div class="notice">For a real AI tutor, a secure backend and an AI provider connection are required. Never put secret API keys in public website code.</div></div><div class="panel"><label for="question">Your learning question</label><textarea class="demo" id="question" rows="4" placeholder="What is multi-factor authentication?"></textarea><button class="btn" onclick="tutor()">Ask the study helper</button><div class="result" id="tutorResult" aria-live="polite">A short learning explanation will appear here.</div></div></div></section>
+<section class="dark" id="scholarships"><div class="split"><div><div class="eyebrow">Access and opportunity</div><h2>Scholarships & student opportunities</h2><p>We aim to highlight scholarships, mentorship, internships and training opportunities in technology and cybersecurity.</p><p class="small">No scholarship is currently being advertised as open or guaranteed on this page. Confirm eligibility, deadlines and application details with the official provider before applying.</p><a class="btn alt" href="#contact">Enquire about opportunities</a></div><div class="panel"><h3 class="cyan">Opportunity areas</h3><ul class="ticks"><li>Cybersecurity and technology scholarships</li><li>Student mentorship and career guidance</li><li>Internship and project experience</li><li>Professional certification preparation</li><li>Community learning initiatives</li></ul></div></div></section>
+<section id="corporate"><div class="center"><div class="eyebrow">For organizations</div><h2>Corporate training & partnerships</h2><p>Build practical cyber resilience through awareness sessions, secure-workplace training and tailored learning programmes.</p></div><div class="grid"><div class="card"><h3>Security awareness</h3><p>Phishing recognition, account protection, data handling and incident reporting.</p></div><div class="card"><h3>Technical upskilling</h3><p>Foundational networking, secure configuration, cloud awareness and defensive monitoring.</p></div><div class="card"><h3>Education partnerships</h3><p>Explore workshops, student programmes and curriculum collaboration.</p></div></div></section>
+<section class="dark" id="certificates"><div class="center"><div class="eyebrow">Achievement</div><h2>Certificates & verification</h2><p>Certificate issuance is not yet connected to a learner database. This section is a placeholder until an authorized issuing process and verification service are implemented.</p></div><div class="panel" style="max-width:650px;margin:auto"><label for="cert">Certificate reference (demo only)</label><input class="demo" id="cert" placeholder="Enter reference"><button class="btn" onclick="document.getElementById('certResult').textContent='Demo only: no certificate records are connected. Please contact the academy to verify an issued certificate.'">Check reference</button><div class="result" id="certResult">No verification has been performed.</div></div></section>
+<section id="contact" class="anchor"><div class="center"><div class="eyebrow">Connect</div><h2>Start your learning journey</h2><p>For course enquiries, corporate training or partnerships, contact the academy using your preferred channel. Contact details can be added here once supplied.</p></div><div class="panel" style="max-width:680px;margin:auto"><h3>Contact details to publish</h3><p>Founder / academy contact email: <strong class="cyan">Not yet provided</strong></p><p>Phone / WhatsApp: <strong class="cyan">Not yet provided</strong></p><p>Social and professional links: <strong class="cyan">Not yet provided</strong></p><p class="small">These details are intentionally not invented. Add verified contact information before promoting this website publicly.</p></div></section>
+<section class="dark"><div class="center"><div class="eyebrow">FAQ</div><h2>Frequently asked questions</h2></div><div style="max-width:800px;margin:auto"><div class="faq"><button onclick="faq(this)">Can beginners use this platform?　＋</button><div class="answer"><p>Yes. Start with cybersecurity foundations and progress at your own pace.</p></div></div><div class="faq"><button onclick="faq(this)">Are the labs real security tests?　＋</button><div class="answer"><p>No. The exercises on this page are browser-based educational simulations only.</p></div></div><div class="faq"><button onclick="faq(this)">Does the AI tutor use a live AI model?　＋</button><div class="answer"><p>No. The current tutor preview uses prepared responses. A secure server-side integration is needed for a live AI tutor.</p></div></div><div class="faq"><button onclick="faq(this)">Can I receive a certificate?　＋</button><div class="answer"><p>Certificate issuing and verification are not yet connected. Do not treat this demo as proof of completion or accreditation.</p></div></div><div class="faq"><button onclick="faq(this)">Can my organization request training?　＋</button><div class="answer"><p>Yes. Use the contact details once they are published to discuss training requirements and scheduling.</p></div></div></div></section>
+</main>
+<footer><div class="foot"><div><a class="brand" href="#home">THEOPHILUS <span>BOATENG</span></a><p class="small">Cybersecurity • AI • Digital safety education</p></div><div><a href="#courses">Courses</a><a href="#ai-tools">AI & security tools</a><a href="#labs">Labs</a><a href="#scholarships">Opportunities</a></div><div><a href="#about">About</a><a href="#corporate">Corporate training</a><a href="#contact">Contact</a></div></div><p class="small">© <span id="year"></span> Theophilus Boateng Tech Learning. Educational content only. All rights reserved.</p></footer>
 <script>
-function toggleMenu(){
- document.getElementById('navigation').classList.toggle('show');
-}
-document.querySelectorAll('nav a').forEach(link=>{
- link.addEventListener('click',()=>{
-  document.getElementById('navigation').classList.remove('show');
- });
-});
-function faq(button){
- const item=button.parentElement;
- item.classList.toggle('open');
- button.querySelector('span').textContent=
- item.classList.contains('open')?'−':'+';
-}
-function sendMessage(event){
- event.preventDefault();
- const name=document.getElementById('name').value;
- const email=document.getElementById('email').value;
- const phone=document.getElementById('phone').value;
- const message=document.getElementById('message').value;
- const subject=encodeURIComponent('Website enquiry from '+name);
- const body=encodeURIComponent(
- 'Name: '+name+'\nEmail: '+email+
- '\nPhone: '+phone+'\n\nMessage:\n'+message
- );
- // Replace this address with your real contact email.
- window.location.href=
- 'mailto:YOUR_EMAIL@example.com?subject='+subject+'&body='+body;
-}
+document.getElementById('year').textContent=new Date().getFullYear();
+document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>document.querySelector('nav').classList.remove('show')));
+function faq(b){b.parentElement.classList.toggle('open')}
+function checkPhish(){let v=document.getElementById('phish').value;document.getElementById('phishResult').textContent=v==='b'?'Correct. Avoid the link and verify using a trusted channel you navigate to yourself.':'Not quite. Do not click or reply. Verify the alert independently using the official website or a known support channel.'}
+function checkIncident(){let v=document.getElementById('incident').value;document.getElementById('incidentResult').textContent=v==='b'?'Correct. Follow the organization incident-response plan, report immediately and preserve evidence.':'Review the incident plan. Avoid spreading the attachment or destroying evidence; report and contain the incident using approved procedures.'}
+function checkSecurity(){let n=[...document.querySelectorAll('.securityCheck')].filter(x=>x.checked).length;document.getElementById('securityResult').textContent='You selected '+n+' of 4 recommended controls. Aim to enable all four where available.'}
+function tutor(){let q=document.getElementById('question').value.toLowerCase();let out='Try breaking the topic into: what it is, why it matters, a real-world example and one defensive best practice. This is a static demo, not a live AI response.';if(q.includes('mfa')||q.includes('multi-factor'))out='Multi-factor authentication (MFA) requires two or more different proof types, such as a password plus an authenticator-app approval. It reduces account-takeover risk if a password is stolen. Prefer phishing-resistant passkeys or security keys where supported.';else if(q.includes('phish'))out='Phishing is a deceptive message designed to make someone reveal information, send money or open a harmful attachment. Check the sender and context, avoid unexpected links, and verify requests through a separate trusted channel.';else if(q.includes('firewall'))out='A firewall controls network traffic using rules. It can reduce exposure by allowing only required connections. Keep rules minimal, review logs and update configurations.';else if(q.includes('kali'))out='Kali Linux is a security-focused Linux distribution used in authorized testing and education. Learn Linux basics first and use it only in systems and labs where you have explicit permission.';else if(q.includes('wormgpt')||q.includes('fraudgpt'))out='These names are associated with discussions of criminal misuse of generative AI. Study them from a defensive perspective: recognize AI-assisted scams, verify unusual requests, report suspicious messages and protect accounts.';document.getElementById('tutorResult').textContent=out}
 </script>
-</body>
-</html>
+</body></html>
