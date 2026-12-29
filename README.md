@@ -10,7 +10,7 @@ https://tboateng2012b-debug.github.io/theophilus-boateng-tech-learning/
 - Cybersecurity and AI course pathway outlines
 - Educational profiles for WormGPT, FraudGPT, HackGPT, Burp Suite / Burp AI, HexStrike AI, CAI, CyberSecEval, PentestGPT, AutoGPT and Kali Linux
 - Browser-based phishing-awareness, account-security and incident-response exercises
-- AI tutor preview with prepared responses (not connected to a live AI model)
+- AI tutor chat interface prepared for a live OpenAI-powered backend (requires Vercel deployment and private API configuration)
 - Scholarship and opportunity section
 - Corporate training and partnership section
 - Certificate verification preview (not connected to an issuing database)
@@ -21,7 +21,7 @@ The repository includes a GitHub Actions workflow for Pages deployment. If the s
 
 ## Production work still needed
 1. Supply verified academy contact details and social links.
-2. Connect a live AI tutor through a secure server-side backend and an AI provider account. Never put API keys in public browser code.
+2. Complete the AI tutor setup in `AI_TUTOR_SETUP.md`: deploy the included `api/chat.js` serverless function on Vercel, configure `OPENAI_API_KEY` and `OPENAI_MODEL` as server-side environment variables, add rate limiting and review privacy. GitHub Pages cannot run the API function. Never put API keys in public browser code.
 3. Build a secure learner database, course delivery, assessments and certificate issuance/verification before advertising those services.
 4. Add verified scholarship listings, complete lesson materials and instructor profiles.
 5. Purchase the custom domain before adding it to GitHub Pages and configuring Namecheap DNS.
@@ -38,3 +38,9 @@ This site is for lawful education, defensive security and explicitly authorized 
 The curriculum is educational content, not a claim of live instruction, accreditation or certification. The privacy notice must be reviewed and expanded before collecting learner information or introducing accounts, payments, analytics or live AI services.
 
 - `glossary.html`: beginner-friendly explanations of cybersecurity, networking, defensive operations and AI security terms.
+
+
+## AI tutor integration
+- `api/chat.js`: secure server-side OpenAI Responses API endpoint; reads the API key only from environment variables, validates request size, and sets `store: false`.
+- `AI_TUTOR_SETUP.md`: deployment, configuration, privacy and production-readiness instructions.
+- The live AI tutor is **not active on GitHub Pages** until the backend is deployed and configured. API usage is billed separately from a ChatGPT subscription.
