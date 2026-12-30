@@ -44,3 +44,8 @@ The curriculum is educational content, not a claim of live instruction, accredit
 - `api/chat.js`: secure server-side OpenAI Responses API endpoint; reads the API key only from environment variables, validates request size, and sets `store: false`.
 - `AI_TUTOR_SETUP.md`: deployment, configuration, privacy and production-readiness instructions.
 - The live AI tutor is **not active on GitHub Pages** until the backend is deployed and configured. API usage is billed separately from a ChatGPT subscription.
+
+
+## Defensive cybersecurity capstone
+- `capstone.html`: beginner-friendly home-lab security assessment learning project with a simulated security checklist, fictional authentication logs, defensive improvements, an incident-response playbook and responsible-use guidance.
+- The capstone is explicitly labelled as a simulation; it does not claim that a real device was inspected or that a real security incident occurred.
