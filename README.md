@@ -51,4 +51,4 @@ The curriculum is educational content, not a claim of live instruction, accredit
 - The capstone is explicitly labelled as a simulation; it does not claim that a real device was inspected or that a real security incident occurred.
 
 
-The AI tutor uses an existing OpenAI model through the API; it is not a newly trained foundation model. The default is `gpt-6.2-sol`; `gpt-6.3-astra` can be selected in Vercel for higher-capability reasoning at higher API cost. See `AI_TUTOR_SETUP.md` for setup and limitations.
+The AI tutor uses an existing OpenAI model through the API; it is not a newly trained foundation model. The configured default is `gpt-6.3-astra` with medium reasoning effort. A lower-cost alternative is `gpt-6.1-terra`, subject to API access and current pricing. See `AI_TUTOR_SETUP.md` for setup and limitations.
