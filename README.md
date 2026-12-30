@@ -1,61 +1,60 @@
 # Theophilus Boateng Tech Learning
 
-A responsive static educational website for cybersecurity, ethical security testing, AI literacy and digital safety.
+A responsive, static educational website for cybersecurity foundations, ethical security testing, AI security awareness and digital safety.
 
-## Intended GitHub Pages address
-https://tboateng2012b-debug.github.io/theophilus-boateng-tech-learning/
+## Live website
 
-## Included in the website
-- Responsive homepage and navigation
-- Cybersecurity and AI course pathway outlines
-- Educational profiles for WormGPT, FraudGPT, HackGPT, Burp Suite / Burp AI, HexStrike AI, CAI, CyberSecEval, PentestGPT, AutoGPT and Kali Linux
-- Browser-based phishing-awareness, account-security and incident-response exercises
-- AI tutor chat interface prepared for an OpenAI backend, with opt-in browser-local memory, optional web search with citations, PDF/text/CSV/JSON document analysis and defensive cybersecurity teaching
-- Scholarship and opportunity section
-- Corporate training and partnership section
-- Certificate verification preview (not connected to an issuing database)
-- FAQ and responsible-use guidance
+**Public website:** https://tboateng2012b-debug.github.io/theophilus-boateng-tech-learning/
 
-## Publish
-The repository includes a GitHub Actions workflow for Pages deployment. If the site has not published automatically, open **Settings → Pages** and choose **GitHub Actions** as the build and deployment source. Check the Actions tab for the deployment result.
+Open that address in Chrome, Firefox, Edge, Safari or another modern browser. The GitHub repository page is for source code; the link above is the public learning website.
 
-## Production work still needed
-1. Supply verified academy contact details and social links.
-2. Complete the AI tutor setup in `AI_TUTOR_SETUP.md`: deploy the included `api/chat.js` serverless function on Vercel and configure `OPENAI_API_KEY`, `ALLOWED_ORIGIN`, `OPENAI_MODEL` and optionally `OPENAI_REASONING_EFFORT` as server-side environment variables. Add shared rate limiting, authentication, quotas and abuse controls before public launch. GitHub Pages cannot run the API function. Never put API keys in public browser code.
-3. Build a secure learner database, course delivery, assessments and certificate issuance/verification before advertising those services.
-4. Add verified scholarship listings, complete lesson materials and instructor profiles.
-5. Purchase the custom domain before adding it to GitHub Pages and configuring Namecheap DNS.
-6. Review privacy, accessibility and applicable legal requirements before accepting learners or payments.
+## Public pages
 
-## Responsible use
-This site is for lawful education, defensive security and explicitly authorized testing only. WormGPT and FraudGPT are discussed solely for threat awareness and detection. Do not use the material to facilitate fraud, credential theft, unauthorized access, malware deployment or evasion.
+- [Home](https://tboateng2012b-debug.github.io/theophilus-boateng-tech-learning/)
+- [Cybersecurity courses and self-study curriculum](https://tboateng2012b-debug.github.io/theophilus-boateng-tech-learning/courses.html)
+- [Beginner cybersecurity guide](https://tboateng2012b-debug.github.io/theophilus-boateng-tech-learning/beginner-cybersecurity-guide.html)
+- [Defensive home-lab capstone](https://tboateng2012b-debug.github.io/theophilus-boateng-tech-learning/capstone.html)
+- [Cybersecurity glossary](https://tboateng2012b-debug.github.io/theophilus-boateng-tech-learning/glossary.html)
+- [Privacy notice](https://tboateng2012b-debug.github.io/theophilus-boateng-tech-learning/privacy.html)
 
+## Website features
 
-## Additional pages
-- `courses.html`: detailed self-study curriculum for cybersecurity foundations, ethical security testing and AI/defensive security.
-- `privacy.html`: transparency notice describing current static-site behaviour and hosting considerations.
+- Responsive homepage and navigation, including a favicon.
+- Self-study cybersecurity learning pathways and a suggested 12-week roadmap.
+- Educational introductions to cybersecurity and AI-related tools and threats.
+- Browser-based phishing-awareness, account-security and incident-response exercises using simulated scenarios.
+- Defensive home-lab capstone with fictional sample logs and an incident-response playbook.
+- Beginner guide, glossary, FAQ and responsible-use guidance.
+- AI tutor interface preview. Live AI responses are not enabled on GitHub Pages alone.
 
-The curriculum is educational content, not a claim of live instruction, accreditation or certification. The privacy notice must be reviewed and expanded before collecting learner information or introducing accounts, payments, analytics or live AI services.
+## Publishing and search visibility
 
-- `glossary.html`: beginner-friendly explanations of cybersecurity, networking, defensive operations and AI security terms.
+The site is hosted with GitHub Pages and deployed through GitHub Actions. The repository includes:
 
+- `sitemap.xml`, listing all six public HTML pages.
+- `robots.txt`, allowing public crawling and identifying the sitemap.
+- Canonical page URLs and search/social metadata.
+
+The sitemap has been submitted to Google Search Console. Search engines decide independently whether and when to index pages; publication or sitemap submission does not guarantee search results.
+
+## Production work still required
+
+1. Add verified academy contact details and official social links.
+2. If enabling the AI tutor, deploy and test the server-side endpoint described in `AI_TUTOR_SETUP.md`. Configure secrets only as server-side environment variables; never put API keys in public browser code. Add suitable rate limits, quotas and abuse protections before public launch.
+3. Build and secure learner accounts, course delivery, assessments and certificate issuance/verification before advertising those services.
+4. Publish only verified scholarship opportunities, complete lesson materials and confirmed instructor profiles.
+5. Purchase and configure a custom domain only if one is obtained.
+6. Review privacy, accessibility and applicable legal requirements before collecting learner information or accepting payments.
 
 ## AI tutor integration
-- `api/chat.js`: secure server-side OpenAI Responses API endpoint; reads the API key only from environment variables, validates request size, and sets `store: false`.
-- `AI_TUTOR_SETUP.md`: deployment, configuration, privacy and production-readiness instructions.
-- The live AI tutor is **not active on GitHub Pages** until the backend is deployed and configured. API usage is billed separately from a ChatGPT subscription.
 
+- `api/chat.js`: server-side endpoint prepared for an OpenAI API integration.
+- `AI_TUTOR_SETUP.md`: deployment, configuration, privacy and production-readiness guidance.
 
-## Defensive cybersecurity capstone
-- `capstone.html`: beginner-friendly home-lab security assessment learning project with a simulated security checklist, fictional authentication logs, defensive improvements, an incident-response playbook and responsible-use guidance.
-- The capstone is explicitly labelled as a simulation; it does not claim that a real device was inspected or that a real security incident occurred.
+GitHub Pages serves static files and does not execute the API endpoint. The tutor interface therefore remains a preview until a separate backend is deployed, configured and tested. API usage is billed separately from a ChatGPT subscription. The tutor uses an existing model through an API; it is not a newly trained foundation model.
 
+## Responsible use
 
-The AI tutor uses an existing OpenAI model through the API; it is not a newly trained foundation model. The configured default is `gpt-6.3-astra` with medium reasoning effort. A lower-cost alternative is `gpt-6.1-terra`, subject to API access and current pricing. See `AI_TUTOR_SETUP.md` for setup and limitations.
+This website is for lawful education, defensive security and explicitly authorized testing only. Content about malicious AI tools is for threat awareness and defense, not for enabling fraud, credential theft, unauthorized access, malware deployment or evasion.
 
-## Search visibility
-- `sitemap.xml`: lists the public homepage, curriculum, capstone, privacy and glossary pages for search engines.
-- `robots.txt`: permits public crawling and points crawlers to the sitemap.
-- Public pages include canonical URLs and social-sharing metadata. Search engines decide independently when and whether to index them.
-
-- `beginner-cybersecurity-guide.html`: original beginner guide covering account security, phishing awareness, networking fundamentals, backups, ethical practice and a four-week study plan.
+The curriculum is self-study educational material. The site does not currently claim live instructor-led delivery, accreditation, active scholarships, issued certificates or a production certificate-verification service. The certificate area is a demonstration only.
