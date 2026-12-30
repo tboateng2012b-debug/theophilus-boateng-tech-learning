@@ -21,7 +21,7 @@ The repository includes a GitHub Actions workflow for Pages deployment. If the s
 
 ## Production work still needed
 1. Supply verified academy contact details and social links.
-2. Complete the AI tutor setup in `AI_TUTOR_SETUP.md`: deploy the included `api/chat.js` serverless function on Vercel, configure `OPENAI_API_KEY` and `OPENAI_MODEL` as server-side environment variables, add robust rate limiting and review privacy. GitHub Pages cannot run the API function. Never put API keys in public browser code.
+2. Complete the AI tutor setup in `AI_TUTOR_SETUP.md`: deploy the included `api/chat.js` serverless function on Vercel and configure `OPENAI_API_KEY`, `ALLOWED_ORIGIN`, `OPENAI_MODEL` and optionally `OPENAI_REASONING_EFFORT` as server-side environment variables. Add shared rate limiting, authentication, quotas and abuse controls before public launch. GitHub Pages cannot run the API function. Never put API keys in public browser code.
 3. Build a secure learner database, course delivery, assessments and certificate issuance/verification before advertising those services.
 4. Add verified scholarship listings, complete lesson materials and instructor profiles.
 5. Purchase the custom domain before adding it to GitHub Pages and configuring Namecheap DNS.
@@ -49,3 +49,6 @@ The curriculum is educational content, not a claim of live instruction, accredit
 ## Defensive cybersecurity capstone
 - `capstone.html`: beginner-friendly home-lab security assessment learning project with a simulated security checklist, fictional authentication logs, defensive improvements, an incident-response playbook and responsible-use guidance.
 - The capstone is explicitly labelled as a simulation; it does not claim that a real device was inspected or that a real security incident occurred.
+
+
+The AI tutor uses an existing OpenAI model through the API; it is not a newly trained foundation model. The default is `gpt-6.2-sol`; `gpt-6.3-astra` can be selected in Vercel for higher-capability reasoning at higher API cost. See `AI_TUTOR_SETUP.md` for setup and limitations.
