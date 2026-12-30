@@ -83,7 +83,7 @@ module.exports = async function handler(req, res) {
   if (!allowedOrigin) {
     return sendError(res, 503, "The AI tutor is not configured yet. The site owner must set ALLOWED_ORIGIN in Vercel.");
   }
-  if (origin && origin !== allowedOrigin) {
+  if (origin !== allowedOrigin) {
     return sendError(res, 403, "This website origin is not allowed to use the academy tutor.");
   }
 
