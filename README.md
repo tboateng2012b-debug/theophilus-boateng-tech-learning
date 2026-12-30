@@ -57,3 +57,5 @@ The AI tutor uses an existing OpenAI model through the API; it is not a newly tr
 - `sitemap.xml`: lists the public homepage, curriculum, capstone, privacy and glossary pages for search engines.
 - `robots.txt`: permits public crawling and points crawlers to the sitemap.
 - Public pages include canonical URLs and social-sharing metadata. Search engines decide independently when and whether to index them.
+
+- `beginner-cybersecurity-guide.html`: original beginner guide covering account security, phishing awareness, networking fundamentals, backups, ethical practice and a four-week study plan.
