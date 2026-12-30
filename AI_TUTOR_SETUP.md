@@ -8,8 +8,8 @@ The homepage chat interface and Vercel API endpoint are prepared to connect the 
 - The tutor can answer general learning questions and teach cybersecurity, networking, Windows, Linux, AI literacy, defensive security and incident response.
 - Its teaching instructions encourage beginner-friendly explanations, examples, step-by-step lessons, knowledge checks and recaps.
 - Conversation context is sent with each request to support multi-turn chat.
-- Default model: `gpt-6.2-sol` with medium reasoning effort.
-- Optional higher-capability configuration: `gpt-6.3-astra`. This is a more expensive flagship model; check current API pricing and availability before selecting it.
+- Default model: `gpt-6.3-astra` with medium reasoning effort, a current flagship reasoning model recommended for demanding reasoning, coding and research tasks.
+- Optional lower-cost configuration: `gpt-6.1-terra`. Confirm model access and current API pricing in your OpenAI project before selecting it.
 - Model availability depends on the OpenAI API project and billing configuration.
 
 ### 2. Conversation memory
@@ -47,7 +47,7 @@ GitHub Pages only hosts static files. It cannot execute `api/chat.js`. Deploy th
 4. In Vercel Project Settings → Environment Variables, add:
    - `OPENAI_API_KEY`: your private OpenAI API key
    - `ALLOWED_ORIGIN`: the exact public origin of the Vercel website, for example `https://your-project.vercel.app` (no trailing slash)
-   - `OPENAI_MODEL`: `gpt-6.2-sol` for a balanced default, or `gpt-6.3-astra` for higher-capability reasoning at higher cost
+   - `OPENAI_MODEL`: `gpt-6.3-astra` for the strongest reasoning configuration described here, or `gpt-6.1-terra` for a lower-cost alternative
    - `OPENAI_REASONING_EFFORT`: `medium` to start; consider `high` for harder tutoring questions if the additional latency and cost are acceptable
 5. Redeploy after adding or changing environment variables.
 6. Open the Vercel website, visit **AI Tutor**, and test a harmless question such as: “Explain multi-factor authentication to a beginner.”
