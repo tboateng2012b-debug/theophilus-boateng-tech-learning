@@ -52,3 +52,8 @@ The curriculum is educational content, not a claim of live instruction, accredit
 
 
 The AI tutor uses an existing OpenAI model through the API; it is not a newly trained foundation model. The configured default is `gpt-6.3-astra` with medium reasoning effort. A lower-cost alternative is `gpt-6.1-terra`, subject to API access and current pricing. See `AI_TUTOR_SETUP.md` for setup and limitations.
+
+## Search visibility
+- `sitemap.xml`: lists the public homepage, curriculum, capstone, privacy and glossary pages for search engines.
+- `robots.txt`: permits public crawling and points crawlers to the sitemap.
+- Public pages include canonical URLs and social-sharing metadata. Search engines decide independently when and whether to index them.
