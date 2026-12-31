@@ -177,23 +177,18 @@ module.exports = async function handler(req, res) {
       const searchQuery = messages[messages.length - 1].content.slice(0, 300);
       const tavilyKey = process.env.TAVILY_API_KEY;
       try {
-        const searchResponse = await fetch("https://api.tavily.com/search", {
+        const searchBody = { query: searchQuery, search_depth: "basic", topic: "general", max_results: 5, include_answer: false, include_raw_content: false };
+        const tavilyRequest = (useKey) => fetch("https://api.tavily.com/search", {
           method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            ...(tavilyKey ? {} : { "X-Tavily-Access-Mode": "keyless" })
-          },
-          body: JSON.stringify({
-            ...(tavilyKey ? { api_key: tavilyKey } : {}),
-            query: searchQuery,
-            search_depth: "basic",
-            topic: "general",
-            max_results: 5,
-            include_answer: false,
-            include_raw_content: false
-          }),
-          signal: AbortSignal.timeout(20000)
+          headers: { "Content-Type": "application/json", ...(useKey ? { "Authorization": "Bearer " + useKey } : { "X-Tavily-Access-Mode": "keyless" }) },
+          body: JSON.stringify(searchBody),
+          signal: AbortSignal.timeout(12000)
         });
+        let searchResponse = await tavilyRequest(tavilyKey);
+        if (tavilyKey && [401, 403, 429].includes(searchResponse.status)) {
+          console.warn("Tavily keyed search unavailable; trying free keyless search", searchResponse.status);
+          searchResponse = await tavilyRequest("");
+        }
         const searchPayload = await searchResponse.json().catch(() => ({}));
         if (searchResponse.ok && Array.isArray(searchPayload.results)) {
           liveSources = searchPayload.results
@@ -220,7 +215,7 @@ module.exports = async function handler(req, res) {
         liveSearchContext = "\n\nLive web search could not be completed. Be transparent that current sources were unavailable.";
       }
     }
-    const configuredModel = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
+    const configuredModel = process.env.GEMINI_MODEL || "gemini-3.5-flash";
     const model = /^[a-zA-Z0-9._-]{1,100}$/.test(configuredModel) ? configuredModel : "gemini-3.5-flash-lite";
     const geminiContents = messages.map((message) => ({
       role: message.role === "assistant" ? "model" : "user",
@@ -246,7 +241,7 @@ module.exports = async function handler(req, res) {
       const request = {
         system_instruction: { parts: [{ text: INSTRUCTIONS + liveSearchContext }] },
         contents: geminiContents,
-        generationConfig: { maxOutputTokens: 1200, thinkingConfig: { thinkingLevel: "LOW" } }
+        generationConfig: { maxOutputTokens: 1000, thinkingConfig: { thinkingLevel: "LOW" } }
       };
 
       // Keep the upstream call short enough to avoid tying up the serverless
@@ -260,7 +255,7 @@ module.exports = async function handler(req, res) {
             "Content-Type": "application/json"
           },
           body: JSON.stringify(request),
-          signal: AbortSignal.timeout(15000)
+          signal: AbortSignal.timeout(22000)
         }
       );
 
