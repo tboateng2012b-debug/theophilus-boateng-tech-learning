@@ -198,7 +198,7 @@ module.exports = async function handler(req, res) {
       const request = {
         system_instruction: { parts: [{ text: INSTRUCTIONS }] },
         contents: geminiContents,
-        generationConfig: { temperature: 0.45, maxOutputTokens: 2200 }
+        generationConfig: { maxOutputTokens: 2200 }
       };
 
       // Google Search grounding is intentionally not enabled here: Google's
