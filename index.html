@@ -29,6 +29,7 @@ header{position:sticky;top:0;z-index:10;background:#061329ed;border-bottom:1px s
 .search-brand .brand-line{display:block}
 .search-brand .brand-line:nth-child(2){color:#d49a2a}
 .search-brand .brand-line:nth-child(3){color:#1769c2;font-size:.72em;letter-spacing:1.8px;margin-top:7px}
+.home-eyebrow{margin:0 0 8px;color:#1a73e8;font-size:11px;font-weight:800;letter-spacing:.14em}.home-intro{max-width:560px;margin:0 0 22px;color:#4b5563;font-size:clamp(15px,2vw,18px);line-height:1.6;text-wrap:balance}.home-proof{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:0 0 22px}.home-proof span{border:1px solid #d2e3fc;border-radius:999px;background:#f8fbff;padding:6px 11px;color:#31506e;font-size:12px;font-weight:650}
 .search-tagline{display:none}
 .search-web-note{font-size:12px;color:#70757a;margin-top:16px}
 .search-result .result-url{font-size:12px;color:#188038;overflow-wrap:anywhere}
@@ -58,7 +59,7 @@ header{position:sticky;top:0;z-index:10;background:#061329ed;border-bottom:1px s
 .search-home-footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid #dadce0;padding:16px 4px 0;color:#5f6368;font-size:13px}
 .search-home-footer nav{display:flex;gap:22px;flex-wrap:wrap}
 .search-home-footer a:hover{text-decoration:underline}
-@media(max-width:620px){.search-home{padding:18px 16px 14px 66px}.search-rail{width:52px}.search-center{padding:44px 0 64px}.search-brand{font-size:clamp(24px,7vw,34px);letter-spacing:-1px}.academy-search-form{height:54px;padding:0 12px;gap:6px}.academy-search-form .search-submit{padding:8px 11px}.search-shortcuts{gap:8px}.search-shortcuts a{font-size:12px;padding:9px 11px}.search-home-footer{font-size:12px}.search-home-footer nav{gap:13px}}
+@media(max-width:620px){.search-home{padding:18px 16px 14px 66px}.search-rail{width:52px}.search-center{padding:44px 0 64px}.search-brand{font-size:clamp(24px,7vw,34px);letter-spacing:-1px}.home-intro{font-size:15px}.home-proof{gap:6px}.home-proof span{font-size:11px;padding:6px 9px}.academy-search-form{height:54px;padding:0 12px;gap:6px}.academy-search-form .search-submit{padding:8px 11px}.search-shortcuts{gap:8px}.search-shortcuts a{font-size:12px;padding:9px 11px}.search-home-footer{font-size:12px}.search-home-footer nav{gap:13px}}
 
 /* Academy light theme: clean, calm, search-first */
 :root{color-scheme:light;--bg:#f8f9fa;--panel:#ffffff;--panel2:#f1f3f4;--line:#dadce0;--cyan:#1a73e8;--blue:#1a73e8;--gold:#b7791f;--ink:#202124;--muted:#5f6368;--green:#188038}
@@ -151,6 +152,9 @@ footer{border-color:#dadce0;color:#5f6368}
  <div class="search-top"><a href="#tutor">AI Tutor</a><a href="#courses">Courses</a><a href="#tools">Learning Tools</a><span class="search-avatar" aria-label="Academy">T</span></div>
  <div class="search-center">
   <div class="search-brand" aria-label="THEOPHILUS BOATENG TECH LEARNING"><span class="brand-line">THEOPHILUS</span><span class="brand-line">BOATENG</span><span class="brand-line">TECH LEARNING</span></div>
+  <p class="home-eyebrow">FREE, BEGINNER-FRIENDLY TECHNOLOGY EDUCATION</p>
+  <p class="home-intro">Build practical skills in cybersecurity, networking, Linux and artificial intelligence — one clear lesson at a time.</p>
+  <div class="home-proof" aria-label="What you can learn"><span>Cybersecurity basics</span><span>Hands-on learning</span><span>AI learning tutor</span></div>
   <form class="academy-search-form" id="academySearchForm" role="search">
    <span class="search-symbol" aria-hidden="true">⌕</span>
    <input id="academySearchInput" type="search" placeholder="Search courses, technology and learning resources" aria-label="Search academy resources" autocomplete="off">
