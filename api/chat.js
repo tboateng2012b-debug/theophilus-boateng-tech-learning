@@ -221,8 +221,8 @@ module.exports = async function handler(req, res) {
         liveSearchContext = "\n\nLive web search could not be completed. Be transparent that current sources were unavailable.";
       }
     }
-    const configuredModel = process.env.GEMINI_MODEL || "gemini-3.8-flash";
-    const model = /^[a-zA-Z0-9._-]{1,100}$/.test(configuredModel) ? configuredModel : "gemini-3.8-flash";
+    const configuredModel = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
+    const model = /^[a-zA-Z0-9._-]{1,100}$/.test(configuredModel) ? configuredModel : "gemini-3.5-flash-lite";
     const geminiContents = messages.map((message) => ({
       role: message.role === "assistant" ? "model" : "user",
       parts: [{ text: message.content }]
@@ -250,27 +250,20 @@ module.exports = async function handler(req, res) {
         generationConfig: { maxOutputTokens: 1200, thinkingConfig: { thinkingLevel: "LOW" } }
       };
 
-      // Google Search grounding is intentionally not enabled here: Google's
-      // current Gemini 3 API Search grounding requires a billed project.
-      // Retry temporary Gemini serving overloads with short exponential backoff.
-      // This does not enable billing or switch the learner to a paid model.
-      let upstream;
-      for (let attempt = 0; attempt < 3; attempt += 1) {
-        upstream = await fetch(
-          "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent",
-          {
-            method: "POST",
-            headers: {
-              "x-goog-api-key": geminiApiKey,
-              "Content-Type": "application/json"
-            },
-            body: JSON.stringify(request),
-            signal: AbortSignal.timeout(25000)
-          }
-        );
-        if (upstream.status !== 503 || attempt === 2) break;
-        await new Promise((resolve) => setTimeout(resolve, 700 * (attempt + 1)));
-      }
+      // Keep the upstream call short enough to avoid tying up the serverless
+      // function. Flash-Lite is the default for quick classroom questions.
+      const upstream = await fetch(
+        "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent",
+        {
+          method: "POST",
+          headers: {
+            "x-goog-api-key": geminiApiKey,
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(request),
+          signal: AbortSignal.timeout(15000)
+        }
+      );
 
       const payload = await upstream.json().catch(() => ({}));
       if (!upstream.ok) {
