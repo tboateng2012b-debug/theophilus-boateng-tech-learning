@@ -25,8 +25,18 @@ header{position:sticky;top:0;z-index:10;background:#061329ed;border-bottom:1px s
 .search-top a:hover{text-decoration:underline}
 .search-avatar{width:34px;height:34px;border-radius:50%;background:#634b46;color:#fff;display:grid;place-items:center;font-weight:700}
 .search-center{width:min(690px,100%);margin:auto;display:flex;flex-direction:column;align-items:center;text-align:center;padding:54px 0 80px}
-.search-brand{font-size:clamp(32px,5.5vw,54px);font-weight:800;letter-spacing:-2px;line-height:1.1;color:#1a73e8;margin-bottom:34px}
-.search-brand span{color:#d49a2a}
+.search-brand{font-size:clamp(26px,4.4vw,43px);font-weight:900;letter-spacing:-1.7px;line-height:1.08;color:#1769c2;margin-bottom:25px;text-align:center;text-wrap:balance;max-width:100%;text-transform:uppercase}
+.search-brand .brand-line{display:block}
+.search-brand .brand-line:nth-child(2){color:#d49a2a}
+.search-brand .brand-line:nth-child(3){color:#1769c2;font-size:.72em;letter-spacing:1.8px;margin-top:7px}
+.search-tagline{display:none}
+.search-web-note{font-size:12px;color:#70757a;margin-top:16px}
+.search-result .result-url{font-size:12px;color:#188038;overflow-wrap:anywhere}
+.search-result .result-source{font-size:11px;color:#70757a;margin-top:6px}
+.search-status{font-size:13px;color:#5f6368;margin-top:16px;min-height:20px}
+.search-web-toggle{display:flex;align-items:center;gap:8px;color:#5f6368;font-size:13px;margin-top:16px}
+.search-web-toggle input{accent-color:#1a73e8}
+.search-home .search-hint{display:none}
 .search-tagline{font-size:14px;color:#5f6368;margin:-22px 0 28px}
 .academy-search-form{width:100%;height:58px;border:1px solid #dfe1e5;border-radius:999px;display:flex;align-items:center;padding:0 18px;gap:12px;box-shadow:0 2px 7px #20212414;background:#fff}
 .academy-search-form:focus-within{box-shadow:0 2px 9px #20212425;border-color:#c8ccd1}
@@ -48,7 +58,7 @@ header{position:sticky;top:0;z-index:10;background:#061329ed;border-bottom:1px s
 .search-home-footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid #dadce0;padding:16px 4px 0;color:#5f6368;font-size:13px}
 .search-home-footer nav{display:flex;gap:22px;flex-wrap:wrap}
 .search-home-footer a:hover{text-decoration:underline}
-@media(max-width:620px){.search-home{padding:18px 16px 14px 66px}.search-rail{width:52px}.search-center{padding:44px 0 64px}.search-brand{font-size:35px}.academy-search-form{height:54px;padding:0 12px;gap:6px}.academy-search-form .search-submit{padding:8px 11px}.search-shortcuts{gap:8px}.search-shortcuts a{font-size:12px;padding:9px 11px}.search-home-footer{font-size:12px}.search-home-footer nav{gap:13px}}
+@media(max-width:620px){.search-home{padding:18px 16px 14px 66px}.search-rail{width:52px}.search-center{padding:44px 0 64px}.search-brand{font-size:clamp(24px,7vw,34px);letter-spacing:-1px}.academy-search-form{height:54px;padding:0 12px;gap:6px}.academy-search-form .search-submit{padding:8px 11px}.search-shortcuts{gap:8px}.search-shortcuts a{font-size:12px;padding:9px 11px}.search-home-footer{font-size:12px}.search-home-footer nav{gap:13px}}
 </style>
 
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -80,14 +90,15 @@ header{position:sticky;top:0;z-index:10;background:#061329ed;border-bottom:1px s
  </aside>
  <div class="search-top"><a href="#tutor">AI Tutor</a><a href="#courses">Courses</a><a href="#tools">Learning Tools</a><span class="search-avatar" aria-label="Academy">T</span></div>
  <div class="search-center">
-  <div class="search-brand" aria-label="Theophilus Boateng Tech Learning">THEO<span>PHILUS</span></div>
-  <p class="search-tagline">THEOPHILUS BOATENG TECH LEARNING</p>
+  <div class="search-brand" aria-label="THEOPHILUS BOATENG TECH LEARNING"><span class="brand-line">THEOPHILUS</span><span class="brand-line">BOATENG</span><span class="brand-line">TECH LEARNING</span></div>
   <form class="academy-search-form" id="academySearchForm" role="search">
    <span class="search-symbol" aria-hidden="true">⌕</span>
    <input id="academySearchInput" type="search" placeholder="Search courses, technology and learning resources" aria-label="Search academy resources" autocomplete="off">
    <button type="button" id="academyClearSearch" aria-label="Clear search" title="Clear">×</button>
    <button type="submit" class="search-submit">Search</button>
   </form>
+  <label class="search-web-toggle"><input type="checkbox" id="academyWebSearch"> Search across the internet</label>
+  <p class="search-status" id="academySearchStatus" role="status" aria-live="polite"></p>
   <div class="search-shortcuts">
    <a href="#tutor">✎ <span>Ask AI Tutor</span></a>
    <a href="courses.html">▤ <span>Explore Courses</span></a>
@@ -95,7 +106,7 @@ header{position:sticky;top:0;z-index:10;background:#061329ed;border-bottom:1px s
    <a href="#roadmap">✧ <span>Study Roadmap</span></a>
   </div>
   <div class="search-results" id="academySearchResults" aria-live="polite"></div>
-  <p class="search-hint">Search the learning resources on this website. This search does not search the whole internet.</p>
+  <p class="search-web-note">Internet-wide search uses an external search provider. Search results link to their original publishers.</p>
  </div>
  <div class="search-home-footer"><span>Ghana</span><nav><a href="#about">About</a><a href="#courses">Learning resources</a><a href="privacy.html">Privacy</a><a href="#faq">Help</a></nav></div>
 </section>
@@ -112,17 +123,35 @@ header{position:sticky;top:0;z-index:10;background:#061329ed;border-bottom:1px s
   {title:'Glossary',url:'glossary.html',snippet:'Look up common technology, networking and cybersecurity terms.',keys:'glossary definitions terms vocabulary'},
   {title:'Capstone Project',url:'capstone.html',snippet:'Use a practical project to demonstrate defensive security learning.',keys:'capstone project portfolio'}
  ];
- const form=document.getElementById('academySearchForm'),input=document.getElementById('academySearchInput'),results=document.getElementById('academySearchResults'),clear=document.getElementById('academyClearSearch');
- function search(q){
-  results.replaceChildren();const term=q.trim().toLowerCase();if(!term)return;
-  const words=term.split(/\s+/).filter(Boolean);
+ const form=document.getElementById('academySearchForm'),input=document.getElementById('academySearchInput'),results=document.getElementById('academySearchResults'),clear=document.getElementById('academyClearSearch'),web=document.getElementById('academyWebSearch'),status=document.getElementById('academySearchStatus');
+ function card(title,url,snippet,source){
+  const box=document.createElement('article');box.className='search-result';
+  const a=document.createElement('a');a.href=url;a.textContent=title;a.target=url.startsWith('http')?'_blank':'_self';if(a.target==='_blank')a.rel='noopener noreferrer';
+  const p=document.createElement('p');p.textContent=snippet||'Open this result to read more.';
+  box.append(a,p);
+  if(source){const u=document.createElement('div');u.className='result-url';u.textContent=source;box.appendChild(u);}
+  results.appendChild(box);
+ }
+ function localSearch(q){
+  results.replaceChildren();const words=q.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const found=items.map(item=>({item,score:words.reduce((n,w)=>n+((item.title+' '+item.snippet+' '+item.keys).toLowerCase().includes(w)?1:0),0)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score);
   if(!found.length){const p=document.createElement('p');p.className='search-hint';p.textContent='No matching academy resources found. Try “cybersecurity”, “networking”, “AI tutor” or “Linux”.';results.appendChild(p);return;}
-  found.forEach(({item})=>{const card=document.createElement('article');card.className='search-result';const a=document.createElement('a');a.href=item.url;a.textContent=item.title;const p=document.createElement('p');p.textContent=item.snippet;card.append(a,p);results.appendChild(card);});
+  found.forEach(({item})=>card(item.title,item.url,item.snippet));
  }
- form.addEventListener('submit',e=>{e.preventDefault();search(input.value);});
- input.addEventListener('input',()=>{if(input.value.trim().length>=2)search(input.value);else results.replaceChildren();});
- clear.addEventListener('click',()=>{input.value='';results.replaceChildren();input.focus();});
+ async function webSearch(q){
+  results.replaceChildren();status.textContent='Searching the internet…';
+  try{
+   const response=await fetch('/api/search',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:q})});
+   const data=await response.json().catch(()=>({}));
+   if(!response.ok)throw new Error(data.error||'Internet search is not connected yet.');
+   if(!Array.isArray(data.results)||!data.results.length)throw new Error('No web results were returned. Try a different search phrase.');
+   data.results.forEach(item=>card(item.title,item.url,item.snippet,item.displayUrl||new URL(item.url).hostname));
+   status.textContent='Internet search results. Open a result to visit its original website.';
+  }catch(error){status.textContent=error.message||'Internet search is temporarily unavailable.';}
+ }
+ form.addEventListener('submit',e=>{e.preventDefault();const q=input.value.trim();if(!q)return; if(web.checked)webSearch(q);else{status.textContent='Searching academy resources';localSearch(q);}});
+ input.addEventListener('input',()=>{if(!web.checked&&input.value.trim().length>=2){status.textContent='';localSearch(input.value);}else if(!input.value.trim()){results.replaceChildren();status.textContent='';}});
+ clear.addEventListener('click',()=>{input.value='';results.replaceChildren();status.textContent='';input.focus();});
 })();
 </script>
 
