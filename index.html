@@ -104,6 +104,13 @@ footer{border-color:#dadce0;color:#5f6368}
 .foot strong{color:#202124}
 @media(max-width:960px){.links{background:#fff;border-color:#dadce0}}
 
+
+/* Corporate-style academy footer inspired by the supplied reference */
+.site-footer{background:#242424!important;color:#f4f4f4;border-top:1px solid #383838;padding:42px 0 18px;margin-top:30px}
+.footer-grid{display:grid;grid-template-columns:1.55fr repeat(5,minmax(0,1fr));gap:26px;align-items:start}
+.footer-brand{min-width:0}.footer-logo{display:inline-flex;align-items:center;gap:8px;color:#fff!important;font-size:clamp(1rem,2vw,1.5rem);font-weight:950;letter-spacing:-.045em;line-height:1.12;text-decoration:none}.footer-logo span{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#f5a623;color:#242424;font-size:18px}.footer-brand p{color:#fff;margin:14px 0 5px;font-weight:700}.footer-brand small{color:#bdbdbd;line-height:1.5}.footer-col{display:flex;flex-direction:column;gap:10px}.footer-col h3{margin:2px 0 12px;color:#fff;font-size:.78rem;letter-spacing:.045em}.footer-col a{color:#c8c8c8!important;font-size:.9rem;text-decoration:none;line-height:1.35}.footer-col a:hover,.footer-col a:focus{color:#fff!important;text-decoration:underline}.footer-bottom{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;border-top:1px solid #454545;margin-top:30px;padding-top:15px;color:#bdbdbd;font-size:.78rem}
+@media(max-width:900px){.footer-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}.footer-brand{grid-column:1/-1}}
+@media(max-width:540px){.site-footer{padding-top:32px}.footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}.footer-brand{grid-column:1/-1}.footer-col a{font-size:.86rem}.footer-bottom{flex-direction:column}}
 </style>
 
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -260,7 +267,14 @@ footer{border-color:#dadce0;color:#5f6368}
 </section>
 <section class="wrap" id="contact"><div class="contactbox"><div><div class="eyebrow">Take the next step</div><h2>Build your skills with purpose.</h2><p class="sub">The academy is preparing its official contact channel. Until a verified email or phone number is published, please do not submit private information or send payments through unofficial channels.</p></div><a class="btn" href="#roadmap">Start the study roadmap</a></div><p class="tiny">Website owner: Theophilus Boateng Tech Learning. Location and official contact channels to be confirmed.</p></section>
 </main>
-<footer><div class="wrap foot"><div><strong>Theophilus Boateng Tech Learning</strong><br>Learn • Practice • Defend • Grow</div><div class="tiny">© <span id="year"></span> Theophilus Boateng Tech Learning<br>Educational content only • Responsible security practice</div></div></footer>
+<footer class="site-footer"><div class="wrap footer-grid">
+<div class="footer-brand"><a class="footer-logo" href="./" aria-label="Theophilus Boateng Tech Learning home">THEOPHILUS<span>✦</span></a><p>Learn • Practice • Defend • Grow</p><small>Practical technology education for everyone.</small></div>
+<div class="footer-col"><h3>ABOUT</h3><a href="./#about">Our Academy</a><a href="./#about">Our Mission</a><a href="./privacy.html">Privacy Notice</a></div>
+<div class="footer-col"><h3>LEARNING</h3><a href="./courses.html">Courses</a><a href="./beginner-cybersecurity-guide.html">Cybersecurity Guide</a><a href="./glossary.html">Tech Glossary</a><a href="./capstone.html">Capstone Project</a></div>
+<div class="footer-col"><h3>EXPLORE</h3><a href="./#tutor">AI Learning Tutor</a><a href="./shopping-guides.html">Hair &amp; Wi-Fi Buying Guides</a><a href="./#tools">Learning Tools</a></div>
+<div class="footer-col"><h3>RESOURCES</h3><a href="./#roadmap">Study Roadmap</a><a href="./#practice">Practice Activities</a><a href="./privacy.html">Data &amp; Privacy</a></div>
+<div class="footer-col"><h3>CONTACT</h3><a href="./privacy.html">Contact &amp; Privacy Requests</a><a href="./">Visit the Academy</a></div>
+</div><div class="wrap footer-bottom"><span>© <span id="year"></span> THEOPHILUS BOATENG TECH LEARNING</span><span>Educational content • Responsible technology practice</span></div></footer>
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
 const menuBtn=document.getElementById('menuBtn'),nav=document.getElementById('siteNav');
