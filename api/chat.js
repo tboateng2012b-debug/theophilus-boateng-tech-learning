@@ -192,8 +192,18 @@ module.exports = async function handler(req, res) {
 
     const payload = await upstream.json();
     if (!upstream.ok) {
-      console.error("OpenAI Responses API returned status", upstream.status, payload && payload.error && payload.error.code);
-      return sendError(res, 502, "The AI provider could not complete that request. Check the selected model, API access and billing configuration.");
+      const providerCode = payload && payload.error && payload.error.code;
+      console.error("OpenAI Responses API returned status", upstream.status, providerCode || "unknown");
+      if (upstream.status === 401 || providerCode === "token_invalidated") {
+        return sendError(res, 502, "The academy AI key is invalid or has been revoked. The site owner must add a fresh API key in Vercel.");
+      }
+      if (upstream.status === 429 && providerCode === "credit_balance_exhausted") {
+        return sendError(res, 502, "The academy AI account has run out of API credits. The site owner must add API billing credits before the tutor can answer.");
+      }
+      if (upstream.status === 429) {
+        return sendError(res, 502, "The academy AI service has reached its API usage limit. Please try again later or check the API usage limits.");
+      }
+      return sendError(res, 502, "The AI provider could not complete that request. Please check API access and the selected model.");
     }
 
     const textParts = [];
