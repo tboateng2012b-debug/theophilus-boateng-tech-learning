@@ -172,6 +172,55 @@ module.exports = async function handler(req, res) {
   // Prefer Gemini when its private server-side key is configured.
   // Keep the key on Vercel only; never send it to the browser.
   if (geminiApiKey) {
+    let liveSources = [];
+    let liveSearchContext = "";
+    if (body.webSearch === true) {
+      const searchQuery = messages[messages.length - 1].content.slice(0, 300);
+      const tavilyKey = process.env.TAVILY_API_KEY;
+      try {
+        const searchResponse = await fetch("https://api.tavily.com/search", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            ...(tavilyKey ? {} : { "X-Tavily-Access-Mode": "keyless" })
+          },
+          body: JSON.stringify({
+            ...(tavilyKey ? { api_key: tavilyKey } : {}),
+            query: searchQuery,
+            search_depth: "basic",
+            topic: "general",
+            max_results: 5,
+            include_answer: false,
+            include_raw_content: false
+          }),
+          signal: AbortSignal.timeout(20000)
+        });
+        const searchPayload = await searchResponse.json().catch(() => ({}));
+        if (searchResponse.ok && Array.isArray(searchPayload.results)) {
+          liveSources = searchPayload.results
+            .filter((item) => item && typeof item.url === "string" && /^https?:\/\//i.test(item.url))
+            .slice(0, 5)
+            .map((item) => ({
+              title: String(item.title || item.url).slice(0, 240),
+              url: item.url
+            }));
+          liveSearchContext = liveSources.length
+            ? "\n\nLive web search results retrieved for the learner's latest question. Use these as current reference material, distinguish them from your own knowledge, and include the relevant source URLs in your answer:\n" +
+              searchPayload.results.slice(0, 5).map((item) =>
+                "- " + String(item.title || "Web result").slice(0, 200) +
+                "\nURL: " + String(item.url || "") +
+                "\nSnippet: " + String(item.content || "").slice(0, 700)
+              ).join("\n\n")
+            : "\n\nLive web search returned no usable results. State that no current sources were found.";
+        } else {
+          console.error("Tavily tutor search returned status", searchResponse.status);
+          liveSearchContext = "\n\nLive web search could not be completed. Be transparent that current sources were unavailable.";
+        }
+      } catch (searchError) {
+        console.error("Tavily tutor search failed:", searchError && searchError.message ? searchError.message : "unknown error");
+        liveSearchContext = "\n\nLive web search could not be completed. Be transparent that current sources were unavailable.";
+      }
+    }
     const configuredModel = process.env.GEMINI_MODEL || "gemini-3.8-flash";
     const model = /^[a-zA-Z0-9._-]{1,100}$/.test(configuredModel) ? configuredModel : "gemini-3.8-flash";
     const geminiContents = messages.map((message) => ({
@@ -196,7 +245,7 @@ module.exports = async function handler(req, res) {
 
     try {
       const request = {
-        system_instruction: { parts: [{ text: INSTRUCTIONS }] },
+        system_instruction: { parts: [{ text: INSTRUCTIONS + liveSearchContext }] },
         contents: geminiContents,
         generationConfig: { maxOutputTokens: 2200 }
       };
@@ -249,12 +298,9 @@ module.exports = async function handler(req, res) {
         return sendError(res, 502, "Gemini did not return a text answer. Please rephrase the question and try again.");
       }
 
-      const searchNote = body.webSearch === true
-        ? "\n\nNote: live Google Search is not enabled on this free-tier API connection. For very recent information, check an official source before relying on the answer."
-        : "";
       return res.status(200).json({
-        answer: answer + searchNote,
-        sources: [],
+        answer,
+        sources: liveSources,
         model: model,
         provider: "Google Gemini"
       });
