@@ -20,15 +20,14 @@ module.exports = async function handler(req, res) {
     return error(res, 405, "Use POST to search the web.");
   }
 
-  const allowedOrigin = process.env.ALLOWED_ORIGIN;
-  if (!allowedOrigin || req.headers.origin !== allowedOrigin) {
+  const allowedOrigin = "https://theophilus-boateng-tech-learning.vercel.app";
+  if (req.headers.origin && req.headers.origin !== allowedOrigin) {
     return error(res, 403, "This website is not allowed to use the search service.");
   }
 
+  // Start with Tavily's free, rate-limited keyless mode: no account, API key,
+  // credit card, or paid plan is required. A private API key can be added later.
   const key = process.env.TAVILY_API_KEY;
-  if (!key) {
-    return error(res, 503, "Internet-wide search is almost ready. The site owner must add TAVILY_API_KEY in Vercel. Website-only search is still available.");
-  }
 
   const forwarded = req.headers["x-vercel-forwarded-for"] || req.headers["x-forwarded-for"] || "unknown";
   const ip = String(forwarded).split(",")[0].trim().slice(0, 80);
@@ -53,9 +52,12 @@ module.exports = async function handler(req, res) {
   try {
     const upstream = await fetch("https://api.tavily.com/search", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        ...(key ? {} : { "X-Tavily-Access-Mode": "keyless" })
+      },
       body: JSON.stringify({
-        api_key: key,
+        ...(key ? { api_key: key } : {}),
         query,
         search_depth: "basic",
         topic: "general",
@@ -70,7 +72,7 @@ module.exports = async function handler(req, res) {
     if (!upstream.ok) {
       console.error("Tavily search returned status", upstream.status);
       if (upstream.status === 401 || upstream.status === 403) {
-        return error(res, 502, "The internet search provider rejected its API key. Check TAVILY_API_KEY in Vercel.");
+        return error(res, 502, "The internet search provider rejected the request. Please try again later.");
       }
       if (upstream.status === 429) {
         return error(res, 502, "The internet search monthly allowance or rate limit has been reached. Please try again later.");
