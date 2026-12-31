@@ -20,8 +20,8 @@ module.exports = async function handler(req, res) {
     return error(res, 405, "Use POST to search the web.");
   }
 
-  const allowedOrigin = "https://theophilus-boateng-tech-learning.vercel.app";
-  if (req.headers.origin && req.headers.origin !== allowedOrigin) {
+  const allowedOrigin = process.env.ALLOWED_ORIGIN || "https://theophilus-boateng-tech-learning.vercel.app";
+  if (req.headers.origin !== allowedOrigin) {
     return error(res, 403, "This website is not allowed to use the search service.");
   }
 
