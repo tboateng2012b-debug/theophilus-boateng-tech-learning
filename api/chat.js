@@ -247,7 +247,7 @@ module.exports = async function handler(req, res) {
       const request = {
         system_instruction: { parts: [{ text: INSTRUCTIONS + liveSearchContext }] },
         contents: geminiContents,
-        generationConfig: { maxOutputTokens: 2200 }
+        generationConfig: { maxOutputTokens: 1200, thinkingConfig: { thinkingLevel: "LOW" } }
       };
 
       // Google Search grounding is intentionally not enabled here: Google's
@@ -265,7 +265,7 @@ module.exports = async function handler(req, res) {
               "Content-Type": "application/json"
             },
             body: JSON.stringify(request),
-            signal: AbortSignal.timeout(90000)
+            signal: AbortSignal.timeout(25000)
           }
         );
         if (upstream.status !== 503 || attempt === 2) break;
@@ -306,7 +306,7 @@ module.exports = async function handler(req, res) {
       });
     } catch (error) {
       console.error("Gemini tutor request failed:", error && error.message ? error.message : "unknown error");
-      return sendError(res, 500, "The Gemini tutor is temporarily unavailable. Please try again later.");
+      return sendError(res, 504, "Gemini took too long to respond. Please try again in a moment. If this continues, the Google AI service or API access may be temporarily unavailable.");
     }
   }
 
