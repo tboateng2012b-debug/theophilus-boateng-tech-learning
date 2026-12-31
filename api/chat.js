@@ -162,6 +162,95 @@ module.exports = async function handler(req, res) {
     ];
   }
 
+  // Prefer Gemini when its private server-side key is configured.
+  // Keep the key on Vercel only; never send it to the browser.
+  const geminiApiKey = process.env.GEMINI_API_KEY;
+  if (geminiApiKey) {
+    const configuredModel = process.env.GEMINI_MODEL || "gemini-3.8-flash";
+    const model = /^[a-zA-Z0-9._-]{1,100}$/.test(configuredModel) ? configuredModel : "gemini-3.8-flash";
+    const geminiContents = messages.map((message) => ({
+      role: message.role === "assistant" ? "model" : "user",
+      parts: [{ text: message.content }]
+    }));
+
+    if (attachment) {
+      const ext = attachment.filename.split(".").pop().toLowerCase();
+      const mimeByExt = {
+        pdf: "application/pdf",
+        txt: "text/plain",
+        md: "text/markdown",
+        csv: "text/csv",
+        json: "application/json"
+      };
+      const encoded = attachment.file_data.slice(("data:" + mimeByExt[ext] + ";base64,").length);
+      geminiContents[geminiContents.length - 1].parts.push({
+        inline_data: { mime_type: mimeByExt[ext], data: encoded }
+      });
+    }
+
+    try {
+      const request = {
+        system_instruction: { parts: [{ text: INSTRUCTIONS }] },
+        contents: geminiContents,
+        generationConfig: { temperature: 0.45, maxOutputTokens: 2200 }
+      };
+
+      // Google Search grounding is intentionally not enabled here: Google's
+      // current Gemini 3 API Search grounding requires a billed project.
+      const upstream = await fetch(
+        "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent",
+        {
+          method: "POST",
+          headers: {
+            "x-goog-api-key": geminiApiKey,
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(request),
+          signal: AbortSignal.timeout(90000)
+        }
+      );
+
+      const payload = await upstream.json().catch(() => ({}));
+      if (!upstream.ok) {
+        const providerMessage = payload && payload.error && payload.error.message;
+        console.error("Gemini API returned status", upstream.status, payload && payload.error && payload.error.status || "unknown");
+        if (upstream.status === 401 || upstream.status === 403) {
+          return sendError(res, 502, "Gemini access was denied. Check that the API key is valid and that this Google project is eligible for Gemini API access.");
+        }
+        if (upstream.status === 429) {
+          return sendError(res, 502, "The Gemini free-tier usage limit has been reached. Please wait and try again later. No paid upgrade has been enabled.");
+        }
+        if (upstream.status === 404) {
+          return sendError(res, 502, "The selected Gemini model is not available to this Google project. The site owner can check GEMINI_MODEL in Vercel.");
+        }
+        return sendError(res, 502, "Gemini could not complete the request. Please try again later or check the Google AI Studio project settings.");
+      }
+
+      const candidate = payload.candidates && payload.candidates[0];
+      const answer = candidate && candidate.content && Array.isArray(candidate.content.parts)
+        ? candidate.content.parts.filter((part) => typeof part.text === "string").map((part) => part.text).join("\n").trim()
+        : "";
+      if (!answer) {
+        const blockReason = candidate && candidate.finishReason;
+        console.error("Gemini returned no answer", blockReason || "unknown");
+        return sendError(res, 502, "Gemini did not return a text answer. Please rephrase the question and try again.");
+      }
+
+      const searchNote = body.webSearch === true
+        ? "\n\nNote: live Google Search is not enabled on this free-tier API connection. For very recent information, check an official source before relying on the answer."
+        : "";
+      return res.status(200).json({
+        answer: answer + searchNote,
+        sources: [],
+        model: model,
+        provider: "Google Gemini"
+      });
+    } catch (error) {
+      console.error("Gemini tutor request failed:", error && error.message ? error.message : "unknown error");
+      return sendError(res, 500, "The Gemini tutor is temporarily unavailable. Please try again later.");
+    }
+  }
+
   const tools = [];
   if (body.webSearch === true) tools.push({ type: "web_search" });
 
