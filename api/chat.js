@@ -203,18 +203,25 @@ module.exports = async function handler(req, res) {
 
       // Google Search grounding is intentionally not enabled here: Google's
       // current Gemini 3 API Search grounding requires a billed project.
-      const upstream = await fetch(
-        "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent",
-        {
-          method: "POST",
-          headers: {
-            "x-goog-api-key": geminiApiKey,
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify(request),
-          signal: AbortSignal.timeout(90000)
-        }
-      );
+      // Retry temporary Gemini serving overloads with short exponential backoff.
+      // This does not enable billing or switch the learner to a paid model.
+      let upstream;
+      for (let attempt = 0; attempt < 3; attempt += 1) {
+        upstream = await fetch(
+          "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent",
+          {
+            method: "POST",
+            headers: {
+              "x-goog-api-key": geminiApiKey,
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify(request),
+            signal: AbortSignal.timeout(90000)
+          }
+        );
+        if (upstream.status !== 503 || attempt === 2) break;
+        await new Promise((resolve) => setTimeout(resolve, 700 * (attempt + 1)));
+      }
 
       const payload = await upstream.json().catch(() => ({}));
       if (!upstream.ok) {
