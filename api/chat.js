@@ -97,8 +97,9 @@ module.exports = async function handler(req, res) {
   }
 
   const apiKey = process.env.OPENAI_API_KEY;
-  if (!apiKey) {
-    return sendError(res, 503, "The AI tutor has not been configured. The site owner must add the server-side API key.");
+  const geminiApiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey && !geminiApiKey) {
+    return sendError(res, 503, "The AI tutor has not been configured. The site owner must add a Gemini or OpenAI server-side API key.");
   }
 
   const body = req.body || {};
@@ -169,7 +170,6 @@ module.exports = async function handler(req, res) {
 
   // Prefer Gemini when its private server-side key is configured.
   // Keep the key on Vercel only; never send it to the browser.
-  const geminiApiKey = process.env.GEMINI_API_KEY;
   if (geminiApiKey) {
     const configuredModel = process.env.GEMINI_MODEL || "gemini-3.8-flash";
     const model = /^[a-zA-Z0-9._-]{1,100}$/.test(configuredModel) ? configuredModel : "gemini-3.8-flash";
