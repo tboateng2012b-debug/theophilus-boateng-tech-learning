@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://tboateng2012b-debug.github.io/theophilus-boateng-tech-learning/sitemap.xml
+Sitemap: https://theophilus-boateng-tech-learning.vercel.app/sitemap.xml
