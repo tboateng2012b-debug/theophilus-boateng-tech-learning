@@ -24,10 +24,10 @@ Use the academy to access learning resources and an AI tutor. An internet connec
 **Privacy policy URL:** BLOCKED — identify and publish the app's actual privacy policy before submission. Do not invent a URL.  
 **Support contact:** BLOCKED — add an owner-controlled public support email address.  
 **Store graphics:** BLOCKED — prepare a 512×512 app icon, feature graphic (1024×500), and phone screenshots from the final tested app.  
-**Android App Bundle:** NOT BUILT. The Trusted Web Activity Android project has not yet been generated from the configuration, and no release keystore is present. A Play-ready AAB cannot be signed until a secure owner-controlled upload key is available. Do not use the debug test APK signing identity for production.  
+**Android App Bundle:** NOT BUILT. The Trusted Web Activity Android project has not yet been generated from the configuration. A new RSA-2048 PKCS12 upload keystore has now been generated outside this repository (alias `tbtl`); the private `.p12` file and its password were not committed. The owner must retain secure backups. The AAB still cannot be built until the TWA project and secure release build process are prepared. Do not use the debug test APK signing identity for production.  
 **Android test APK:** BUILT successfully as a debug-only WebView test wrapper on 1 January 2027. GitHub Actions run: https://github.com/tboateng2012b-debug/theophilus-boateng-tech-learning/actions/runs/53141284797. This is not a signed production release.  
 **Mobile homepage checks:** PASSED in Playwright emulation for iPhone 13 (390px) and Pixel 7 (412px) on 1 January 2027 against the earlier 12-profile homepage. Both returned HTTP 200, had no horizontal overflow or browser JavaScript errors, displayed all 10 clickable resource cards in a two-column grid, and successfully opened the official Kali resource. Screenshots artifact: https://github.com/tboateng2012b-debug/theophilus-boateng-tech-learning/actions/runs/53145429116/artifacts/18402994554. Six additional illustrated profiles and an assertion to load all 18 portraits were committed afterward; the updated 18-profile version still needs a successful rerun. These are browser-emulated viewport checks, not tests on physical devices.  
-**Signing:** NOT CONFIGURED. Generate and protect the upload key securely; never commit the keystore or passwords to Git.  
+**Signing:** UPLOAD KEY GENERATED (1 January 2027), not yet integrated into a release build. Format: PKCS12; alias: `tbtl`; SHA-256 certificate fingerprint: `52:2F:C3:58:12:E4:FE:98:BE:F0:2B:09:8C:31:DB:C8:6C:C3:33:43:E1:0A:76:25:22:E7:76:AB:4F:09:36:02`. The private key and password are kept outside GitHub. Never commit either file. If Play App Signing is used, obtain the Play app-signing certificate fingerprint from Play Console before configuring Digital Asset Links.  
 **D-U-N-S:** Enquiry sent to D&B Ghana on 1 January 2027; latest Gmail check found no incoming reply. No D-U-N-S number confirmed.  
 **Digital Asset Links:** NOT CONFIGURED. Publish the real SHA-256 signing certificate fingerprint at `/.well-known/assetlinks.json` after the signing identity is finalized.
 
@@ -51,7 +51,7 @@ The last successfully deployed homepage commit `54c2a5783371721935c0a95a548cf85a
 
 ## Current status
 
-This document is a draft preparation record, not a Play Store submission. A debug test APK has been compiled successfully by GitHub Actions. It is a lightweight WebView wrapper for internal testing only. The production TWA, signed release APK/AAB, upload key, Digital Asset Links and Play Console release are still incomplete. There is no Play Console app/release in this repository's connected account context.
+This document is a draft preparation record, not a Play Store submission. A debug test APK has been compiled successfully by GitHub Actions. It is a lightweight WebView wrapper for internal testing only. The production TWA, signed release APK/AAB, Digital Asset Links and Play Console release are still incomplete. The upload keystore now exists but has not been integrated into a TWA release build. There is no Play Console app/release in this repository's connected account context.
 
 ## Official Google guidance
 
