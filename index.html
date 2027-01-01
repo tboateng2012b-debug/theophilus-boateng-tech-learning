@@ -422,7 +422,7 @@ async function askTutor(){
   const data=await response.json().catch(()=>({}));
   if(!response.ok)throw new Error(data.error||'The AI service could not answer right now.');
   if(!data.answer)throw new Error('The AI service returned an empty answer.');
-  typing.remove();appendTutorMessage('assistant',data.answer,data.sources);tutorHistory.push({role:'assistant',content:data.answer});if(tutorHistory.length>12)tutorHistory=tutorHistory.slice(-12);saveTutorMemory();fileInput.value='';status.replaceChildren(document.createTextNode('Answer received. '+(data.sources&&data.sources.length?'Sources are listed below the answer.':''));
+  typing.remove();appendTutorMessage('assistant',data.answer,data.sources);tutorHistory.push({role:'assistant',content:data.answer});if(tutorHistory.length>12)tutorHistory=tutorHistory.slice(-12);saveTutorMemory();fileInput.value='';status.replaceChildren(document.createTextNode('Answer received. '+(data.sources&&data.sources.length?'Sources are listed below the answer.':'')));
  }catch(error){
   typing.remove();
   if(error.name==='AbortError'){status.textContent='Response stopped. You can ask another question whenever you are ready.';}
