@@ -221,6 +221,18 @@ input:focus,textarea:focus,select:focus{outline:3px solid rgba(21,94,239,.16)!im
  .hero-actions .btn{width:100%;text-align:center}
 }
 @media(max-width:360px){.toolgrid{grid-template-columns:1fr}.tool-link{min-height:0}.search-top{gap:8px}.search-shortcuts a{font-size:11px}}
+
+/* Animated academy signature at the bottom of the page */
+.footer-motion{position:relative;overflow:hidden;margin:24px 0 18px;padding:15px 0;border-top:1px solid #dadce0;border-bottom:1px solid #dadce0;background:linear-gradient(90deg,#f8fbff,#fff,#f8fbff)}
+.footer-marquee{display:flex;width:max-content;align-items:center;gap:34px;white-space:nowrap;will-change:transform;animation:academy-marquee 24s linear infinite}
+.footer-marquee.reverse{animation-name:academy-marquee-reverse;animation-duration:31s;margin-top:9px}
+.footer-marquee span{font-weight:850;letter-spacing:.08em;font-size:clamp(13px,2vw,18px);background:linear-gradient(90deg,#1769c2,#8b42d6,#d49a2a,#159b75,#1769c2);background-size:250% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:academy-color-flow 7s linear infinite}
+.footer-marquee .footer-name{font-size:clamp(16px,2.4vw,22px);letter-spacing:.1em}
+@keyframes academy-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes academy-marquee-reverse{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@keyframes academy-color-flow{to{background-position:250% center}}
+@media(hover:hover){.footer-motion:hover .footer-marquee{animation-play-state:paused}}
+@media(prefers-reduced-motion:reduce){.footer-marquee,.footer-marquee span{animation:none}.footer-motion{overflow-x:auto}.footer-marquee{width:auto;white-space:normal;flex-wrap:wrap;justify-content:center}}
 </style>
 
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -424,7 +436,13 @@ input:focus,textarea:focus,select:focus{outline:3px solid rgba(21,94,239,.16)!im
 <div class="footer-col"><h3>EXPLORE</h3><a href="./#tutor">AI Learning Tutor</a><a href="./shopping-guides.html">Hair &amp; Wi-Fi Guides</a><a href="./#tools">Learning Tools</a></div>
 <div class="footer-col"><h3>RESOURCES</h3><a href="./#roadmap">Study Roadmap</a><a href="./#labs">Practice Activities</a><a href="./privacy.html">Data &amp; Privacy</a></div>
 <div class="footer-col"><h3>CONTACT</h3><a href="mailto:tboateng2012b@gmail.com">tboateng2012b@gmail.com</a><a href="./privacy.html">Privacy &amp; Data Requests</a></div>
-</div><div class="footer-bottom"><span>© <span id="year"></span> THEOPHILUS BOATENG TECH LEARNING</span><span>Educational content • Responsible technology practice</span></div></div></footer><script>document.getElementById('year').textContent=new Date().getFullYear()</script>
+</div><div class="footer-motion" aria-label="Animated academy name and learning messages">
+<div class="footer-marquee" aria-hidden="true">
+<span class="footer-name">THEOPHILUS BOATENG TECH LEARNING</span><span>LEARN • PRACTICE • DEFEND • GROW</span><span>BUILD YOUR FUTURE WITH TECHNOLOGY</span><span class="footer-name">THEOPHILUS BOATENG TECH LEARNING</span><span>LEARN • PRACTICE • DEFEND • GROW</span><span>BUILD YOUR FUTURE WITH TECHNOLOGY</span>
+</div>
+<div class="footer-marquee reverse" aria-hidden="true">
+<span>CYBERSECURITY • NETWORKING • LINUX • ARTIFICIAL INTELLIGENCE</span><span>KNOWLEDGE OPENS DOORS</span><span>LEARN SOMETHING NEW EVERY DAY</span><span>CYBERSECURITY • NETWORKING • LINUX • ARTIFICIAL INTELLIGENCE</span><span>KNOWLEDGE OPENS DOORS</span><span>LEARN SOMETHING NEW EVERY DAY</span>
+</div></div><div class="footer-bottom"><span>© <span id="year"></span> THEOPHILUS BOATENG TECH LEARNING</span><span>Educational content • Responsible technology practice</span></div></div></footer><script>document.getElementById('year').textContent=new Date().getFullYear()</script>
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
 const menuBtn=document.getElementById('menuBtn'),nav=document.getElementById('siteNav');
