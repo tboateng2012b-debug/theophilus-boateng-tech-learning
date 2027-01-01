@@ -216,6 +216,7 @@ module.exports = async function handler(req, res) {
     ];
   }
 
+  if (apiKey) {
   const tools = [];
   if (body.webSearch === true) tools.push({ type: "web_search" });
 
@@ -290,6 +291,8 @@ module.exports = async function handler(req, res) {
     if (!geminiApiKey) {
       return sendError(res, 500, "The AI tutor is temporarily unavailable. Please try again later.");
     }
+  }
+
   }
 
   // Gemini fallback runs only if OpenAI is unavailable or returns no usable answer.
