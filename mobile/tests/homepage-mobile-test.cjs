@@ -97,6 +97,30 @@ const failures = [];
     console.log(JSON.stringify({ device: deviceName, status: response?.status(), title, layout, links: links.length, pageErrors }, null, 2));
     if (pageErrors.length) failures.push(`${deviceName}: browser JavaScript errors: ${pageErrors.join('; ')}`);
 
+    // Exercise the new browser coding playground and creative prompt tools on mobile.
+    const studioResponse = await page.goto(new URL('coding-studio.html', baseURL).toString(), { waitUntil: 'domcontentloaded' });
+    if (!studioResponse || !studioResponse.ok()) failures.push(`${deviceName}: Coding Studio did not return HTTP 2xx`);
+    if (await page.locator('#lessonList button').count() !== 6) failures.push(`${deviceName}: Coding Studio should show six starter lessons`);
+    await page.locator('[data-lesson="css"]').click();
+    if (!(await page.locator('#lessonTitle').innerText()).includes('CSS')) failures.push(`${deviceName}: selecting the CSS lesson did not update the lesson panel`);
+    await page.locator('#runCode').click();
+    const previewSource = await page.locator('#codePreview').getAttribute('srcdoc');
+    if (!previewSource || !previewSource.includes('My first styled card')) failures.push(`${deviceName}: coding playground did not update its preview`);
+    const downloadPromise = page.waitForEvent('download');
+    await page.locator('#downloadCode').click();
+    const download = await downloadPromise;
+    if (download.suggestedFilename() !== 'my-academy-practice.html') failures.push(`${deviceName}: coding playground download has an unexpected filename`);
+
+    const creativeResponse = await page.goto(new URL('creative-studio.html', baseURL).toString(), { waitUntil: 'domcontentloaded' });
+    if (!creativeResponse || !creativeResponse.ok()) failures.push(`${deviceName}: Creative Studio did not return HTTP 2xx`);
+    await page.locator('#imageSubject').fill('A friendly beginner technology class');
+    await page.locator('#makeImagePrompt').click();
+    if (!(await page.locator('#imageOutput').innerText()).includes('A friendly beginner technology class')) failures.push(`${deviceName}: image prompt builder did not create a prompt`);
+    await page.locator('#videoIdea').fill('How to use strong passwords');
+    await page.locator('#makeVideoPrompt').click();
+    if (!(await page.locator('#videoOutput').innerText()).includes('How to use strong passwords')) failures.push(`${deviceName}: video storyboard builder did not create a prompt`);
+    if (pageErrors.length) failures.push(`${deviceName}: browser JavaScript errors on studio pages: ${pageErrors.join('; ')}`);
+
     await context.close();
   }
   await browser.close();
