@@ -1,10 +1,10 @@
-name: Check Android app configuration
+name: Build Android test APK
 
 on:
   push:
     branches: [main]
     paths:
-      - "mobile/android/**"
+      - "mobile/android/test-apk/**"
       - ".github/workflows/android-test-apk.yml"
   workflow_dispatch:
 
@@ -12,34 +12,42 @@ permissions:
   contents: read
 
 jobs:
-  validate-android-config:
+  build-test-apk:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
     steps:
       - name: Check out source
         uses: actions/checkout@v4
 
-      - name: Check Android configuration JSON
-        run: |
-          node -e "const fs=require('fs'); const c=JSON.parse(fs.readFileSync('mobile/android/twa-manifest.json','utf8')); if(!c.packageId || !c.host || !c.webManifestUrl || !c.iconUrl || !c.appVersion || !c.appVersionCode) process.exit(1); if(c.features?.playBilling?.enabled) throw new Error('Play Billing must remain disabled'); console.log('Android configuration JSON is valid'); console.log('Package:',c.packageId); console.log('Host:',c.host); console.log('Version:',c.appVersion,'(',c.appVersionCode,')');"
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
 
-      - name: Check public website install files
-        run: |
-          set -e
-          for path in / /download.html /app.webmanifest /service-worker.js /store-assets/app-icon.svg; do
-            code=$(curl -L -sS -o /tmp/tbtl-check -w "%{http_code}" "https://theophilus-boateng-tech-learning.vercel.app$path")
-            echo "$code $path"
-            test "$code" = "200"
-          done
-          curl -fsS https://theophilus-boateng-tech-learning.vercel.app/app.webmanifest -o /tmp/tbtl-web-manifest.json
-          node -e "const m=require('/tmp/tbtl-web-manifest.json'); if(!m.name || !m.start_url || !m.display || !Array.isArray(m.icons) || !m.icons.length) process.exit(1); console.log('PWA web manifest is valid:',m.name)"
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
 
-      - name: Report Android release-link status
+      - name: Install Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Build debug test APK
+        working-directory: mobile/android/test-apk
+        run: gradle --no-daemon assembleDebug
+
+      - name: Verify APK
         run: |
-          code=$(curl -L -sS -o /tmp/tbtl-assetlinks -w "%{http_code}" "https://theophilus-boateng-tech-learning.vercel.app/.well-known/assetlinks.json")
-          echo "Digital Asset Links endpoint: HTTP $code"
-          if [ "$code" = "200" ]; then
-            echo "Asset Links file is published; verify its package and certificate fingerprint before release."
-          else
-            echo "Not configured yet. This is expected until a real Android signing certificate exists."
-          fi
+          APK="mobile/android/test-apk/app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK"
+          ls -lh "$APK"
+          sha256sum "$APK"
+
+      - name: Upload test APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: TBTL-Android-Test-APK
+          path: mobile/android/test-apk/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
