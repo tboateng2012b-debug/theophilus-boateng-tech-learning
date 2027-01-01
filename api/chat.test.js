@@ -152,7 +152,7 @@ for (const mode of ["general", "cybersecurity"]) {
       if (url === "https://api.openai.com/v1/responses") {
         return { ok: false, status: 503, json: async () => ({ error: { code: "temporarily_unavailable" } }) };
       }
-      assert.match(url, /gemini-3\\.8-flash:generateContent$/);
+      assert.ok(url.endsWith("/gemini-3.8-flash:generateContent"));
       const sent = JSON.parse(options.body);
       assert.match(sent.system_instruction.parts[0].text, mode === "cybersecurity"
         ? /Cybersecurity Tutor/
