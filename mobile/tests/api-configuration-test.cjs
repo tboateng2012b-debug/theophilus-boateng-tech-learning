@@ -26,11 +26,13 @@ async function invoke(handler, method, body, query) {
   const previous = {
     origin: process.env.ALLOWED_ORIGIN,
     openai: process.env.OPENAI_API_KEY,
-    gemini: process.env.GEMINI_API_KEY
+    gemini: process.env.GEMINI_API_KEY,
+    fal: process.env.FAL_KEY
   };
   process.env.ALLOWED_ORIGIN = ORIGIN;
   delete process.env.OPENAI_API_KEY;
   delete process.env.GEMINI_API_KEY;
+  delete process.env.FAL_KEY;
   const originalFetch = global.fetch;
   let externalCalls = 0;
   global.fetch = async () => { externalCalls += 1; throw new Error("Provider call must not run without credentials"); };
@@ -50,5 +52,6 @@ async function invoke(handler, method, body, query) {
     if (previous.origin === undefined) delete process.env.ALLOWED_ORIGIN; else process.env.ALLOWED_ORIGIN = previous.origin;
     if (previous.openai === undefined) delete process.env.OPENAI_API_KEY; else process.env.OPENAI_API_KEY = previous.openai;
     if (previous.gemini === undefined) delete process.env.GEMINI_API_KEY; else process.env.GEMINI_API_KEY = previous.gemini;
+    if (previous.fal === undefined) delete process.env.FAL_KEY; else process.env.FAL_KEY = previous.fal;
   }
 })().catch(error => { console.error(error); process.exit(1); });
