@@ -31,6 +31,9 @@ Use the academy to access learning resources and an AI tutor. An internet connec
 **D-U-N-S:** Enquiry sent to D&B Ghana on 1 January 2027; latest Gmail check found no incoming reply. No D-U-N-S number confirmed.  
 **Digital Asset Links:** NOT CONFIGURED. Publish the real SHA-256 signing certificate fingerprint at `/.well-known/assetlinks.json` after the signing identity is finalized.
 
+
+**AI tutor readiness:** The website currently has one general-purpose tutor interface, not two separate tutor products. The backend now prefers OpenAI (ChatGPT API) when `OPENAI_API_KEY` is set and falls back to Gemini when configured. Both provider API-key values were found empty in the Vercel project; therefore live AI answers are not yet configured. A ChatGPT subscription does not provide an API key or include API usage. The homepage now clearly says the live tutor needs an owner-configured private API key. No key was created and no API billing was enabled.
+
 ## Website publication status
 
 The last successfully deployed homepage commit `54c2a5783371721935c0a95a548cf85a91fb690d` includes clickable cybersecurity resource cards and responsive mobile layout improvements. The production URL is https://theophilus-boateng-tech-learning.vercel.app/. Six additional illustrated learner portraits (18 total) have since been committed to GitHub main, but that newer gallery update is NOT YET deployed: Vercel's deployment API returned a daily free-tier limit (HTTP 402; retry after 24 hours). Do not claim the new six portraits are live until a deployment reaches READY.
