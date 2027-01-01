@@ -32,7 +32,7 @@ Use the academy to access learning resources and an AI tutor. An internet connec
 **Digital Asset Links:** NOT CONFIGURED. Publish the real SHA-256 signing certificate fingerprint at `/.well-known/assetlinks.json` after the signing identity is finalized.
 
 
-**AI tutor readiness:** The website currently has one general-purpose tutor interface, not two separate tutor products. The backend now prefers OpenAI (ChatGPT API) when `OPENAI_API_KEY` is set and falls back to Gemini when configured. Both provider API-key values were found empty in the Vercel project; therefore live AI answers are not yet configured. A ChatGPT subscription does not provide an API key or include API usage. The homepage now clearly says the live tutor needs an owner-configured private API key. No key was created and no API billing was enabled.
+**AI tutor readiness:** The website now has one tutor chat interface with two selectable teaching modes: General Study Tutor and Cybersecurity Tutor. The backend applies mode-specific teaching instructions and prefers OpenAI (ChatGPT API) when `OPENAI_API_KEY` is set, falling back to Gemini when configured. Both provider API-key values were found empty in the Vercel project; therefore live AI answers are not yet configured. A ChatGPT subscription does not provide an API key or include API usage. The homepage now clearly says the live tutor needs an owner-configured private API key. No key was created and no API billing was enabled.
 
 ## Website publication status
 
