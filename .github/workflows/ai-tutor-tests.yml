@@ -1,0 +1,26 @@
+name: Test AI tutor routing
+on:
+  push:
+    branches: [main]
+    paths:
+      - "api/chat.js"
+      - "api/chat.test.js"
+      - ".github/workflows/ai-tutor-tests.yml"
+  pull_request:
+    paths:
+      - "api/chat.js"
+      - "api/chat.test.js"
+      - ".github/workflows/ai-tutor-tests.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run isolated AI tutor tests (no paid API calls)
+        run: node --test api/chat.test.js

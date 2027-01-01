@@ -282,7 +282,7 @@ module.exports = async function handler(req, res) {
       };
 
       // Allow more time for transient Gemini latency while keeping the request bounded. Tavily lookup is capped at 8 seconds.
-      // Use Gemini Flash-Lite by default for quick, beginner-friendly classroom questions.
+      // Use the stable Gemini Flash model by default for quick, beginner-friendly classroom questions.
       // The model can be overridden with GEMINI_MODEL in Vercel when the owner chooses.
       const upstream = await fetch(
         "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent",

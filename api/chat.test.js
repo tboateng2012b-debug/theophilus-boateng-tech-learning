@@ -1,0 +1,137 @@
+const { test } = require("node:test");
+const assert = require("node:assert/strict");
+const handler = require("./chat.js");
+
+function responseRecorder() {
+  return {
+    code: 200,
+    headers: {},
+    payload: null,
+    setHeader(name, value) { this.headers[name] = value; },
+    status(code) { this.code = code; return this; },
+    json(payload) { this.payload = payload; return this; }
+  };
+}
+
+function request(body, method = "POST") {
+  return {
+    method,
+    headers: { origin: "https://academy.test", "x-forwarded-for": "192.0.2.10" },
+    body
+  };
+}
+
+function setEnv(values) {
+  const keys = ["ALLOWED_ORIGIN", "OPENAI_API_KEY", "GEMINI_API_KEY", "OPENAI_MODEL", "GEMINI_MODEL"];
+  const previous = Object.fromEntries(keys.map((key) => [key, process.env[key]]));
+  for (const key of keys) {
+    if (Object.prototype.hasOwnProperty.call(values, key)) process.env[key] = values[key];
+    else delete process.env[key];
+  }
+  return () => {
+    for (const key of keys) {
+      if (previous[key] === undefined) delete process.env[key];
+      else process.env[key] = previous[key];
+    }
+  };
+}
+
+test("rejects non-POST requests without contacting an AI provider", async () => {
+  const restore = setEnv({});
+  const originalFetch = global.fetch;
+  let called = false;
+  global.fetch = async () => { called = true; throw new Error("unexpected provider call"); };
+  try {
+    const res = responseRecorder();
+    await handler(request({}, "GET"), res);
+    assert.equal(res.code, 405);
+    assert.equal(res.headers.Allow, "POST");
+    assert.equal(called, false);
+  } finally {
+    global.fetch = originalFetch;
+    restore();
+  }
+});
+
+test("rejects requests from an unapproved origin", async () => {
+  const restore = setEnv({ ALLOWED_ORIGIN: "https://academy.test", OPENAI_API_KEY: "test-key" });
+  const originalFetch = global.fetch;
+  let called = false;
+  global.fetch = async () => { called = true; throw new Error("unexpected provider call"); };
+  try {
+    const req = request({ messages: [{ role: "user", content: "Hello" }] });
+    req.headers.origin = "https://attacker.test";
+    const res = responseRecorder();
+    await handler(req, res);
+    assert.equal(res.code, 403);
+    assert.equal(called, false);
+  } finally {
+    global.fetch = originalFetch;
+    restore();
+  }
+});
+
+for (const mode of ["general", "cybersecurity"]) {
+  test("routes the " + mode + " tutor to OpenAI with its own instructions", async () => {
+    const restore = setEnv({
+      ALLOWED_ORIGIN: "https://academy.test",
+      OPENAI_API_KEY: "test-openai-key",
+      OPENAI_MODEL: "gpt-6.2-sol"
+    });
+    const originalFetch = global.fetch;
+    let sent;
+    global.fetch = async (url, options) => {
+      assert.equal(url, "https://api.openai.com/v1/responses");
+      sent = JSON.parse(options.body);
+      return { ok: true, status: 200, json: async () => ({
+        output: [{ content: [{ type: "output_text", text: "A safe test answer." }] }]
+      }) };
+    };
+    try {
+      const res = responseRecorder();
+      await handler(request({
+        tutorMode: mode,
+        messages: [{ role: "user", content: "Explain this topic simply." }]
+      }), res);
+      assert.equal(res.code, 200);
+      assert.equal(res.payload.answer, "A safe test answer.");
+      assert.equal(sent.model, "gpt-6.2-sol");
+      assert.match(sent.instructions, mode === "cybersecurity"
+        ? /Cybersecurity Tutor/
+        : /General Study Tutor/);
+    } finally {
+      global.fetch = originalFetch;
+      restore();
+    }
+  });
+}
+
+test("uses the configured Gemini model when OpenAI is not configured", async () => {
+  const restore = setEnv({
+    ALLOWED_ORIGIN: "https://academy.test",
+    GEMINI_API_KEY: "test-gemini-key",
+    GEMINI_MODEL: "gemini-3.8-flash"
+  });
+  const originalFetch = global.fetch;
+  let requestedUrl = "";
+  global.fetch = async (url, options) => {
+    requestedUrl = url;
+    assert.equal(options.headers["x-goog-api-key"], "test-gemini-key");
+    return { ok: true, status: 200, json: async () => ({
+      candidates: [{ content: { parts: [{ text: "A Gemini test answer." }] } }]
+    }) };
+  };
+  try {
+    const res = responseRecorder();
+    await handler(request({
+      tutorMode: "general",
+      messages: [{ role: "user", content: "Explain fractions." }]
+    }), res);
+    assert.equal(res.code, 200);
+    assert.equal(res.payload.answer, "A Gemini test answer.");
+    assert.match(requestedUrl, /gemini-3\.8-flash:generateContent$/);
+  } finally {
+    global.fetch = originalFetch;
+    restore();
+  }
+});
