@@ -1,31 +1,45 @@
-// Poll Runway task status and proxy the completed MP4 without exposing its temporary provider URL.
-// Requires RUNWAYML_API_SECRET and ALLOWED_ORIGIN in Vercel.
-function error(res, status, message) { return res.status(status).json({ error: message }); }
+// Poll a Gemini Interactions API video-generation task.
+function fail(res, status, message) { return res.status(status).json({ error: message }); }
 module.exports = async function handler(req, res) {
-  res.setHeader("Cache-Control", "no-store"); res.setHeader("X-Content-Type-Options", "nosniff");
-  if (req.method !== "GET") { res.setHeader("Allow", "GET"); return error(res, 405, "Use GET to check a video task."); }
-  if (!process.env.ALLOWED_ORIGIN || req.headers.origin !== process.env.ALLOWED_ORIGIN) return error(res, process.env.ALLOWED_ORIGIN ? 403 : 503, "Video status is not available for this website yet.");
-  if (!process.env.RUNWAYML_API_SECRET) return error(res, 503, "Video generation is not activated. The academy owner must add a private Runway API key.");
-  const taskId = String(req.query && req.query.id || "");
-  if (!/^[0-9a-f-]{36}$/i.test(taskId)) return error(res, 400, "A valid video task ID is required.");
+  res.setHeader("Cache-Control", "no-store");
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  if (req.method !== "GET") { res.setHeader("Allow", "GET"); return fail(res, 405, "Use GET to check a video task."); }
+  if (!process.env.ALLOWED_ORIGIN || req.headers.origin !== process.env.ALLOWED_ORIGIN) return fail(res, 403, "This website origin is not allowed.");
+  const key = process.env.GEMINI_API_KEY;
+  if (!key) return fail(res, 503, "The private Gemini API key is not configured.");
+  const id = typeof req.query.id === "string" ? req.query.id : "";
+  if (!id || id.length > 300 || !/^[A-Za-z0-9._:-]+$/.test(id)) return fail(res, 400, "The video task ID is invalid.");
   try {
-    const upstream = await fetch("https://api.dev.runwayml.com/v1/tasks/" + encodeURIComponent(taskId), { headers: { Authorization: "Bearer " + process.env.RUNWAYML_API_SECRET, "X-Runway-Version": "2024-11-06" }, signal: AbortSignal.timeout(60000) });
+    const upstream = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions/" + encodeURIComponent(id), {
+      method: "GET", headers: { "x-goog-api-key": key }, signal: AbortSignal.timeout(20000)
+    });
     const payload = await upstream.json().catch(() => ({}));
-    if (!upstream.ok) return error(res, upstream.status === 404 ? 404 : 502, "Could not retrieve the video task status.");
-    const state = String(payload.status || "PENDING").toUpperCase();
-    if (state === "FAILED" || state === "CANCELED") return res.status(200).json({ status: state, error: "The video service could not complete this video." });
-    if (state !== "SUCCEEDED" || !Array.isArray(payload.output) || typeof payload.output[0] !== "string") return res.status(200).json({ status: state });
-    if (req.query && req.query.play === "1") {
-      const media = await fetch(payload.output[0], { signal: AbortSignal.timeout(60000) });
-      if (!media.ok) return error(res, 502, "The generated video could not be retrieved. The temporary provider link may have expired.");
-      const contentType = media.headers.get("content-type") || "video/mp4";
-      if (!contentType.startsWith("video/")) return error(res, 502, "The video service returned an unexpected file type.");
-      const bytes = Buffer.from(await media.arrayBuffer());
-      if (bytes.length > 100 * 1024 * 1024) return error(res, 413, "The generated video is too large to stream here.");
-      res.setHeader("Content-Type", contentType); res.setHeader("Content-Length", String(bytes.length));
-      res.setHeader("Content-Disposition", 'inline; filename="academy-generated-video.mp4"');
-      return res.status(200).end(bytes);
+    if (!upstream.ok) {
+      console.error("Gemini video status returned", upstream.status, payload && payload.error && payload.error.code || "unknown");
+      return fail(res, upstream.status === 404 ? 404 : 502, "Could not retrieve this video task. Check the task ID and Gemini API access.");
     }
-    return res.status(200).json({ status: state, videoUrl: "/api/video-status?id=" + encodeURIComponent(taskId) + "&play=1" });
-  } catch (err) { console.error("Runway video status failed", err && err.message ? err.message : "unknown"); return error(res, 504, "The video service timed out while checking the task."); }
-}
+    const status = String(payload.status || "in_progress").toLowerCase();
+    if (status === "failed" || payload.error) return res.status(200).json({ status: "FAILED", error: "Gemini could not complete this video. Please try a different prompt." });
+    if (status !== "completed" && status !== "succeeded") return res.status(200).json({ status: "IN_PROGRESS" });
+    const steps = Array.isArray(payload.steps) ? payload.steps : [];
+    let video = null;
+    for (const step of steps) {
+      for (const item of (step && Array.isArray(step.content) ? step.content : [])) {
+        if (item && item.type === "video") video = item;
+      }
+    }
+    if (!video && payload.output && Array.isArray(payload.output)) {
+      for (const item of payload.output) if (item && item.type === "video") video = item;
+    }
+    if (video && typeof video.data === "string" && video.data.length < 32 * 1024 * 1024) {
+      return res.status(200).json({ status: "SUCCEEDED", videoData: video.data, mimeType: video.mime_type || "video/mp4" });
+    }
+    if (video && typeof video.uri === "string" && /^https:\/\//i.test(video.uri)) {
+      return res.status(200).json({ status: "SUCCEEDED", videoUrl: video.uri });
+    }
+    return res.status(200).json({ status: "FAILED", error: "The video service finished but did not return a downloadable MP4. Please contact the academy administrator." });
+  } catch (error) {
+    console.error("Academy video status failed:", error && error.message ? error.message : "unknown error");
+    return fail(res, 504, "The video service took too long to respond. Please check again.");
+  }
+};

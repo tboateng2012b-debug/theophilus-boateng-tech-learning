@@ -105,9 +105,12 @@ const failures = [];
     // Exercise the new browser coding playground and creative prompt tools on mobile.
     const studioResponse = await page.goto(new URL('coding-studio.html', baseURL).toString(), { waitUntil: 'domcontentloaded' });
     if (!studioResponse || !studioResponse.ok()) failures.push(`${deviceName}: Coding Studio did not return HTTP 2xx`);
-    if (await page.locator('#lessonList button').count() !== 6) failures.push(`${deviceName}: Coding Studio should show six starter lessons`);
+    if (await page.locator('#lessonList button').count() !== 18) failures.push(`${deviceName}: Coding Studio should show 18 searchable starter lessons`);
     await page.locator('[data-lesson="css"]').click();
     if (!(await page.locator('#lessonTitle').innerText()).includes('CSS')) failures.push(`${deviceName}: selecting the CSS lesson did not update the lesson panel`);
+    await page.locator('#lessonSearch').fill('flexbox');
+    if (await page.locator('#lessonList button:visible').count() !== 1) failures.push(`${deviceName}: Coding Studio lesson search did not filter the sidebar`);
+    await page.locator('#lessonSearch').fill('');
     await page.locator('#runCode').click();
     const previewSource = await page.locator('#codePreview').getAttribute('srcdoc');
     if (!previewSource || !previewSource.includes('My first styled card')) failures.push(`${deviceName}: coding playground did not update its preview`);

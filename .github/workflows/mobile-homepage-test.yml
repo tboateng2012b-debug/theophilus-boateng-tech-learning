@@ -38,6 +38,8 @@ jobs:
           node --check api/generate-image.js
           node --check api/generate-video.js
           node --check api/video-status.js
+          node --check api/generate-video.js
+          node --check api/video-status.js
       - name: Test iPhone and Android layouts
         run: node mobile/tests/homepage-mobile-test.cjs
       - name: Upload mobile screenshots
