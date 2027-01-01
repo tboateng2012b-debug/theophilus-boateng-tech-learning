@@ -41,3 +41,5 @@ jobs:
             mobile/android/app/build/outputs/bundle/release/*.aab
           if-no-files-found: error
           retention-days: 7
+
+# Re-run trigger: workflow definition committed and ready.
