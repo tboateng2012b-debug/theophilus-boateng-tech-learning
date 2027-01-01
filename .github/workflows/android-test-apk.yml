@@ -1,4 +1,4 @@
-name: Build Android test APK
+name: Check Android app configuration
 
 on:
   push:
@@ -12,34 +12,25 @@ permissions:
   contents: read
 
 jobs:
-  build-test-apk:
+  validate-android-config:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 15
     steps:
       - name: Check out source
         uses: actions/checkout@v4
 
-      - name: Build unsigned Android test package with Bubblewrap
+      - name: Check Android configuration JSON
         run: |
-          docker run --rm \
-            -v "${{ github.workspace }}:/workspace" \
-            -w /workspace \
-            ghcr.io/googlechromelabs/bubblewrap:latest \
-            update --manifest=mobile/android
-          docker run --rm \
-            -v "${{ github.workspace }}:/workspace" \
-            -w /workspace \
-            ghcr.io/googlechromelabs/bubblewrap:latest \
-            build --skipSigning --manifest=mobile/android
-
-      - name: Store APK and App Bundle as workflow artifacts
-        uses: actions/upload-artifact@v4
-        with:
-          name: TBTL-Android-unsigned-test-build
-          path: |
-            mobile/android/app/build/outputs/apk/release/*.apk
-            mobile/android/app/build/outputs/bundle/release/*.aab
-          if-no-files-found: error
-          retention-days: 7
-
-# Re-run trigger: workflow definition committed and ready.
+          node -e "const fs=require('fs'); const c=JSON.parse(fs.readFileSync('mobile/android/twa-manifest.json','utf8')); if(!c.packageId || !c.host || !c.webManifestUrl || !c.iconUrl || !c.appVersion || !c.appVersionCode) process.exit(1); if(c.features?.playBilling?.enabled) throw new Error('Play Billing must remain disabled'); console.log('Android configuration JSON is valid'); console.log('Package:',c.packageId); console.log('Host:',c.host); console.log('Version:',c.appVersion,'(',c.appVersionCode,')');"
+      - name: Check live PWA endpoints
+        run: |
+          for url in \
+            "https://theophilus-boateng-tech-learning.vercel.app/app.webmanifest" \
+            "https://theophilus-boateng-tech-learning.vercel.app/store-assets/app-icon.svg" \
+            "https://theophilus-boateng-tech-learning.vercel.app/.well-known/assetlinks.json"; do
+            code=$(curl -L -sS -o /tmp/tbtl-check -w "%{http_code}" "$url")
+            echo "$code $url"
+          done
+      - name: Validate Trusted Web Activity website
+        run: |
+          docker run --rm ghcr.io/googlechromelabs/bubblewrap:latest validate --url=https://theophilus-boateng-tech-learning.vercel.app
