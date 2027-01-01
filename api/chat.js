@@ -227,7 +227,7 @@ module.exports = async function handler(req, res) {
           method: "POST",
           headers: { "Content-Type": "application/json", "X-Tavily-Access-Mode": "keyless" },
           body: JSON.stringify(searchBody),
-          signal: AbortSignal.timeout(12000)
+          signal: AbortSignal.timeout(8000)
         });
         const searchPayload = await searchResponse.json().catch(() => ({}));
         if (searchResponse.ok && Array.isArray(searchPayload.results)) {
@@ -277,6 +277,7 @@ module.exports = async function handler(req, res) {
         generationConfig: { maxOutputTokens: 1000, thinkingConfig: { thinkingLevel: "LOW" } }
       };
 
+      // Allow more time for transient Gemini latency while keeping the request bounded. Tavily lookup is capped at 8 seconds.
       // Use Gemini Flash-Lite by default for quick, beginner-friendly classroom questions.
       // The model can be overridden with GEMINI_MODEL in Vercel when the owner chooses.
       const upstream = await fetch(
@@ -288,7 +289,7 @@ module.exports = async function handler(req, res) {
             "Content-Type": "application/json"
           },
           body: JSON.stringify(request),
-          signal: AbortSignal.timeout(22000)
+          signal: AbortSignal.timeout(35000)
         }
       );
 
