@@ -327,6 +327,14 @@ input:focus,textarea:focus,select:focus{outline:3px solid rgba(21,94,239,.16)!im
  .footer-marquee{width:auto;white-space:normal;flex-wrap:wrap;justify-content:center}
 }
 
+
+/* Clear website purchase action and accessible enquiry dialog */
+.buy-site-fab{position:fixed;right:18px;bottom:18px;z-index:40;border:0;border-radius:999px;padding:13px 20px;background:linear-gradient(110deg,#145ed6,#08a9b8);color:#fff;font-weight:850;box-shadow:0 8px 28px #00152b55;cursor:pointer}
+.buy-site-fab:hover{filter:brightness(1.08);transform:translateY(-2px)}
+.buy-site-dialog{width:min(540px,calc(100% - 28px));max-height:85vh;overflow:auto;border:1px solid #8bb6d9;border-radius:22px;padding:26px;background:#fff;color:#1f2937;box-shadow:0 24px 80px #00152b66}
+.buy-site-dialog::backdrop{background:#061329aa;backdrop-filter:blur(3px)}
+.buy-site-dialog h2{color:#12345a;margin:0 0 10px}.buy-site-dialog p,.buy-site-dialog li{color:#425466;line-height:1.65}.buy-site-dialog .buy-price{font-size:1.8rem;font-weight:900;color:#0b6a58;margin:12px 0}.buy-site-dialog .buy-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.buy-site-dialog .buy-actions a,.buy-site-dialog .buy-actions button{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:999px;padding:11px 17px;background:#1267c5;color:#fff;font-weight:800;text-decoration:none;cursor:pointer}.buy-site-dialog .buy-actions button{background:#e8eef5;color:#24364a}
+@media(max-width:480px){.buy-site-fab{right:12px;bottom:12px;padding:12px 16px}.buy-site-dialog{padding:20px}}
 </style>
 
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -537,6 +545,18 @@ input:focus,textarea:focus,select:focus{outline:3px solid rgba(21,94,239,.16)!im
 </section>
 <section class="wrap" id="contact"><div class="contactbox"><div><div class="eyebrow">Take the next step</div><h2>Build your skills with purpose.</h2><p class="sub">The academy is preparing its official contact channel. Until a verified email or phone number is published, please do not submit private information or send payments through unofficial channels.</p></div><a class="btn" href="#roadmap">Start the study roadmap</a></div><p class="tiny">Website owner: Theophilus Boateng Tech Learning. Location and official contact channels to be confirmed.</p></section>
 </main>
+<button class="buy-site-fab" id="buySiteOpen" type="button" aria-haspopup="dialog" aria-controls="buySiteDialog">Buy This Website · GH₵3,000</button>
+<dialog class="buy-site-dialog" id="buySiteDialog" aria-labelledby="buySiteTitle">
+<h2 id="buySiteTitle">Interested in buying this website?</h2>
+<p class="buy-price">Asking price: GH₵3,000</p>
+<p>You can enquire about purchasing THEOPHILUS BOATENG TECH LEARNING, including its website files and an agreed ownership handover.</p>
+<ul><li>Press the email button to contact the owner directly.</li><li>Discuss the purchase terms, what is included, and any changes you need.</li><li>Do not send money until you have confirmed the seller's payment details and agreed in writing on the handover.</li><li>Website files and access are provided only after payment has been independently confirmed.</li></ul>
+<p><strong>Contact:</strong> <a href="mailto:tboateng2012b@gmail.com">tboateng2012b@gmail.com</a></p>
+<div class="buy-actions"><a href="mailto:tboateng2012b@gmail.com?subject=Purchase%20enquiry%20-%20Theophilus%20Boateng%20Tech%20Learning&amp;body=Hello%2C%20I%20am%20interested%20in%20purchasing%20THEOPHILUS%20BOATENG%20TECH%20LEARNING%20for%20the%20advertised%20price%20of%20GH%E2%82%B53%2C000.%20Please%20send%20the%20purchase%20terms%2C%20payment%20instructions%20and%20handover%20details.">Email to enquire</a><button type="button" id="buySiteClose">Close</button></div>
+</dialog>
+<script>
+(()=>{const dialog=document.getElementById('buySiteDialog');const open=document.getElementById('buySiteOpen');const close=document.getElementById('buySiteClose');if(!dialog||!open||!close)return;open.addEventListener('click',()=>{if(typeof dialog.showModal==='function')dialog.showModal();else window.location.href='mailto:tboateng2012b@gmail.com?subject=Website%20purchase%20enquiry';});close.addEventListener('click',()=>dialog.close());dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close();});})();
+</script>
 <footer class="site-footer"><div class="footer-shell"><div class="footer-grid">
 <div class="footer-brand"><a class="footer-logo" href="./" aria-label="Theophilus Boateng Tech Learning home"><span class="footer-mark" aria-hidden="true">T</span><span class="footer-wordmark">THEOPHILUS<small>BOATENG TECH LEARNING</small></span></a><p>Learn • Practice • Defend • Grow</p><small>Practical technology education for everyone.</small></div>
 <div class="footer-col"><h3>ABOUT</h3><a href="./#about">Our Academy</a><a href="./#about">Our Mission</a><a href="./privacy.html">Privacy Notice</a></div>
