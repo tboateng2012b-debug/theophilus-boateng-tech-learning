@@ -363,18 +363,31 @@ module.exports = async function handler(req, res) {
       // Allow more time for transient Gemini latency while keeping the request bounded. Tavily lookup is capped at 8 seconds.
       // Use the stable Gemini Flash model by default for quick, beginner-friendly classroom questions.
       // The model can be overridden with GEMINI_MODEL in Vercel when the owner chooses.
-      const upstream = await fetch(
-        "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent",
-        {
-          method: "POST",
-          headers: {
-            "x-goog-api-key": geminiApiKey,
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify(request),
-          signal: AbortSignal.timeout(35000)
+      let upstream;
+      let lastNetworkError;
+      for (let attempt = 0; attempt < 2; attempt += 1) {
+        try {
+          upstream = await fetch(
+            "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent",
+            {
+              method: "POST",
+              headers: {
+                "x-goog-api-key": geminiApiKey,
+                "Content-Type": "application/json"
+              },
+              body: JSON.stringify(request),
+              signal: AbortSignal.timeout(55000)
+            }
+          );
+          // Retry only transient provider overloads, not invalid-key or permission failures.
+          if (![429, 500, 502, 503, 504].includes(upstream.status) || attempt === 1) break;
+        } catch (networkError) {
+          lastNetworkError = networkError;
+          if (attempt === 1) throw networkError;
         }
-      );
+        await new Promise((resolve) => setTimeout(resolve, 900));
+      }
+      if (!upstream && lastNetworkError) throw lastNetworkError;
 
       const payload = await upstream.json().catch(() => ({}));
       if (!upstream.ok) {
