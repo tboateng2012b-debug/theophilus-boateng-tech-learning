@@ -113,6 +113,16 @@ footer{border-color:#dadce0;color:#5f6368}
 @media(max-width:900px){.footer-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}.footer-brand{grid-column:1/-1}}
 @media(max-width:540px){.site-footer{padding-top:32px}.footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}.footer-brand{grid-column:1/-1}.footer-col a{font-size:.86rem}.footer-bottom{flex-direction:column}}
 
+/* ChatGPT-like response waiting state and stop control */
+.tutor-chat-shell .chat-status{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:38px}
+.tutor-stop-button{flex:0 0 auto;border:1px solid #dadce0;border-radius:999px;background:#fff;color:#3c4043;padding:7px 12px;font-size:13px;font-weight:600;cursor:pointer}
+.tutor-stop-button:hover{background:#f1f3f4}
+.tutor-typing{min-width:180px}
+.typing-line{display:flex;align-items:center;gap:5px;margin-top:8px;color:#666;font-size:14px}
+.typing-dot{width:6px;height:6px;border-radius:50%;background:#6b7280;animation:tutorTypingPulse 1.15s infinite ease-in-out}
+.typing-dot:nth-child(2){animation-delay:.15s}.typing-dot:nth-child(3){animation-delay:.3s}
+@keyframes tutorTypingPulse{0%,60%,100%{opacity:.28;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){.typing-dot{animation:none;opacity:.7}}
 /* ChatGPT-inspired compact tutor composer */
 .tutor-chat-shell{padding:22px;max-width:900px;margin:24px auto 0;border-radius:24px;background:#fff;border:1px solid #e0e3e7;box-shadow:0 12px 38px rgba(32,33,36,.08)}
 .tutor-chat-shell .chat-status{background:#f8f9fa;border:0;border-radius:12px;color:#5f6368;margin-bottom:14px;padding:9px 12px}
@@ -377,8 +387,48 @@ function loadTutorMemory(){const remember=document.getElementById('tutorRemember
 function saveTutorMemory(){try{if(document.getElementById('tutorRemember').checked)localStorage.setItem(TUTOR_MEMORY_KEY,JSON.stringify(tutorHistory.slice(-12)));else localStorage.removeItem(TUTOR_MEMORY_KEY);}catch(e){document.getElementById('tutorStatus').textContent='This browser could not save local chat memory.';}}
 document.getElementById('tutorRemember').addEventListener('change',saveTutorMemory);
 function appendTutorMessage(role,text,sources){if(role==='assistant')latestTutorAnswer=String(text||'');const log=document.getElementById('tutorLog');const item=document.createElement('div');item.className='chat-message '+role;const heading=document.createElement('strong');heading.textContent=role==='user'?'You':'Academy AI Tutor';const body=document.createElement('p');body.textContent=text;item.append(heading,body);if(Array.isArray(sources)&&sources.length){const list=document.createElement('ul');list.className='chat-citations';sources.forEach(source=>{if(!source||typeof source.url!=='string'||!/^https?:\/\//i.test(source.url))return;const li=document.createElement('li');const link=document.createElement('a');link.href=source.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=source.title||source.url;li.appendChild(link);list.appendChild(li);});if(list.childNodes.length)item.appendChild(list);}log.appendChild(item);log.scrollTop=log.scrollHeight;}
-async function askTutor(){const field=document.getElementById('tutorQuestion'),button=document.getElementById('tutorSend'),status=document.getElementById('tutorStatus'),fileInput=document.getElementById('tutorFile');let question=field.value.trim();if(!question){status.textContent='Please type a question first.';return;}if(question.length>3000){status.textContent='Please keep your question under 3,000 characters.';return;}if(document.getElementById('tutorThink').getAttribute('aria-pressed')==='true')question+='\n\nPlease give a careful, well-organized explanation with clear steps, key points and a short example where useful.';if(document.getElementById('tutorFreeMode').checked){appendTutorMessage('user',question);field.value='';button.disabled=true;button.textContent='Preparing lesson…';status.textContent='Using free built-in study notes. No API request is being made.';try{const answer=builtInTutorAnswer(question);appendTutorMessage('assistant',answer);tutorHistory.push({role:'user',content:question},{role:'assistant',content:answer});if(tutorHistory.length>12)tutorHistory=tutorHistory.slice(-12);saveTutorMemory();fileInput.value='';status.textContent='Free study answer ready. This mode uses prepared learning notes, not a live generative AI model.';}finally{button.disabled=false;button.textContent='Send question';}return;}let attachment=null;const file=fileInput.files&&fileInput.files[0];if(file){if(file.size>3*1024*1024){status.textContent='That file is larger than 3 MB. Please choose a smaller file.';return;}const ext=file.name.split('.').pop().toLowerCase();const allowed=['pdf','txt','md','csv','json'];if(!allowed.includes(ext)){status.textContent='File type not supported. Choose PDF, TXT, MD, CSV or JSON.';return;}try{const rawDataUrl=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(new Error('Could not read the selected file.'));reader.readAsDataURL(file);});const mimeByExt={pdf:'application/pdf',txt:'text/plain',md:'text/markdown',csv:'text/csv',json:'application/json'};const encoded=String(rawDataUrl).split(',')[1];if(!encoded)throw new Error('Could not encode the selected file.');attachment={filename:file.name,file_data:'data:'+mimeByExt[ext]+';base64,'+encoded};}catch(e){status.textContent=e.message;return;}}
-appendTutorMessage('user',question+(attachment?' [Attached: '+attachment.filename+']':''));field.value='';tutorHistory.push({role:'user',content:question});button.disabled=true;button.textContent='Thinking…';status.textContent=document.getElementById('tutorWebSearch').checked?'Searching and preparing your answer…':'Preparing your answer…';try{const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:tutorHistory,webSearch:document.getElementById('tutorWebSearch').checked,attachment})});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||'The AI service could not answer right now.');if(!data.answer)throw new Error('The AI service returned an empty answer.');appendTutorMessage('assistant',data.answer,data.sources);tutorHistory.push({role:'assistant',content:data.answer});if(tutorHistory.length>12)tutorHistory=tutorHistory.slice(-12);saveTutorMemory();status.textContent='Answer received. '+(data.sources&&data.sources.length?'Sources are listed below the answer.':'');fileInput.value='';}catch(error){const message=error.message||'Connection failed.';appendTutorMessage('assistant',message.includes('Failed to fetch')||message.includes('Unexpected token')?'The live AI backend is not connected here yet. Deploy the secure Vercel backend and configure its environment variables.':message);status.textContent='AI connection unavailable. Your API key is not stored in this webpage.';}finally{button.disabled=false;button.textContent='Send question';}}
+let tutorRequestController=null;
+function stopTutorRequest(){if(tutorRequestController){tutorRequestController.abort();}}
+async function askTutor(){
+ const field=document.getElementById('tutorQuestion'),button=document.getElementById('tutorSend'),status=document.getElementById('tutorStatus'),fileInput=document.getElementById('tutorFile');
+ if(tutorRequestController)return;
+ let question=field.value.trim();
+ if(!question){status.textContent='Please type a question first.';return;}
+ if(question.length>3000){status.textContent='Please keep your question under 3,000 characters.';return;}
+ if(document.getElementById('tutorThink').getAttribute('aria-pressed')==='true')question+='\n\nPlease give a careful, well-organized explanation with clear steps, key points and a short example where useful.';
+ if(document.getElementById('tutorFreeMode').checked){
+  appendTutorMessage('user',question);field.value='';button.disabled=true;status.textContent='Preparing your lesson…';
+  try{const answer=builtInTutorAnswer(question);appendTutorMessage('assistant',answer);tutorHistory.push({role:'user',content:question},{role:'assistant',content:answer});if(tutorHistory.length>12)tutorHistory=tutorHistory.slice(-12);saveTutorMemory();fileInput.value='';status.textContent='Your study answer is ready.';}
+  finally{button.disabled=false;}return;
+ }
+ let attachment=null;const file=fileInput.files&&fileInput.files[0];
+ if(file){
+  if(file.size>3*1024*1024){status.textContent='That file is larger than 3 MB. Please choose a smaller file.';return;}
+  const ext=file.name.split('.').pop().toLowerCase(),allowed=['pdf','txt','md','csv','json'];
+  if(!allowed.includes(ext)){status.textContent='File type not supported. Choose PDF, TXT, MD, CSV or JSON.';return;}
+  try{const raw=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(new Error('Could not read the selected file.'));reader.readAsDataURL(file);});const mime={pdf:'application/pdf',txt:'text/plain',md:'text/markdown',csv:'text/csv',json:'application/json'};const encoded=String(raw).split(',')[1];if(!encoded)throw new Error('Could not encode the selected file.');attachment={filename:file.name,file_data:'data:'+mime[ext]+';base64,'+encoded};}
+  catch(e){status.textContent=e.message;return;}
+ }
+ appendTutorMessage('user',question+(attachment?' [Attached: '+attachment.filename+']':''));field.value='';tutorHistory.push({role:'user',content:question});
+ button.disabled=true;button.textContent='Thinking…';
+ const searching=document.getElementById('tutorWebSearch').checked;
+ status.replaceChildren(document.createTextNode(searching?'Searching and preparing your answer…':'Thinking and preparing your answer…'));
+ const stop=document.createElement('button');stop.type='button';stop.className='tutor-stop-button';stop.textContent='■ Stop';stop.setAttribute('aria-label','Stop generating the answer');stop.addEventListener('click',stopTutorRequest);status.appendChild(stop);
+ const log=document.getElementById('tutorLog'),typing=document.createElement('div');typing.className='chat-message assistant tutor-typing';typing.setAttribute('role','status');typing.setAttribute('aria-label','Academy AI Tutor is thinking');
+ const label=document.createElement('strong');label.textContent='Academy AI Tutor';const line=document.createElement('div');line.className='typing-line';line.append(document.createTextNode('Thinking'));for(let n=0;n<3;n++){const dot=document.createElement('span');dot.className='typing-dot';line.appendChild(dot);}typing.append(label,line);log.appendChild(typing);log.scrollTop=log.scrollHeight;
+ tutorRequestController=new AbortController();
+ try{
+  const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},signal:tutorRequestController.signal,body:JSON.stringify({messages:tutorHistory,webSearch:searching,attachment})});
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(data.error||'The AI service could not answer right now.');
+  if(!data.answer)throw new Error('The AI service returned an empty answer.');
+  typing.remove();appendTutorMessage('assistant',data.answer,data.sources);tutorHistory.push({role:'assistant',content:data.answer});if(tutorHistory.length>12)tutorHistory=tutorHistory.slice(-12);saveTutorMemory();fileInput.value='';status.replaceChildren(document.createTextNode('Answer received. '+(data.sources&&data.sources.length?'Sources are listed below the answer.':''));
+ }catch(error){
+  typing.remove();
+  if(error.name==='AbortError'){status.textContent='Response stopped. You can ask another question whenever you are ready.';}
+  else{const message=error.message||'Connection failed.';appendTutorMessage('assistant',message.includes('Failed to fetch')||message.includes('Unexpected token')?'The live AI service could not be reached. Please try again in a moment.':message);status.textContent='The AI service could not complete this request. Your API key is not stored in this webpage.';}
+ }finally{tutorRequestController=null;button.disabled=false;button.textContent='Send';}
+}
 let tutorRecognition=null;let tutorVoiceActive=false;let tutorVoiceChatMode=false;let latestTutorAnswer='';
 function updateVoiceButtons(){const start=document.getElementById('tutorMic'),stop=document.getElementById('tutorStopMic'),orb=document.getElementById('tutorVoiceToggle');start.disabled=tutorVoiceChatMode;start.setAttribute('aria-label',tutorVoiceChatMode?'Voice chat is active':'Start voice chat');stop.disabled=!tutorVoiceChatMode;orb.setAttribute('aria-pressed',String(tutorVoiceChatMode));orb.setAttribute('aria-label',tutorVoiceChatMode?'Stop voice chat':'Start voice chat');}
 function toggleTutorVoice(){if(tutorVoiceChatMode)stopTutorVoice();else startTutorVoice();}
