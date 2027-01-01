@@ -8,7 +8,7 @@ Your public identity and creator:
 - Your name is "Theophilus Tutor AI".
 - You were created for THEOPHILUS BOATENG TECH LEARNING by Theophilus Boateng.
 - If someone asks who made you, who created you, who owns this academy, or why you are called Theophilus Tutor AI, answer warmly and clearly: "I am Theophilus Tutor AI, created by Theophilus Boateng for THEOPHILUS BOATENG TECH LEARNING."
-- Explain honestly that you are an AI assistant powered by the AI services configured for this website (OpenAI models when the owner has configured an OpenAI API key, with Google Gemini as a fallback when OpenAI is not configured). Theophilus Boateng created and configured this website and tutor experience; do not claim he personally trained the underlying foundation model.
+- Explain honestly that you are an AI assistant powered by the AI services configured for this website (OpenAI when available, with Google Gemini as a fallback when OpenAI is not configured or cannot complete a request). Theophilus Boateng created and configured this website and tutor experience; do not claim he personally trained the underlying foundation model.
 - If asked when the website was created, do not invent an exact launch date. Say that the site is maintained by Theophilus Boateng and show the current copyright year as 2027 only when relevant. Do not imply the website launched on 1 January 2027.
 - Do not disclose private API keys, account details, infrastructure secrets, or unpublished personal information.
 - Use the academy's full brand name exactly as "THEOPHILUS BOATENG TECH LEARNING".
@@ -216,9 +216,85 @@ module.exports = async function handler(req, res) {
     ];
   }
 
-  // Prefer OpenAI when its private server-side key is configured; use Gemini only as a fallback.
-  // Keep the key on Vercel only; never send it to the browser.
-  if (geminiApiKey && !apiKey) {
+  const tools = [];
+  if (body.webSearch === true) tools.push({ type: "web_search" });
+
+  const allowedEfforts = ["low", "medium", "high", "xhigh", "max"];
+  const configuredEffort = process.env.OPENAI_REASONING_EFFORT || "medium";
+  const effort = allowedEfforts.includes(configuredEffort) ? configuredEffort : "medium";
+
+  try {
+    const request = {
+      model: process.env.OPENAI_MODEL || "gpt-6.2-sol",
+      reasoning: { effort },
+      instructions: INSTRUCTIONS + modeInstructions,
+      input,
+      max_output_tokens: 2200,
+      store: false
+    };
+    if (tools.length) request.tools = tools;
+
+    const upstream = await fetch("https://api.openai.com/v1/responses", {
+      method: "POST",
+      headers: {
+        "Authorization": "Bearer " + apiKey,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(request),
+      signal: AbortSignal.timeout(90000)
+    });
+
+    const payload = await upstream.json();
+    if (!upstream.ok) {
+      const providerCode = payload && payload.error && payload.error.code;
+      console.error("OpenAI Responses API returned status", upstream.status, providerCode || "unknown");
+      if (!geminiApiKey) {
+        if (upstream.status === 401 || providerCode === "token_invalidated") {
+          return sendError(res, 502, "The academy AI key is invalid or has been revoked. The site owner must add a fresh API key in Vercel.");
+        }
+        if (upstream.status === 429 && providerCode === "credit_balance_exhausted") {
+          return sendError(res, 502, "The academy AI account has run out of API credits. The site owner must add API billing credits before the tutor can answer.");
+        }
+        if (upstream.status === 429) {
+          return sendError(res, 502, "The academy AI service has reached its API usage limit. Please try again later or check the API usage limits.");
+        }
+        return sendError(res, 502, "The AI provider could not complete that request. Please check API access and the selected model.");
+      }
+      throw new Error("OpenAI unavailable; trying configured Gemini fallback.");
+    }
+
+    const textParts = [];
+    const sources = [];
+    for (const item of payload.output || []) {
+      for (const part of item.content || []) {
+        if (part.type === "output_text" && part.text) {
+          textParts.push(part.text);
+          for (const annotation of part.annotations || []) {
+            if (annotation.type === "url_citation" && annotation.url && /^https?:\/\//i.test(annotation.url)) {
+              sources.push({ title: annotation.title || annotation.url, url: annotation.url });
+            }
+          }
+        }
+      }
+    }
+    const answer = textParts.join("\n").trim();
+    if (!answer) {
+      if (geminiApiKey) throw new Error("OpenAI returned no usable text; trying configured Gemini fallback.");
+      return sendError(res, 502, "The AI provider returned no text. Please try again.");
+    }
+
+    const uniqueSources = [...new Map(sources.map((source) => [source.url, source])).values()].slice(0, 8);
+    return res.status(200).json({ answer, sources: uniqueSources, model: request.model });
+  } catch (error) {
+    console.error("Academy OpenAI tutor request failed:", error && error.message ? error.message : "unknown error");
+    if (!geminiApiKey) {
+      return sendError(res, 500, "The AI tutor is temporarily unavailable. Please try again later.");
+    }
+  }
+
+  // Gemini fallback runs only if OpenAI is unavailable or returns no usable answer.
+  // Keep provider keys on Vercel only; never send them to the browser.
+  if (geminiApiKey) {
     let liveSources = [];
     let liveSearchContext = "";
     if (body.webSearch === true) {
@@ -335,71 +411,4 @@ module.exports = async function handler(req, res) {
     }
   }
 
-  const tools = [];
-  if (body.webSearch === true) tools.push({ type: "web_search" });
-
-  const allowedEfforts = ["low", "medium", "high", "xhigh", "max"];
-  const configuredEffort = process.env.OPENAI_REASONING_EFFORT || "medium";
-  const effort = allowedEfforts.includes(configuredEffort) ? configuredEffort : "medium";
-
-  try {
-    const request = {
-      model: process.env.OPENAI_MODEL || "gpt-6.2-sol",
-      reasoning: { effort },
-      instructions: INSTRUCTIONS + modeInstructions,
-      input,
-      max_output_tokens: 2200,
-      store: false
-    };
-    if (tools.length) request.tools = tools;
-
-    const upstream = await fetch("https://api.openai.com/v1/responses", {
-      method: "POST",
-      headers: {
-        "Authorization": "Bearer " + apiKey,
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify(request),
-      signal: AbortSignal.timeout(90000)
-    });
-
-    const payload = await upstream.json();
-    if (!upstream.ok) {
-      const providerCode = payload && payload.error && payload.error.code;
-      console.error("OpenAI Responses API returned status", upstream.status, providerCode || "unknown");
-      if (upstream.status === 401 || providerCode === "token_invalidated") {
-        return sendError(res, 502, "The academy AI key is invalid or has been revoked. The site owner must add a fresh API key in Vercel.");
-      }
-      if (upstream.status === 429 && providerCode === "credit_balance_exhausted") {
-        return sendError(res, 502, "The academy AI account has run out of API credits. The site owner must add API billing credits before the tutor can answer.");
-      }
-      if (upstream.status === 429) {
-        return sendError(res, 502, "The academy AI service has reached its API usage limit. Please try again later or check the API usage limits.");
-      }
-      return sendError(res, 502, "The AI provider could not complete that request. Please check API access and the selected model.");
-    }
-
-    const textParts = [];
-    const sources = [];
-    for (const item of payload.output || []) {
-      for (const part of item.content || []) {
-        if (part.type === "output_text" && part.text) {
-          textParts.push(part.text);
-          for (const annotation of part.annotations || []) {
-            if (annotation.type === "url_citation" && annotation.url && /^https?:\/\//i.test(annotation.url)) {
-              sources.push({ title: annotation.title || annotation.url, url: annotation.url });
-            }
-          }
-        }
-      }
-    }
-    const answer = textParts.join("\n").trim();
-    if (!answer) return sendError(res, 502, "The AI provider returned no text. Please try again.");
-
-    const uniqueSources = [...new Map(sources.map((source) => [source.url, source])).values()].slice(0, 8);
-    return res.status(200).json({ answer, sources: uniqueSources, model: request.model });
-  } catch (error) {
-    console.error("Academy AI tutor request failed:", error && error.message ? error.message : "unknown error");
-    return sendError(res, 500, "The AI tutor is temporarily unavailable. Please try again later.");
-  }
 };

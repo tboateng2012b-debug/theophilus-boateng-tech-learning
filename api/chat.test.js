@@ -135,3 +135,46 @@ test("uses the configured Gemini model when OpenAI is not configured", async () 
     restore();
   }
 });
+
+for (const mode of ["general", "cybersecurity"]) {
+  test("falls back from an unavailable OpenAI service to Gemini for the " + mode + " tutor", async () => {
+    const restore = setEnv({
+      ALLOWED_ORIGIN: "https://academy.test",
+      OPENAI_API_KEY: "test-openai-key",
+      GEMINI_API_KEY: "test-gemini-key",
+      OPENAI_MODEL: "gpt-6.2-sol",
+      GEMINI_MODEL: "gemini-3.8-flash"
+    });
+    const originalFetch = global.fetch;
+    const calls = [];
+    global.fetch = async (url, options) => {
+      calls.push(url);
+      if (url === "https://api.openai.com/v1/responses") {
+        return { ok: false, status: 503, json: async () => ({ error: { code: "temporarily_unavailable" } }) };
+      }
+      assert.match(url, /gemini-3\\.8-flash:generateContent$/);
+      const sent = JSON.parse(options.body);
+      assert.match(sent.system_instruction.parts[0].text, mode === "cybersecurity"
+        ? /Cybersecurity Tutor/
+        : /General Study Tutor/);
+      return { ok: true, status: 200, json: async () => ({
+        candidates: [{ content: { parts: [{ text: "Gemini fallback answer for " + mode }] } }]
+      }) };
+    };
+    try {
+      const res = responseRecorder();
+      await handler(request({
+        tutorMode: mode,
+        messages: [{ role: "user", content: "Please explain this lesson." }]
+      }), res);
+      assert.equal(res.code, 200);
+      assert.equal(res.payload.answer, "Gemini fallback answer for " + mode);
+      assert.equal(res.payload.provider, "Google Gemini");
+      assert.equal(calls.length, 2);
+      assert.equal(calls[0], "https://api.openai.com/v1/responses");
+    } finally {
+      global.fetch = originalFetch;
+      restore();
+    }
+  });
+}
