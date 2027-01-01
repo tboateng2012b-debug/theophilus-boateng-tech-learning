@@ -24,14 +24,19 @@ Use the academy to access learning resources and an AI tutor. An internet connec
 **Privacy policy URL:** BLOCKED — identify and publish the app's actual privacy policy before submission. Do not invent a URL.  
 **Support contact:** BLOCKED — add an owner-controlled public support email address.  
 **Store graphics:** BLOCKED — prepare a 512×512 app icon, feature graphic (1024×500), and phone screenshots from the final tested app.  
-**Android App Bundle:** NOT BUILT.\n**Android test APK:** BUILT successfully as a debug-only WebView test wrapper on 1 January 2027. GitHub Actions run: https://github.com/tboateng2012b-debug/theophilus-boateng-tech-learning/actions/runs/53141284797. This is not a signed production release.  
+**Android App Bundle:** NOT BUILT.  
+**Android test APK:** BUILT successfully as a debug-only WebView test wrapper on 1 January 2027. GitHub Actions run: https://github.com/tboateng2012b-debug/theophilus-boateng-tech-learning/actions/runs/53141284797. This is not a signed production release.  
 **Signing:** NOT CONFIGURED. Generate and protect the upload key securely; never commit the keystore or passwords to Git.  
 **Digital Asset Links:** NOT CONFIGURED. Publish the real SHA-256 signing certificate fingerprint at `/.well-known/assetlinks.json` after the signing identity is finalized.
+
+## Website publication status
+
+The latest website commit `912d31594f304b4325140909aa467b07f99654ca`, including the illustrated Community gallery, has now been deployed to Vercel production and reached READY status. Production URL: https://theophilus-boateng-tech-learning.vercel.app/
 
 ## Release checklist
 
 - [ ] Confirm final application ID and app ownership.
-- [ ] Generate the Android project from the production PWA and set an up-to-date target API level.
+- [ ] Generate the production Trusted Web Activity (TWA) Android project from the PWA and set an up-to-date target API level.
 - [ ] Build and test a signed Android App Bundle (.aab) and a separate test APK if needed.
 - [ ] Keep the upload keystore and passwords in secure private storage.
 - [ ] Configure and verify Digital Asset Links for the exact signing certificate.
