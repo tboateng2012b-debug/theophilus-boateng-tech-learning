@@ -76,6 +76,8 @@ const failures = [];
     if (await page.locator('#studios a[href="/coding-studio.html"]').count() !== 1) failures.push(`${deviceName}: homepage Coding Studio entry link is missing`);
     if (await page.locator('#studios a[href="/creative-studio.html"]').count() !== 1) failures.push(`${deviceName}: homepage Creative Studio entry link is missing`);
     if (await page.locator('#siteNav a[href="#studios"]').count() !== 1) failures.push(`${deviceName}: Learning Studios navigation link is missing`);
+    if (await page.locator('.search-shortcuts a[href="/coding-studio.html"]').count() !== 1) failures.push(`${deviceName}: homepage direct Coding Studio shortcut is missing`);
+    if (await page.locator('.search-shortcuts a[href="/creative-studio.html"]').count() !== 1) failures.push(`${deviceName}: homepage direct Creative Studio shortcut is missing`);
 
 
     const firstTool = page.locator('a.tool-link').first();
