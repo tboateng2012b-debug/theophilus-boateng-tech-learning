@@ -2,25 +2,38 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Download the Academy App | THEOPHILUS BOATENG TECH LEARNING</title>
-<meta name="description" content="Install THEOPHILUS BOATENG TECH LEARNING on your phone, tablet or computer for convenient access to technology lessons and learning tools.">
+<title>Get the Academy App | THEOPHILUS BOATENG TECH LEARNING</title>
+<meta name="description" content="Install THEOPHILUS BOATENG TECH LEARNING on Android, iPhone, iPad or computer. The web app is available now; native Android and Google Play releases are being prepared.">
 <link rel="canonical" href="https://theophilus-boateng-tech-learning.vercel.app/download.html">
 <link rel="manifest" href="/app.webmanifest"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#155eef">
-<style>body{margin:0;padding:32px 18px;background:#f4f7fb;color:#172b4d;font:16px/1.65 system-ui,sans-serif}main{max-width:760px;margin:7vh auto;background:white;border:1px solid #dce5f0;border-radius:22px;padding:clamp(22px,5vw,48px);box-shadow:0 10px 36px #172b4d12}h1{line-height:1.15}p,li{color:#52627a}.button{display:inline-block;border:0;border-radius:999px;padding:13px 22px;background:#155eef;color:white;font-weight:800;text-decoration:none;cursor:pointer;font-size:1rem}.note{background:#edf4ff;border-radius:12px;padding:16px}a{color:#155eef}footer{margin-top:26px;font-size:.9rem}</style>
-</head><body><main>
-<p><strong>THEOPHILUS BOATENG TECH LEARNING</strong></p>
-<h1>Install the Academy on your device</h1>
-<p>Use the academy like an app on a supported phone, tablet or computer. Installation adds an icon to your device and makes it easier to return to lessons, guides and the AI tutor.</p>
-<button class="button" id="installAcademyApp" type="button">Install / Download Academy</button>
-<div class="note"><h2>How installation works</h2><ul><li><strong>Android / Chrome:</strong> tap Install above, or use the browser menu and choose Install app / Add to Home screen.</li><li><strong>iPhone / iPad:</strong> open this page in Safari, tap Share, then choose Add to Home Screen.</li><li><strong>Computer:</strong> use the Install icon in the address bar when your browser offers it.</li></ul></div>
-<p>The installed app checks for website updates when it reconnects and is opened. Some pages can be available offline after they have been cached. The AI tutor and live search still need an internet connection.</p>
-<p><a href="/">Open the academy website</a></p>
-<footer>Version 1.0 · Free to install. No app-store purchase required.</footer>
+<style>
+:root{color-scheme:light}*{box-sizing:border-box}body{margin:0;padding:28px 16px;background:#f3f6fb;color:#172b4d;font:16px/1.65 system-ui,-apple-system,Segoe UI,sans-serif}main{max-width:820px;margin:4vh auto;background:#fff;border:1px solid #dce5f0;border-radius:24px;padding:clamp(22px,5vw,48px);box-shadow:0 12px 40px #172b4d12}h1{font-size:clamp(2rem,5vw,3rem);line-height:1.12;margin:.35em 0}h2{font-size:1.15rem;margin:0 0 8px}p,li{color:#52627a}.eyebrow{font-weight:800;letter-spacing:.04em;color:#155eef}.lead{font-size:1.1rem}.button{display:inline-block;border:0;border-radius:999px;padding:13px 22px;background:#155eef;color:#fff;font-weight:800;text-decoration:none;cursor:pointer;font-size:1rem}.panel{border:1px solid #dce5f0;border-radius:16px;padding:18px;margin:18px 0}.panel.available{background:#f2f8ff;border-color:#c9dcff}.panel.pending{background:#fafbfc}.status{font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#17633a}.pending .status{color:#76551a}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.small{font-size:.92rem}a{color:#155eef}footer{margin-top:28px;border-top:1px solid #e5ebf2;padding-top:16px;font-size:.9rem;color:#66758b}
+</style>
+</head>
+<body><main>
+<p class="eyebrow">THEOPHILUS BOATENG TECH LEARNING</p>
+<h1>Learn technology wherever you are.</h1>
+<p class="lead">Get quick access to beginner-friendly technology learning, cybersecurity, networking, Linux and the AI tutor.</p>
+<section class="panel available" aria-labelledby="web-title">
+<p class="status">Available now · Free</p><h2 id="web-title">Install the web app</h2>
+<p>Use the academy like an app on a supported phone, tablet or computer. This installs the website experience; it is not an APK download and does not require an app-store account.</p>
+<button class="button" id="installAcademyApp" type="button">Install Academy</button>
+</section>
+<h2>Choose your device</h2>
+<div class="grid">
+<section class="panel"><h2>Android phones and tablets</h2><p>Open this page in Chrome. Tap <strong>Install Academy</strong> when the browser offers it, or open the browser menu and choose <strong>Install app</strong> or <strong>Add to Home screen</strong>.</p></section>
+<section class="panel"><h2>iPhone and iPad</h2><p>Open this page in Safari. Tap <strong>Share</strong>, then choose <strong>Add to Home Screen</strong>.</p></section>
+<section class="panel"><h2>Windows, Mac and other computers</h2><p>Open this page in a supported browser. If an install icon appears in the address bar or browser menu, choose it to add the academy to your apps.</p></section>
+</div>
+<section class="panel pending"><p class="status">In preparation</p><h2>Android APK and Google Play version</h2><p>The native Android package and Google Play release are not available yet. We will add the official download or Play Store link here after the Android build is signed, tested and approved for release. Please do not download APK files from unofficial websites.</p></section>
+<p>The website may cache some pages for offline access after they have loaded. The AI tutor and live search require an internet connection.</p>
+<p><a href="/">Open the Academy website</a></p>
+<footer>Web app version 1.0 · Free to install · Native Android release pending</footer>
 </main>
 <script>
 let installPrompt=null;const button=document.getElementById('installAcademyApp');
 window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;});
-button.addEventListener('click',async()=>{if(!installPrompt){alert('Use your browser menu to choose Install app or Add to Home Screen. On iPhone/iPad, use Safari Share → Add to Home Screen.');return;}installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;});
+button.addEventListener('click',async()=>{if(!installPrompt){alert('If your browser supports installation, open its menu and choose Install app or Add to Home screen. On iPhone or iPad, use Safari Share → Add to Home Screen.');return;}installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;});
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('/service-worker.js').catch(()=>{}));
 </script></body></html>
