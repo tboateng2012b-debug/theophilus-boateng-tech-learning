@@ -178,3 +178,35 @@ for (const mode of ["general", "cybersecurity"]) {
     }
   });
 }
+
+test("retries one transient Gemini 503 before returning an answer", async () => {
+  const restore = setEnv({
+    ALLOWED_ORIGIN: "https://academy.test",
+    GEMINI_API_KEY: "test-gemini-key",
+    GEMINI_MODEL: "gemini-3.8-flash"
+  });
+  const originalFetch = global.fetch;
+  let calls = 0;
+  global.fetch = async () => {
+    calls += 1;
+    if (calls === 1) {
+      return { ok: false, status: 503, json: async () => ({ error: { status: "UNAVAILABLE" } }) };
+    }
+    return { ok: true, status: 200, json: async () => ({
+      candidates: [{ content: { parts: [{ text: "Recovered Gemini answer." }] } }]
+    }) };
+  };
+  try {
+    const res = responseRecorder();
+    await handler(request({
+      tutorMode: "general",
+      messages: [{ role: "user", content: "Explain gravity simply." }]
+    }), res);
+    assert.equal(calls, 2);
+    assert.equal(res.code, 200);
+    assert.equal(res.payload.answer, "Recovered Gemini answer.");
+  } finally {
+    global.fetch = originalFetch;
+    restore();
+  }
+});
