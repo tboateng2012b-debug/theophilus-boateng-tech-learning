@@ -344,7 +344,7 @@ module.exports = async function handler(req, res) {
 
   try {
     const request = {
-      model: process.env.OPENAI_MODEL || "gpt-6.3-astra",
+      model: process.env.OPENAI_MODEL || "gpt-6.2-sol",
       reasoning: { effort },
       instructions: INSTRUCTIONS + modeInstructions,
       input,
