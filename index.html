@@ -190,6 +190,36 @@ input:focus,textarea:focus,select:focus{outline:3px solid rgba(21,94,239,.16)!im
 @media(max-width:700px){header{position:relative}section{padding-top:38px;padding-bottom:38px}.hero{padding-top:38px}.cards{grid-template-columns:1fr 1fr}}
 @media(max-width:480px){.cards{grid-template-columns:1fr}.hero h1{font-size:clamp(2.1rem,11vw,3.2rem)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+/* Clickable security resource cards and mobile-first homepage polish */
+.tool-link{display:flex;flex-direction:column;align-items:flex-start;min-width:0;min-height:176px;text-decoration:none;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.tool-link:hover,.tool-link:focus-visible{transform:translateY(-3px);border-color:#1a73e8;box-shadow:0 8px 24px #1a73e81c;outline:3px solid #1a73e833;outline-offset:2px}
+.tool-link:focus-visible{outline-offset:3px}
+.tool-link .tool-action{display:inline-flex;align-items:center;gap:5px;margin-top:auto;padding-top:15px;color:#1a73e8;font-size:.82rem;font-weight:800}
+.search-shortcuts a:focus-visible,.search-top a:focus-visible,.search-rail a:focus-visible{outline:3px solid #1a73e8;outline-offset:3px}
+@media(max-width:620px){
+ .search-home{min-height:auto;min-height:100svh;padding:14px 12px 14px 58px}
+ .search-rail{width:46px;gap:14px;padding:16px 0}
+ .search-rail a{width:34px;height:34px;font-size:18px}
+ .search-top{justify-content:center;gap:12px;flex-wrap:wrap;font-size:12px}
+ .search-center{padding:36px 0 46px}
+ .search-brand{font-size:clamp(22px,7vw,32px);letter-spacing:-.8px;margin-bottom:17px}
+ .search-tagline{margin:-12px 0 20px}
+ .academy-search-form{height:auto;min-height:54px;gap:5px;padding:7px 9px}
+ .academy-search-form input{font-size:14px}
+ .academy-search-form .search-submit{padding:8px 10px;font-size:12px}
+ .search-shortcuts{gap:7px;margin-top:20px}
+ .search-shortcuts a{font-size:12px;padding:9px 10px}
+ .search-home-footer{justify-content:center;text-align:center}
+ .toolgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .tool-link{min-height:190px;padding:14px 12px}
+ .tool-link b{font-size:.95rem;line-height:1.35}
+ .tool-link small{font-size:.8rem;line-height:1.5}
+ .tool-link .tool-action{font-size:.75rem;padding-top:12px}
+ .hero-actions{display:grid;grid-template-columns:1fr;gap:9px}
+ .hero-actions .btn{width:100%;text-align:center}
+}
+@media(max-width:360px){.toolgrid{grid-template-columns:1fr}.tool-link{min-height:0}.search-top{gap:8px}.search-shortcuts a{font-size:11px}}
 </style>
 
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -240,6 +270,7 @@ input:focus,textarea:focus,select:focus{outline:3px solid rgba(21,94,239,.16)!im
    <a href="courses.html">▤ <span>Explore Courses</span></a>
    <a href="#labs">◉ <span>Practice Labs</span></a>
    <a href="#roadmap">✧ <span>Study Roadmap</span></a>
+   <a href="#tools">◇ <span>Cybersecurity Tools</span></a>
   </div>
   <div class="search-results" id="academySearchResults" aria-live="polite"></div>
   <p class="search-web-note">Internet-wide search uses an external search provider. Search results link to their original publishers.</p>
@@ -325,18 +356,18 @@ input:focus,textarea:focus,select:focus{outline:3px solid rgba(21,94,239,.16)!im
 <article class="path"><span class="tag">ADVANCED</span><h3>AI & Defensive Security</h3><p>Explore security operations, AI risk, cloud protection and incident handling.</p><ol class="steps"><li>Security monitoring and log analysis</li><li>Incident response and recovery</li><li>Cloud and identity security</li><li>AI threat modelling and evaluation</li><li>Governance, risk and communication</li></ol></article>
 </div></section>
 <section class="wrap" id="roadmap"><div class="eyebrow">A practical route to progress</div><h2>Your 12-week learning roadmap</h2><p class="sub">A suggested self-study sequence. Adjust the pace to your experience and always practise in a lab or on systems where you have explicit permission.</p><div class="path-grid"><article class="path"><span class="tag">WEEKS 1–4</span><h3>Build the foundations</h3><ol class="steps"><li>Computer hardware, operating systems and the internet</li><li>Networking: IP addresses, DNS, HTTP and ports</li><li>Linux terminal, files, users and permissions</li><li>Password managers, MFA, backups and safe browsing</li></ol></article><article class="path"><span class="tag">WEEKS 5–8</span><h3>Understand and assess risk</h3><ol class="steps"><li>Threats, vulnerabilities and risk management</li><li>Web security and OWASP concepts</li><li>Security testing scope, consent and documentation</li><li>Log reading, basic monitoring and evidence handling</li></ol></article><article class="path"><span class="tag">WEEKS 9–12</span><h3>Defend and demonstrate</h3><ol class="steps"><li>Incident response and recovery planning</li><li>AI security, model risks and evaluation</li><li>Complete a defensive mini-project in a lab</li><li>Write a report and present your findings</li></ol></article></div><div class="notice"><strong>Suggested capstone:</strong> create a home-lab security checklist, analyse sample authentication logs, document three defensive improvements and write a short incident-response playbook. Do not scan or test third-party systems.</div><p><button class="btn alt" type="button" onclick="downloadRoadmap()">Download the 12-week study plan</button></p></section>
-<section class="wrap" id="tools"><div class="eyebrow">AI and security toolkit</div><h2>Understand the tools shaping cybersecurity</h2><p class="sub">These are educational overviews, not bundled downloads or access to third-party systems. Use tools only on systems you own or are explicitly authorized to test.</p>
-<div class="toolgrid">
-<article class="tool"><b>Kali Linux</b><small>Security-focused operating system for authorized lab work and security education.</small></article>
-<article class="tool"><b>Burp AI / Burp Suite</b><small>Web application testing concepts, request inspection and security review.</small></article>
-<article class="tool"><b>HexStrike AI</b><small>Study AI-assisted security workflow orchestration and the need for strict testing scope.</small></article>
-<article class="tool"><b>PentestGPT</b><small>Explore AI-assisted learning and reasoning for authorized penetration-testing labs.</small></article>
-<article class="tool"><b>AutoGPT</b><small>Understand autonomous agent workflows, task boundaries and human oversight.</small></article>
-<article class="tool"><b>CAI</b><small>Learn about cybersecurity AI agents, safe tool use and controlled environments.</small></article>
-<article class="tool"><b>CyberSecEval</b><small>Study evaluation of AI cybersecurity capabilities, risks and safeguards.</small></article>
-<article class="tool"><b>HackGPT</b><small>Threat-awareness discussion of AI-assisted hacking claims and defensive implications.</small></article>
-<article class="tool"><b>FraudGPT</b><small>Recognize AI-enabled fraud patterns, social engineering and warning signs.</small></article>
-<article class="tool"><b>WormGPT</b><small>Malicious-AI threat intelligence: understand risks and defensive detection only.</small></article>
+<section class="wrap" id="tools"><div class="eyebrow">AI and security toolkit</div><h2>Understand the tools shaping cybersecurity</h2><p class="sub">Choose a card to open its official project page or a trusted defensive learning resource. These links do not install tools on your device. Use security tools only in your own lab or on systems you are explicitly authorized to test.</p>
+<div class="toolgrid" aria-label="Clickable cybersecurity learning resources">
+<a class="tool tool-link" href="https://www.kali.org/get-kali/" target="_blank" rel="noopener noreferrer"><b>Kali Linux</b><small>Official Kali downloads and documentation for authorized lab learning.</small><span class="tool-action">Open official Kali resource ↗</span></a>
+<a class="tool tool-link" href="https://portswigger.net/web-security/" target="_blank" rel="noopener noreferrer"><b>Burp Suite &amp; web security</b><small>Free PortSwigger lessons and interactive labs for learning web security safely.</small><span class="tool-action">Open Web Security Academy ↗</span></a>
+<a class="tool tool-link" href="https://github.com/0x4m4/hexstrike-ai" target="_blank" rel="noopener noreferrer"><b>HexStrike AI</b><small>Read the project overview and safety requirements. Use only in an authorized lab.</small><span class="tool-action">Open project repository ↗</span></a>
+<a class="tool tool-link" href="https://github.com/GreyDGL/PentestGPT" target="_blank" rel="noopener noreferrer"><b>PentestGPT</b><small>Review the research project and its documentation for controlled training environments.</small><span class="tool-action">Open project repository ↗</span></a>
+<a class="tool tool-link" href="https://github.com/Significant-Gravitas/AutoGPT" target="_blank" rel="noopener noreferrer"><b>AutoGPT</b><small>Explore agent workflows, task boundaries and human oversight.</small><span class="tool-action">Open official repository ↗</span></a>
+<a class="tool tool-link" href="https://github.com/aliasrobotics/CAI" target="_blank" rel="noopener noreferrer"><b>CAI</b><small>Read the archived Cybersecurity AI research framework. It is no longer maintained.</small><span class="tool-action">Read archived research ↗</span></a>
+<a class="tool tool-link" href="https://ai.meta.com/llama/purple-llama/" target="_blank" rel="noopener noreferrer"><b>CyberSecEval</b><small>Study Meta's cybersecurity safety evaluations and defensive AI benchmarks.</small><span class="tool-action">Open Meta research ↗</span></a>
+<a class="tool tool-link" href="https://genai.owasp.org/" target="_blank" rel="noopener noreferrer"><b>HackGPT: threat awareness</b><small>Learn defensive generative-AI security concepts through OWASP guidance.</small><span class="tool-action">Open OWASP learning resource ↗</span></a>
+<a class="tool tool-link" href="https://www.cisa.gov/sites/default/files/publications/Phishing%20General%20Security%20Postcard_6.24.2021_508cV2.pdf" target="_blank" rel="noopener noreferrer"><b>FraudGPT: fraud awareness</b><small>Recognize social engineering and phishing warning signs. Defensive learning only.</small><span class="tool-action">Read CISA safety guide ↗</span></a>
+<a class="tool tool-link" href="https://www.cisa.gov/sites/default/files/publications/Phishing%20General%20Security%20Postcard_6.24.2021_508cV2.pdf" target="_blank" rel="noopener noreferrer"><b>WormGPT: threat awareness</b><small>Understand malicious-AI risks and practical ways to recognize phishing attempts.</small><span class="tool-action">Read CISA safety guide ↗</span></a>
 </div>
 <div class="notice"><strong>Responsible-use commitment:</strong> WormGPT and FraudGPT are covered only to help learners recognize and defend against malicious activity. This academy does not provide operational access, prompts or instructions for fraud, phishing, malware, credential theft or unauthorized intrusion.</div>
 </section>
