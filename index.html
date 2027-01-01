@@ -233,6 +233,21 @@ input:focus,textarea:focus,select:focus{outline:3px solid rgba(21,94,239,.16)!im
 @keyframes academy-color-flow{to{background-position:250% center}}
 @media(hover:hover){.footer-motion:hover .footer-marquee{animation-play-state:paused}}
 @media(prefers-reduced-motion:reduce){.footer-marquee,.footer-marquee span{animation:none}.footer-motion{overflow-x:auto}.footer-marquee{width:auto;white-space:normal;flex-wrap:wrap;justify-content:center}}
+
+/* Refined learner gallery: responsive cards, clear focus and comfortable mobile spacing */
+.community{padding-top:clamp(30px,5vw,58px);padding-bottom:clamp(34px,5vw,60px)}
+.community-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
+.community-card{display:flex;flex-direction:column;align-items:center;min-height:100%;padding:22px 18px;border:1px solid #e2e8f0;border-radius:22px;background:#fff;box-shadow:0 8px 26px rgba(15,35,65,.07);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.community-card:hover{transform:translateY(-3px);border-color:#b8d3f5;box-shadow:0 14px 32px rgba(15,35,65,.12)}
+.community-avatar{width:104px;height:104px;flex:0 0 104px;margin:0 auto 15px;border:4px solid #fff;box-shadow:0 0 0 1px #dce6f2,0 8px 20px rgba(20,50,90,.12)}
+.community-card h3{font-size:1rem;line-height:1.35;text-align:center;margin:2px 0 7px}
+.community-card p{min-height:3.1em;max-width:28ch;text-align:center;margin:0 auto 14px;line-height:1.55}
+.community-card .tag{margin-top:auto;max-width:100%;text-align:center;white-space:normal;line-height:1.35}
+.community-note{padding:16px 18px;border:1px solid #d6e6fb;border-left:4px solid #1a73e8;border-radius:14px;background:#f6faff;color:#40536a}
+.community-note strong{color:#174ea6}
+@media(max-width:760px){.community-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.community-card{padding:17px 12px;border-radius:17px}.community-avatar{width:84px;height:84px;flex-basis:84px}.community-card p{min-height:4.4em;font-size:.83rem}}
+@media(max-width:360px){.community-grid{grid-template-columns:1fr}.community-card p{min-height:0}}
+@media(prefers-reduced-motion:reduce){.community-card{transition:none}.community-card:hover{transform:none}}
 </style>
 
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -344,8 +359,8 @@ input:focus,textarea:focus,select:focus{outline:3px solid rgba(21,94,239,.16)!im
 <div class="wrap stats" aria-label="Academy focus areas"><div class="stat"><strong>3</strong>Learning stages</div><div class="stat"><strong>10</strong>AI & security topics</div><div class="stat"><strong>Ethical</strong>Responsible-use focus</div><div class="stat"><strong>Self-paced</strong>Independent study</div></div>
 <section class="wrap" id="about"><div class="eyebrow">About the academy</div><h2>Meet Theophilus Boateng</h2><div class="profile-section"><figure class="profile-photo-wrap"><img class="profile-photo" src="theophilus-profile.webp" alt="Theophilus Boateng in a blue suit with the academy’s cybersecurity-themed profile design" width="256" height="246" loading="lazy" decoding="async"><figcaption class="profile-caption">Theophilus Boateng</figcaption></figure><div class="profile-copy"><div class="profile-kicker">Founder &amp; Academy Profile</div><h3>Welcome to THEOPHILUS BOATENG TECH LEARNING</h3><p>This platform shares beginner-friendly self-study resources in cybersecurity, networking, Linux, ethical security testing, defensive security and AI safety.</p><p>Our learning pathways, practical browser-based exercises and responsible-use guidance are designed to help learners build their knowledge step by step. Explore the academy and begin with the foundations that match your experience.</p><span class="profile-pill">Learn · Practice · Defend · Grow</span></div></div></section>
 <section class="wrap community" id="community" aria-labelledby="community-title">
-<div class="eyebrow">People behind the progress</div><h2 id="community-title">A growing community of tech learners</h2>
-<p class="sub">Explore the different learning paths represented in our academy. These 18 illustrated profile avatars are sample learner personas, not photographs or testimonials from real students.</p>
+<div class="eyebrow">Our learning community</div><h2 id="community-title">Learner gallery</h2>
+<p class="sub">Meet the learning paths represented in our academy. Illustrated profiles are clearly marked as sample personas; real learner photographs are shown only with permission.</p>
 <div class="community-grid">
 <article class="community-card"><div class="community-avatar avatar-a" aria-hidden="true"><img src="/store-assets/community/learner-01.svg" alt="" loading="lazy" width="86" height="86"></div><h3>Cybersecurity learner</h3><p>Learning safe digital habits and online protection.</p><span class="tag">Cybersecurity</span></article>
 <article class="community-card"><div class="community-avatar avatar-b" aria-hidden="true"><img src="/store-assets/community/learner-02.svg" alt="" loading="lazy" width="86" height="86"></div><h3>Networking learner</h3><p>Building confidence with networks and connectivity.</p><span class="tag">Networking</span></article>
@@ -366,7 +381,7 @@ input:focus,textarea:focus,select:focus{outline:3px solid rgba(21,94,239,.16)!im
 <article class="community-card"><div class="community-avatar avatar-q" aria-hidden="true"><img src="/store-assets/community/learner-17.svg" alt="" loading="lazy" width="86" height="86"></div><h3>Digital creator</h3><p>Combining creativity with practical technology skills.</p><span class="tag">Digital creativity</span></article>
 <article class="community-card"><div class="community-avatar avatar-r" aria-hidden="true"><img src="/store-assets/community/learner-18.svg" alt="" loading="lazy" width="86" height="86"></div><h3>IT support learner</h3><p>Learning troubleshooting and user support fundamentals.</p><span class="tag">IT support</span></article>
 </div>
-<p class="community-note">Would you like your real learner profile featured here? Contact the academy when a verified student showcase programme is available. Photos and personal details will only be published with permission.</p>
+<p class="community-note"><strong>Real learner spotlight:</strong> We publish genuine learner photographs only after confirming permission from the person shown. The uploaded learner photograph still needs to be added as a website image asset before it can appear in this gallery.</p>
 </section>
 <section class="wrap" id="courses"><div class="eyebrow">Learning pathways</div><h2>Choose your cybersecurity journey</h2><p class="sub">Start at the right level. Each pathway below is a curriculum outline; lesson delivery, enrolment and student progress tracking will be added as the platform grows.</p>
 <div class="path-grid">
