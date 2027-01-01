@@ -1,3 +1,4 @@
+// Mobile smoke tests run against the checked-out homepage source using emulated iPhone and Pixel viewports.
 const { chromium, devices } = require('playwright');
 const http = require('node:http');
 const fs = require('node:fs');
