@@ -20,3 +20,16 @@ The repository currently contains a TWA manifest proposal, not a compiled Androi
 8. Upload the signed AAB to Play Console and complete its testing and policy forms.
 
 No signing key, signed AAB, Play Console submission or approval currently exists.
+
+## Windows signing helper
+
+After the Bubblewrap TWA project has been initialized and the original upload key has been located, run the guarded PowerShell helper from the repository:
+
+```powershell
+Set-ExecutionPolicy -Scope Process Bypass
+.\mobile\android\BUILD-RELEASE-WINDOWS.ps1 -KeystorePath "$HOME\TBTL-Android-Upload-Key.p12" -ProjectDirectory "$HOME\TBTL-Android"
+```
+
+The helper checks for the original PKCS12 file and alias `tbtl`, updates the local TWA manifest to point to that key, and runs Bubblewrap to produce a signed APK and AAB. It never creates or replaces a key. If the key is stored elsewhere, pass its actual path with `-KeystorePath`. Do not commit the keystore or password file to GitHub.
+
+The script does not publish Digital Asset Links or upload to Google Play. If Play App Signing is enabled, obtain the app-signing certificate fingerprint from Play Console and use that fingerprint for Digital Asset Links; do not assume the upload-key fingerprint is the installed app's certificate.
