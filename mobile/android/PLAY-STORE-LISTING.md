@@ -32,7 +32,7 @@ Use the academy to access learning resources and an AI tutor. An internet connec
 
 ## Website publication status
 
-The latest homepage commit `54c2a5783371721935c0a95a548cf85a91fb690d`, including clickable cybersecurity resource cards and responsive mobile layout improvements, has now been deployed to Vercel production and reached READY status. Production URL: https://theophilus-boateng-tech-learning.vercel.app/ Production URL: https://theophilus-boateng-tech-learning.vercel.app/
+The latest homepage commit `54c2a5783371721935c0a95a548cf85a91fb690d`, including clickable cybersecurity resource cards and responsive mobile layout improvements, has now been deployed to Vercel production and reached READY status. Production URL: https://theophilus-boateng-tech-learning.vercel.app/
 
 ## Release checklist
 
