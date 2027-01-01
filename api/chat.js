@@ -1,5 +1,5 @@
 // Vercel serverless endpoint for Theophilus Boateng Tech Learning's AI tutor.
-// Required Vercel environment variables: OPENAI_API_KEY and ALLOWED_ORIGIN.
+// Required Vercel environment variables: ALLOWED_ORIGIN and either OPENAI_API_KEY or GEMINI_API_KEY.
 // Optional: OPENAI_MODEL and OPENAI_REASONING_EFFORT.
 // Never expose provider credentials in browser code or GitHub.
 
