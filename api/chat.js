@@ -259,8 +259,8 @@ module.exports = async function handler(req, res) {
         liveSearchContext = "\n\nLive web search could not be completed. Be transparent that current sources were unavailable.";
       }
     }
-    const configuredModel = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
-    const model = /^[a-zA-Z0-9._-]{1,100}$/.test(configuredModel) ? configuredModel : "gemini-3.5-flash-lite";
+    const configuredModel = process.env.GEMINI_MODEL || "gemini-3.8-flash";
+    const model = /^[a-zA-Z0-9._-]{1,100}$/.test(configuredModel) ? configuredModel : "gemini-3.8-flash";
     const geminiContents = messages.map((message) => ({
       role: message.role === "assistant" ? "model" : "user",
       parts: [{ text: message.content }]

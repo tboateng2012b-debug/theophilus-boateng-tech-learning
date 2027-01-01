@@ -38,6 +38,8 @@ jobs:
           node --check api/generate-image.js
           node --check api/generate-video.js
           node --check api/video-status.js
+      - name: Verify AI services stay disabled without owner API keys
+        run: node mobile/tests/api-configuration-test.cjs
           node --check api/generate-video.js
           node --check api/video-status.js
       - name: Test iPhone and Android layouts
