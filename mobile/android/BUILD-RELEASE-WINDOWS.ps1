@@ -43,7 +43,9 @@ if (-not $manifest.signingKey) {
     $manifest.signingKey.path = $KeystorePath
     $manifest.signingKey.alias = "tbtl"
 }
-$manifest | ConvertTo-Json -Depth 100 | Set-Content -LiteralPath $manifestPath -Encoding UTF8
+$manifestJson = $manifest | ConvertTo-Json -Depth 100
+$utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+[System.IO.File]::WriteAllText($manifestPath, $manifestJson, $utf8NoBom)
 
 Write-Host "Checking the existing PKCS12 key and alias. Enter its password in the PowerShell prompt; do not paste it into chat." -ForegroundColor Cyan
 & keytool -list -keystore $KeystorePath -storetype PKCS12 -alias "tbtl"
