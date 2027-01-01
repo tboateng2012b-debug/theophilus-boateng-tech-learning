@@ -43,6 +43,12 @@ const failures = [];
 
     if (!response || !response.ok()) failures.push(`${deviceName}: homepage did not return HTTP 2xx`);
     const title = await page.title();
+    // The gallery uses lazy-loaded SVG portraits; request all of them before measuring.
+    await page.locator('#community .community-card img').evaluateAll(images => images.forEach(image => { image.loading = 'eager'; }));
+    await page.waitForFunction(() => {
+      const images = [...document.querySelectorAll('#community .community-card img')];
+      return images.length === 18 && images.every(image => image.complete && image.naturalWidth > 0);
+    }, null, { timeout: 30000 }).catch(() => {});
     if (!title.includes('THEOPHILUS BOATENG TECH LEARNING')) failures.push(`${deviceName}: page title is missing the academy name`);
 
     const layout = await page.evaluate(() => ({
