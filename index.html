@@ -570,4 +570,5 @@ academyInstallButton.addEventListener('click',async()=>{if(!academyInstallPrompt
 window.addEventListener('appinstalled',()=>{academyInstallButton.hidden=true;});
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/service-worker.js').catch(error=>console.warn('Academy offline setup could not start:',error)));}
 </script>
+<!-- Homepage mobile responsiveness checks are maintained in mobile/tests. -->
 </body></html>
