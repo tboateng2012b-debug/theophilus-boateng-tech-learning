@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Downloadable Ghana SHS Year One study notes and revision papers."><title>SHS One Downloadable Notes & Revision Papers | Theophilus Boateng Tech Learning</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7fb;color:#172b4d;font:16px/1.7 system-ui,sans-serif}header,main,footer{width:min(1050px,92%);margin:auto}header{padding:18px 0;border-bottom:1px solid #dce5f0}a{color:#155eef}header a{text-decoration:none;font-weight:800;color:#172b4d}.hero{padding:36px 0 18px}h1{font-size:clamp(2rem,5vw,3.1rem);line-height:1.12;margin:8px 0}h2{margin:0 0 10px}h3{margin:0 0 7px}.muted{color:#52627a}.panel{background:#fff;border:1px solid #dce5f0;border-radius:15px;padding:20px;margin:16px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:13px}.subject{border:1px solid #dce5f0;border-radius:12px;padding:16px;background:#fff}.btn{border:0;border-radius:9px;background:#155eef;color:white;padding:10px 14px;font:inherit;font-weight:750;cursor:pointer}.btn.alt{background:#eaf1ff;color:#155eef}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.note{background:#eaf1ff;border-left:4px solid #155eef;border-radius:9px;padding:13px 16px}.paper{border-top:1px solid #e5ebf3;padding:14px 0}.q{margin:8px 0}.small{font-size:.9rem;color:#65748b}footer{padding:25px 0;color:#65748b;border-top:1px solid #dce5f0;margin-top:30px}
+</style></head><body>
+<header><a href="./">THEOPHILUS BOATENG TECH LEARNING</a> · <a href="./shs-year-one-study-centre.html">Back to SHS Year One Study Centre</a></header>
+<main><section class="hero"><div class="muted">GHANA · SENIOR HIGH SCHOOL · YEAR ONE</div><h1>Downloadable Study Notes & Revision Papers</h1><p class="muted">Use these concise revision notes to review key ideas, then practise with the question papers. Each download is a plain text document that opens on phones and computers. You can print it or save it as PDF from your device.</p><div class="note"><strong>Study guidance:</strong> This is a supplementary revision resource, not an official examination paper or a replacement for your teacher’s notes. Subject combinations and the order of topics may differ by school. Check your current class scheme and the <a href="https://nacca.gov.gh/secondary-education-curriculum/" target="_blank" rel="noopener">NaCCA curriculum</a>.</div></section>
+<section class="panel"><h2>Download all materials</h2><p class="muted">One combined pack with subject notes and three mixed revision papers.</p><button class="btn" onclick="downloadFile('SHS-One-Complete-Revision-Pack.txt',allPack)">Download complete revision pack</button></section>
+<section class="panel"><h2>Subject study notes</h2><div class="grid" id="subjects"></div></section>
+<section class="panel"><h2>Mixed revision papers</h2><p class="muted">Attempt each paper under timed conditions, then check the answer guide at the end of the download.</p><div id="papers"></div></section>
+</main><footer>© <span id="year"></span> THEOPHILUS BOATENG TECH LEARNING · Learn · Practise · Grow</footer>
+<script>
+const notes=[
+["English Language",`READING AND COMPREHENSION
+Read the whole passage before answering. Identify the topic, main idea, supporting details, writer’s purpose and intended audience. Use context to infer unfamiliar words. A summary should keep the key points and remove repetition and minor examples.
+
+GRAMMAR
+A sentence expresses a complete thought. A subject tells who or what the sentence is about; a predicate says something about the subject. Check subject–verb agreement: “The learner writes”; “The learners write”. Tense shows time and should remain consistent unless meaning requires a change. Punctuation helps readers understand sentence structure.
+
+WRITING
+A paragraph develops one central idea. Begin with a topic sentence, support it with explanations or examples, and close or link to the next idea. An essay normally has an introduction, organised body paragraphs and a conclusion. Plan, draft, revise for meaning, edit grammar and proofread spelling.
+
+REVISION CHECK
+Distinguish fact from opinion. Use evidence from a passage. Avoid copying a passage when a question asks you to explain in your own words.`],
+["Core Mathematics",`NUMBER, FRACTIONS AND PERCENTAGES
+A fraction represents part of a whole. To add fractions, use a common denominator. Convert a percentage to a decimal by dividing by 100. To find p% of N, calculate (p/100) × N. Percentage change = (change/original value) × 100%.
+
+RATIO AND PROPORTION
+A ratio compares quantities. Simplify by dividing each term by the same common factor. Keep units consistent. If 2:3 represents two parts and three parts, the total is five equal parts.
+
+ALGEBRA
+Collect like terms. Whatever operation is applied to one side of an equation must also be applied to the other side. Example: 4x − 6 = 18; add 6 to get 4x = 24; divide by 4, x = 6.
+
+GEOMETRY AND MEASUREMENT
+Perimeter is the distance around a shape. Area measures surface. Rectangle area = length × width; triangle area = 1/2 × base × perpendicular height. Volume of a cuboid = length × width × height. Include square units for area and cubic units for volume.
+
+STATISTICS
+Mean = sum of values ÷ number of values. Median is the middle value after arranging data. Mode is the most frequent value. Range = largest − smallest.`],
+["Additional Mathematics",`INDICES
+For a non-zero base a: a^m × a^n = a^(m+n); a^m ÷ a^n = a^(m−n); (a^m)^n = a^(mn); a^0 = 1. Follow the conditions on denominators and bases.
+
+SURDS
+A surd is an irrational root left in exact form. Simplify by taking out square factors: √72 = √(36×2) = 6√2.
+
+QUADRATICS
+A quadratic equation has form ax² + bx + c = 0, where a is not zero. Methods include factorisation, completing the square and the quadratic formula. If (x−2)(x−5)=0, then x=2 or x=5.
+
+FUNCTIONS AND GRAPHS
+A function maps each allowed input to exactly one output. Substitute carefully and state the domain when restricted. For a straight line y=mx+c, m is the gradient and c is the vertical intercept.
+
+TRIGONOMETRY
+In a right-angled triangle: sin θ = opposite/hypotenuse; cos θ = adjacent/hypotenuse; tan θ = opposite/adjacent. Check calculator angle mode before evaluating.`],
+["Physics",`MEASUREMENT
+Use SI units: metre (m), kilogram (kg), second (s), ampere (A), kelvin (K), mole (mol) and candela (cd). Record measurements with units and sensible precision. Convert units before substituting into equations.
+
+MOTION
+Average speed = total distance ÷ total time. Average velocity = displacement ÷ time. Acceleration = change in velocity ÷ time. A distance–time graph’s gradient represents speed; a velocity–time graph’s gradient represents acceleration.
+
+FORCES
+A force can change motion or shape. Resultant force is the vector sum of forces. Newton’s second law: resultant force F = mass m × acceleration a. Weight W = mass × gravitational field strength.
+
+ENERGY
+Energy is transferred, not created or destroyed in an isolated system. Kinetic energy = 1/2 mv²; gravitational potential energy near Earth = mgh. Power = energy transferred ÷ time.
+
+ELECTRICITY
+Current is rate of flow of charge. Potential difference is energy transferred per unit charge. For an ohmic conductor at constant temperature, V=IR. Follow laboratory safety instructions and never experiment with mains electricity.`],
+["Chemistry",`PARTICLES AND ATOMS
+Matter is made of particles. An atom contains a nucleus with protons and neutrons, with electrons in surrounding energy levels. Atomic number is the number of protons. In a neutral atom, proton number equals electron number. Isotopes have the same proton number but different neutron numbers.
+
+ELEMENTS, COMPOUNDS AND MIXTURES
+An element contains one type of atom. A compound contains elements chemically combined in fixed proportions. A mixture contains substances not chemically combined and can often be separated physically.
+
+SEPARATION
+Filtration separates an insoluble solid from a liquid. Evaporation can recover a dissolved solid. Distillation separates using boiling points and can collect a solvent. Chromatography separates substances according to their different movement through stationary and mobile phases.
+
+CHEMICAL REACTIONS
+A chemical equation represents reactants forming products. Balance equations by changing coefficients, not chemical formula subscripts. In a closed system, atoms are conserved.
+
+ACIDS AND BASES
+Acids produce hydrogen ions in aqueous solution; alkalis are soluble bases that produce hydroxide ions. Indicators show approximate pH. Use eye protection and follow teacher instructions when handling chemicals.`],
+["Biology",`CELLS
+The cell is the basic unit of life. Cell membrane controls movement into and out of the cell; cytoplasm is where many reactions occur; nucleus contains genetic material. Plant cells typically have a cellulose cell wall, chloroplasts in photosynthetic tissues and a large permanent vacuole.
+
+LEVELS OF ORGANISATION
+Cells form tissues; tissues form organs; organs work together in organ systems; systems make an organism.
+
+NUTRITION AND PHOTOSYNTHESIS
+Photosynthesis uses light energy to make glucose from carbon dioxide and water, releasing oxygen. Chlorophyll absorbs light. Plants use glucose in respiration, growth and storage. A balanced diet supplies energy and nutrients for growth, repair and health.
+
+TRANSPORT AND ECOLOGY
+Diffusion is net movement of particles from higher to lower concentration. Osmosis is net movement of water through a selectively permeable membrane. Ecosystems contain organisms interacting with each other and their physical environment. Food chains show feeding relationships and energy transfer.
+
+HEALTH AND SAFETY
+Use microscopes and biological samples as instructed. Never taste laboratory materials. Wash hands after practical work.`],
+["Geography",`THE EARTH AND MAPS
+Latitude measures angular distance north or south of the Equator; longitude measures east or west of the Prime Meridian. Map scale relates map distance to ground distance. Use a key, direction and grid references to interpret maps.
+
+WEATHER AND CLIMATE
+Weather describes short-term atmospheric conditions; climate describes long-term patterns. Elements include temperature, rainfall, wind, humidity and air pressure. Equatorial areas are generally warm, but local conditions vary with altitude, distance from the sea and relief.
+
+LANDFORMS AND PROCESSES
+Weathering breaks down rock in place. Erosion removes and transports material. Deposition occurs when transported material is dropped. Rivers, waves, wind and ice shape landscapes.
+
+POPULATION AND SETTLEMENT
+Population distribution is how people are spread over an area. Density = population ÷ land area. Push factors encourage people to leave a place; pull factors attract them elsewhere. Settlement patterns are influenced by water, relief, jobs, transport and services.
+
+ENVIRONMENT
+Sustainable resource use meets present needs without damaging the ability of future generations to meet theirs. Consider soil conservation, clean water, forest protection and responsible waste management.`],
+["Agricultural Science",`SOIL
+Soil supports plant roots and supplies water and mineral nutrients. Soil texture depends on sand, silt and clay proportions. Organic matter improves structure and can support soil organisms. Prevent erosion with cover crops, contour farming, mulching and appropriate drainage.
+
+CROP PRODUCTION
+Select suitable seeds and varieties, prepare land responsibly, plant at recommended spacing, manage weeds and pests, and harvest at maturity. Crop rotation can help manage pests and maintain soil fertility.
+
+PLANT NUTRITION
+Plants require nutrients such as nitrogen, phosphorus and potassium. Nitrogen supports leafy growth; phosphorus supports root development and energy transfer; potassium supports several plant processes and stress tolerance. Apply fertiliser according to soil and crop recommendations.
+
+ANIMAL PRODUCTION
+Good animal husbandry includes suitable housing, clean water, balanced feed, hygiene, disease prevention and humane handling. Seek trained veterinary advice for illness.
+
+FARM MANAGEMENT
+Keep records of inputs, labour, costs, yields and sales. Profit = total revenue − total cost. Choose practices that protect soil, water, biodiversity and farm workers.`],
+["Social Studies & History",`SOCIAL STUDIES
+Society includes people, institutions, culture and relationships. Rights go with responsibilities. Citizenship includes participation, respect for laws, tolerance and service. Democratic governance depends on accountability, rule of law, participation and protection of rights.
+
+GHANA AND CIVIC LIFE
+Study the Constitution, national institutions, local government and the responsibilities of citizens using your teacher’s approved materials. Verify dates and current office holders from reliable official sources.
+
+HISTORY
+History studies and interprets evidence about the past. Sources may be primary (created during the period) or secondary (later analysis). Consider who created a source, when, why, for whom and what evidence supports its claims. Distinguish chronology, cause, consequence and continuity.
+
+STUDY METHOD
+Build a timeline for events. Compare different accounts. Do not assume that one source tells the whole story. Explain how evidence supports a conclusion.`],
+["Computing / ICT",`COMPUTER SYSTEMS
+Hardware is the physical equipment; software is the programs and instructions. Input devices enter data, processing transforms it, output presents information and storage keeps data. An operating system manages hardware and provides services for applications.
+
+DATA AND INFORMATION
+Data are raw facts; information is data processed into a useful form. Check accuracy, relevance, completeness and timeliness. A spreadsheet stores data in cells arranged in rows and columns. A formula begins with an equals sign.
+
+NETWORKS AND INTERNET
+A network connects devices to share data and resources. A router forwards traffic between networks. The internet is a global network of networks; the web is a service that uses the internet. Use strong unique passwords and multi-factor authentication where available.
+
+ALGORITHMS AND PROGRAMMING
+An algorithm is a finite, ordered set of steps to solve a problem. Sequence runs instructions in order; selection chooses between paths; iteration repeats steps. Test with normal, boundary and invalid inputs.
+
+CYBER SAFETY
+Do not share passwords or one-time codes. Check sender addresses and links. Keep software updated, back up important work and report suspicious activity to a trusted adult or school IT contact.`],
+["Physical Education & Health",`FITNESS
+Health-related fitness includes cardiorespiratory endurance, muscular strength, muscular endurance, flexibility and body composition. Skill-related fitness includes agility, balance, coordination, power, reaction time and speed.
+
+TRAINING
+A safe session includes warm-up, main activity and cool-down. Progress gradually. The FITT principle describes frequency, intensity, time and type. Rest, hydration and suitable clothing support safe activity.
+
+HEALTH
+A balanced diet, sleep, hygiene, safe relationships and regular physical activity support wellbeing. Do not exercise through severe pain, dizziness or breathing difficulty; stop and seek appropriate help.
+
+SPORTSMANSHIP
+Follow rules, respect officials and opponents, cooperate with teammates and value fair play. Adapt activities to ability and safety needs.`],
+["General Science",`SCIENTIFIC METHOD
+Ask a clear question, research background, propose a testable hypothesis, identify variables, plan a fair test, collect data, analyse results and communicate a conclusion. Repeat measurements where possible.
+
+VARIABLES
+The independent variable is changed deliberately. The dependent variable is measured. Controlled variables are kept the same. A fair test changes one independent variable at a time where practical.
+
+MEASUREMENT AND DATA
+Use suitable instruments, units and tables. A graph should have labelled axes, units and an appropriate scale. Distinguish observations from explanations. Report uncertainty honestly.
+
+LABORATORY SAFETY
+Follow teacher instructions, wear required protective equipment, label materials and report spills or breakages immediately. Never taste or directly smell unknown substances.`],
+["Robotics & Engineering Foundations",`ENGINEERING DESIGN
+Identify a real need, define constraints, research, sketch possible solutions, select materials, build a safe prototype, test it and improve the design. Constraints include cost, time, strength, size and available materials.
+
+SIMPLE MACHINES
+Levers, pulleys, wheels and axles, inclined planes, wedges and screws can change the size or direction of a force. Mechanical advantage compares output force with input force. Real machines lose some energy through friction.
+
+ELECTRONICS
+A circuit needs a complete conducting path. A switch opens or closes the path. A resistor limits current. LEDs are polarity-sensitive and need appropriate current limiting. Use low-voltage classroom kits under supervision.
+
+ROBOTICS
+A robot combines sensors, a controller, actuators and a power source. A sensor detects conditions; the controller processes inputs; actuators produce movement or action. Test one subsystem at a time.
+
+SAFETY
+Disconnect power before changing wiring. Do not connect classroom electronics to mains electricity. Keep liquids away from equipment and follow supervision.`]
+];
+const papers=[
+["Revision Paper 1 — Mathematics & Science",`1. Calculate 18% of 250.
+2. Solve 5x − 4 = 31.
+3. A learner walks 240 m in 80 s. Find average speed.
+4. State the SI unit of force.
+5. Explain one difference between an element and a compound.
+6. Name the cell structure that controls movement into and out of a cell.
+7. State one method of preventing soil erosion.
+8. What is the role of chlorophyll in photosynthesis?
+9. A rectangle is 8 cm long and 5 cm wide. Find its area.
+10. State one laboratory safety rule.`,`1. 0.18 × 250 = 45.
+2. 5x = 35, so x = 7.
+3. 240 ÷ 80 = 3 m/s.
+4. Newton (N).
+5. An element has one type of atom; a compound has different elements chemically combined in fixed proportions.
+6. Cell membrane.
+7. Any suitable method: mulching, cover crops, contour farming or terracing.
+8. It absorbs light energy for photosynthesis.
+9. 8 × 5 = 40 cm².
+10. Example: wear required eye protection and follow the teacher’s instructions.`],
+["Revision Paper 2 — English, Geography & Social Studies",`1. What is the main idea of a passage?
+2. Name two features of a well-organised essay.
+3. Explain the difference between weather and climate.
+4. What does map scale show?
+5. Define population density.
+6. Give one example of a primary historical source.
+7. State one responsibility of a citizen.
+8. Explain one push factor and one pull factor in migration.
+9. Why should a writer support an argument with evidence?
+10. State one way to reduce environmental damage in a community.`,`1. The central point the passage communicates.
+2. Any two: introduction, logically ordered body paragraphs, conclusion, clear paragraphing.
+3. Weather is short-term atmospheric condition; climate is long-term pattern.
+4. The relationship between map distance and ground distance.
+5. Population divided by land area.
+6. Example: a letter, photograph, diary or official record created during the period studied.
+7. Example: obey lawful rules, respect others’ rights or participate responsibly.
+8. Push factor drives people away; pull factor attracts them to a place.
+9. Evidence makes claims more convincing and allows readers to assess them.
+10. Example: proper waste disposal, tree planting or protecting water sources.`],
+["Revision Paper 3 — Computing, Agriculture & General Studies",`1. Distinguish hardware from software.
+2. What is an algorithm?
+3. Name two ways to protect an online account.
+4. What does a router do?
+5. State two practices that support healthy livestock.
+6. Name the three common primary plant nutrients.
+7. What is an independent variable in an experiment?
+8. State two components of a simple robot.
+9. What does the FITT principle stand for?
+10. Give one reason farm records are useful.`,`1. Hardware is physical equipment; software is programs and instructions.
+2. A finite, ordered set of steps for solving a problem.
+3. Use a strong unique password and multi-factor authentication; never share one-time codes.
+4. Forwards data between networks.
+5. Clean water, suitable housing, balanced feed, hygiene, disease prevention or humane handling.
+6. Nitrogen, phosphorus and potassium.
+7. The factor deliberately changed by the investigator.
+8. Any two: sensor, controller, actuator or power source.
+9. Frequency, intensity, time and type.
+10. They help track costs, inputs, yields, sales and profit.`]
+];
+function downloadFile(name,text){const blob=new Blob([text],{type:"text/plain;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url)}
+const allPack=notes.map(n=>"===== "+n[0]+" =====\n"+n[1]).join("\n\n")+papers.map(p=>"\n\n===== "+p[0]+" =====\nQUESTIONS\n"+p[1]+"\n\nANSWER GUIDE\n"+p[2]).join("\n");
+const host=document.getElementById("subjects");notes.forEach((n,i)=>{const d=document.createElement("article");d.className="subject";d.innerHTML="<h3>"+n[0]+"</h3><p class='small'>Detailed revision notes</p><button class='btn alt' type='button'>Download notes</button>";d.querySelector("button").addEventListener("click",()=>downloadFile("SHS-One-"+n[0].replace(/[^a-z0-9]+/gi,"-")+"-Notes.txt",n[1]));host.appendChild(d)});
+const ph=document.getElementById("papers");papers.forEach((p,i)=>{const d=document.createElement("article");d.className="paper";d.innerHTML="<h3>"+p[0]+"</h3><p class='small'>10 practice questions with answer guide</p><button class='btn alt' type='button'>Download revision paper</button>";d.querySelector("button").addEventListener("click",()=>downloadFile("SHS-One-Revision-Paper-"+(i+1)+".txt",p[0]+"\n\nQUESTIONS\n"+p[1]+"\n\nANSWER GUIDE\n"+p[2]));ph.appendChild(d)});
+document.getElementById("year").textContent=new Date().getFullYear();
+</script></body></html>
