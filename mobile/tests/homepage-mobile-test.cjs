@@ -51,6 +51,8 @@ const failures = [];
       body: document.body.scrollWidth,
       h1: document.querySelector('h1')?.innerText || '',
       toolCards: document.querySelectorAll('a.tool-link').length,
+      communityCards: document.querySelectorAll('#community .community-card').length,
+      portraitsLoaded: [...document.querySelectorAll('#community .community-card img')].filter(img => img.complete && img.naturalWidth > 0).length,
       toolColumns: getComputedStyle(document.querySelector('.toolgrid')).gridTemplateColumns.split(' ').length,
       tutor: Boolean(document.querySelector('#tutor')),
       search: Boolean(document.querySelector('#academySearchForm'))
@@ -59,6 +61,7 @@ const failures = [];
       failures.push(`${deviceName}: horizontal overflow (${layout.document}px document / ${layout.viewport}px viewport)`);
     }
     if (layout.toolCards !== 10) failures.push(`${deviceName}: expected 10 clickable security resource cards, found ${layout.toolCards}`);
+    if (layout.communityCards !== 18 || layout.portraitsLoaded !== 18) failures.push(`${deviceName}: expected 18 loaded learner portraits, found ${layout.portraitsLoaded}/${layout.communityCards}`);
     if (layout.toolColumns !== 2) failures.push(`${deviceName}: expected a 2-column security card grid on phone, found ${layout.toolColumns}`);
     if (!layout.tutor || !layout.search || !layout.h1) failures.push(`${deviceName}: a key homepage element is missing`);
 
