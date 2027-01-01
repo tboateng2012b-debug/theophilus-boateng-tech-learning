@@ -50,8 +50,10 @@ async function pollVideoStatus(){
   const response=await fetch("/api/video-status?id="+encodeURIComponent(activeVideoTask),{cache:"no-store"});
   const data=await response.json().catch(()=>({}));
   if(!response.ok)throw new Error(data.error||"Could not check video status.");
-  if(data.status==="SUCCEEDED"&&data.videoUrl){
-   window.clearTimeout(videoPollTimer);video.src=data.videoUrl;video.hidden=false;video.style.display="block";download.href=data.videoUrl;download.hidden=false;status.textContent="Your video is ready. You can watch it below or download it.";return;
+  if(data.status==="SUCCEEDED"&&(data.videoData||data.videoUrl)){
+   window.clearTimeout(videoPollTimer);
+   const videoUrl=data.videoData?"data:"+(data.mimeType||"video/mp4")+";base64,"+data.videoData:data.videoUrl;
+   video.src=videoUrl;video.hidden=false;video.style.display="block";download.href=videoUrl;download.hidden=false;status.textContent="Your video is ready. You can watch it below or download it.";return;
   }
   if(data.status==="FAILED"||data.status==="CANCELED"){status.textContent=data.error||"The video could not be completed.";check.disabled=false;return;}
   status.textContent="Video status: "+data.status+". Checking again shortly…";check.disabled=false;videoPollTimer=window.setTimeout(pollVideoStatus,8000);
