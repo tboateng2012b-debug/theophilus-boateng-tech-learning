@@ -215,7 +215,7 @@ module.exports = async function handler(req, res) {
         liveSearchContext = "\n\nLive web search could not be completed. Be transparent that current sources were unavailable.";
       }
     }
-    const configuredModel = process.env.GEMINI_MODEL || "gemini-3.5-flash";
+    const configuredModel = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
     const model = /^[a-zA-Z0-9._-]{1,100}$/.test(configuredModel) ? configuredModel : "gemini-3.5-flash-lite";
     const geminiContents = messages.map((message) => ({
       role: message.role === "assistant" ? "model" : "user",
@@ -244,8 +244,8 @@ module.exports = async function handler(req, res) {
         generationConfig: { maxOutputTokens: 1000, thinkingConfig: { thinkingLevel: "LOW" } }
       };
 
-      // Keep the upstream call short enough to avoid tying up the serverless
-      // function. Flash-Lite is the default for quick classroom questions.
+      // Use Gemini Flash-Lite by default for quick, beginner-friendly classroom questions.
+      // The model can be overridden with GEMINI_MODEL in Vercel when the owner chooses.
       const upstream = await fetch(
         "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent",
         {
