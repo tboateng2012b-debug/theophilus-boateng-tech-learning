@@ -24,7 +24,7 @@ Use the academy to access learning resources and an AI tutor. An internet connec
 **Privacy policy URL:** BLOCKED — identify and publish the app's actual privacy policy before submission. Do not invent a URL.  
 **Support contact:** BLOCKED — add an owner-controlled public support email address.  
 **Store graphics:** BLOCKED — prepare a 512×512 app icon, feature graphic (1024×500), and phone screenshots from the final tested app.  
-**Android App Bundle:** NOT BUILT.  
+**Android App Bundle:** NOT BUILT.\n**Android test APK:** BUILT successfully as a debug-only WebView test wrapper on 1 January 2027. GitHub Actions run: https://github.com/tboateng2012b-debug/theophilus-boateng-tech-learning/actions/runs/53141284797. This is not a signed production release.  
 **Signing:** NOT CONFIGURED. Generate and protect the upload key securely; never commit the keystore or passwords to Git.  
 **Digital Asset Links:** NOT CONFIGURED. Publish the real SHA-256 signing certificate fingerprint at `/.well-known/assetlinks.json` after the signing identity is finalized.
 
@@ -44,7 +44,7 @@ Use the academy to access learning resources and an AI tutor. An internet connec
 
 ## Current status
 
-This document is a draft preparation record, not a Play Store submission. The repository's Android workflow currently validates configuration and website endpoints only; it does not compile an APK or AAB. There is no Play Console app/release in this repository's connected account context.
+This document is a draft preparation record, not a Play Store submission. A debug test APK has been compiled successfully by GitHub Actions. It is a lightweight WebView wrapper for internal testing only. The production TWA, signed release APK/AAB, upload key, Digital Asset Links and Play Console release are still incomplete. There is no Play Console app/release in this repository's connected account context.
 
 ## Official Google guidance
 
