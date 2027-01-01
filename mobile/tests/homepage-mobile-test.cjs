@@ -68,7 +68,7 @@ const failures = [];
       failures.push(`${deviceName}: horizontal overflow (${layout.document}px document / ${layout.viewport}px viewport)`);
     }
     if (layout.toolCards !== 10) failures.push(`${deviceName}: expected 10 clickable security resource cards, found ${layout.toolCards}`);
-    if (layout.communityCards !== 18 || layout.portraitsLoaded !== 18) failures.push(`${deviceName}: expected 18 loaded learner portraits, found ${layout.portraitsLoaded}/${layout.communityCards}`);
+    if (layout.communityCards !== 19 || layout.portraitsLoaded !== 18) failures.push(`${deviceName}: expected 19 gallery personas including one illustrated cap icon, with 18 SVG portraits loaded; found ${layout.portraitsLoaded}/${layout.communityCards}`);
     if (layout.toolColumns !== 2) failures.push(`${deviceName}: expected a 2-column security card grid on phone, found ${layout.toolColumns}`);
     if (!layout.tutor || !layout.search || !layout.h1) failures.push(`${deviceName}: a key homepage element is missing`);
     if (layout.tutorModes !== 2) failures.push(`${deviceName}: expected General Study and Cybersecurity tutor modes, found ${layout.tutorModes}`);
