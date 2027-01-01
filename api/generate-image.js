@@ -55,7 +55,7 @@ module.exports = async function handler(req, res) {
       method: "POST",
       headers: { Authorization: "Bearer " + apiKey, "Content-Type": "application/json" },
       body: JSON.stringify({
-        model: "gpt-image-2.5-flare",
+        model: "gpt-image-2.6-flare",
         prompt: body.prompt.trim(),
         size,
         quality: "medium",
@@ -76,7 +76,7 @@ module.exports = async function handler(req, res) {
     if (typeof encoded !== "string" || !encoded || encoded.length > 24 * 1024 * 1024) {
       return sendError(res, 502, "The image service did not return a usable image.");
     }
-    return res.status(200).json({ imageData: "data:image/png;base64," + encoded, model: "gpt-image-2.5-flare" });
+    return res.status(200).json({ imageData: "data:image/png;base64," + encoded, model: "gpt-image-2.6-flare" });
   } catch (error) {
     console.error("Academy image generation failed:", error && error.message ? error.message : "unknown error");
     return sendError(res, 504, "Image generation took too long. Please try again.");
