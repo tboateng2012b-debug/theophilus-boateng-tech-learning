@@ -299,6 +299,34 @@ input:focus,textarea:focus,select:focus{outline:3px solid rgba(21,94,239,.16)!im
 }
 @media(prefers-reduced-motion:reduce){.community-card{transition:none}.community-card:hover,.community-card:focus-within{transform:none}}
 
+
+/* Gradient academy wordmark motion: gentle vertical float, responsive and accessible */
+.search-brand{
+  background:linear-gradient(105deg,#1769c2 0%,#8b42d6 24%,#d49a2a 48%,#159b75 72%,#1769c2 100%);
+  background-size:260% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:academy-logo-gradient 9s ease-in-out infinite,academy-logo-float 4.8s ease-in-out infinite;
+  transform-origin:center;
+}
+.search-brand .brand-line{color:transparent}
+@keyframes academy-logo-gradient{0%,100%{background-position:0% center}50%{background-position:100% center}}
+@keyframes academy-logo-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.footer-marquee{animation-duration:27s}
+.footer-marquee.reverse{animation-duration:29s}
+@media(max-width:620px){
+ .search-brand{font-size:clamp(21px,7vw,32px);letter-spacing:-.7px;line-height:1.12;max-width:100%;padding-inline:2px}
+ .search-brand .brand-line:nth-child(3){font-size:.68em;letter-spacing:1.1px}
+ .footer-motion{margin-inline:-4px;padding:13px 0}
+ .footer-marquee{gap:22px}
+ .footer-marquee .footer-name{font-size:clamp(14px,4vw,18px)}
+}
+@media(prefers-reduced-motion:reduce){
+ .search-brand{animation:none;background-position:center}
+ .footer-marquee,.footer-marquee span{animation:none}
+ .footer-motion{overflow-x:auto}
+ .footer-marquee{width:auto;white-space:normal;flex-wrap:wrap;justify-content:center}
+}
+
 </style>
 
 <meta name="robots" content="index,follow,max-image-preview:large">
