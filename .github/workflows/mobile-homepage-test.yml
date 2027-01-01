@@ -26,8 +26,6 @@ jobs:
           npm install --no-save playwright@1.55.0
           npx playwright install --with-deps chromium
       - name: Test iPhone and Android layouts
-        env:
-          BASE_URL: https://theophilus-boateng-tech-learning.vercel.app/
         run: node mobile/tests/homepage-mobile-test.cjs
       - name: Upload mobile screenshots
         if: always()
