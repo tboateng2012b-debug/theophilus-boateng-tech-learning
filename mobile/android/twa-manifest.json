@@ -13,8 +13,7 @@
   "backgroundColor": "#f4f7fb",
   "enableNotifications": false,
   "startUrl": "/",
-  "iconUrl": "https://theophilus-boateng-tech-learning.vercel.app/favicon.svg",
-  "maskableIconUrl": "https://theophilus-boateng-tech-learning.vercel.app/favicon.svg",
+  "iconUrl": "https://theophilus-boateng-tech-learning.vercel.app/store-assets/app-icon.svg",
   "splashScreenFadeOutDuration": 300,
   "signingKey": {
     "path": "./android.keystore",
@@ -23,12 +22,13 @@
   "appVersionName": "1.0.0",
   "appVersionCode": 1,
   "shortcuts": [],
-  "generatorApp": "bubblewrap",
+  "generatorApp": "bubblewrap-cli",
   "webManifestUrl": "https://theophilus-boateng-tech-learning.vercel.app/app.webmanifest",
   "fallbackType": "customtabs",
   "features": {
     "playBilling": {
       "enabled": false
     }
-  }
+  },
+  "appVersion": "1.0.0"
 }
