@@ -47,7 +47,7 @@ const failures = [];
     await page.locator('#community .community-card img').evaluateAll(images => images.forEach(image => { image.loading = 'eager'; }));
     await page.waitForFunction(() => {
       const images = [...document.querySelectorAll('#community .community-card img')];
-      return images.length === 18 && images.every(image => image.complete && image.naturalWidth > 0);
+      return images.length === 19 && images.every(image => image.complete && image.naturalWidth > 0);
     }, null, { timeout: 30000 }).catch(() => {});
     if (!title.includes('THEOPHILUS BOATENG TECH LEARNING')) failures.push(`${deviceName}: page title is missing the academy name`);
 
@@ -68,7 +68,7 @@ const failures = [];
       failures.push(`${deviceName}: horizontal overflow (${layout.document}px document / ${layout.viewport}px viewport)`);
     }
     if (layout.toolCards !== 10) failures.push(`${deviceName}: expected 10 clickable security resource cards, found ${layout.toolCards}`);
-    if (layout.communityCards !== 19 || layout.portraitsLoaded !== 18) failures.push(`${deviceName}: expected 19 gallery personas including one illustrated cap icon, with 18 SVG portraits loaded; found ${layout.portraitsLoaded}/${layout.communityCards}`);
+    if (layout.communityCards !== 19 || layout.portraitsLoaded !== 19) failures.push(`${deviceName}: expected 19 gallery personas with all 19 approved/illustrated portraits loaded; found ${layout.portraitsLoaded}/${layout.communityCards}`);
     if (layout.toolColumns !== 2) failures.push(`${deviceName}: expected a 2-column security card grid on phone, found ${layout.toolColumns}`);
     if (!layout.tutor || !layout.search || !layout.h1) failures.push(`${deviceName}: a key homepage element is missing`);
     if (layout.tutorModes !== 2) failures.push(`${deviceName}: expected General Study and Cybersecurity tutor modes, found ${layout.tutorModes}`);
