@@ -27,7 +27,7 @@ node --version
 npm --version
 ```
 
-Node.js must be version 18 or newer. If Windows says a command is not recognized, Node.js is not installed correctly yet.
+Bubblewrap requires Node.js 18.0.0 or newer. The official Node.js download page currently offers Node.js 26.15.1 LTS. If Windows says a command is not recognized, Node.js is not installed correctly yet.
 
 ## 3. Install Bubblewrap
 
@@ -61,14 +61,7 @@ If it asks you to create or enter a release signing key, do not share the passwo
 
 ## 5. Validate and build a test version
 
-After initialization completes:
-
-```powershell
-bubblewrap doctor
-bubblewrap validate --url="https://theophilus-boateng-tech-learning.vercel.app/"
-```
-
-Review any warnings before building. A test-only, unsigned build can be attempted with:
+After initialization completes, review the generated project and its configuration. Bubblewrap's documented build command can create a test-only, unsigned build with:
 
 ```powershell
 bubblewrap build --skipSigning
