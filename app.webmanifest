@@ -1,0 +1,20 @@
+{
+  "id": "/",
+  "name": "THEOPHILUS BOATENG TECH LEARNING",
+  "short_name": "TBTL Academy",
+  "description": "Beginner-friendly technology learning, cybersecurity, networking, Linux and an AI tutor.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f4f7fb",
+  "theme_color": "#155eef",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
