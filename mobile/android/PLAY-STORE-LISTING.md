@@ -24,15 +24,16 @@ Use the academy to access learning resources and an AI tutor. An internet connec
 **Privacy policy URL:** BLOCKED — identify and publish the app's actual privacy policy before submission. Do not invent a URL.  
 **Support contact:** BLOCKED — add an owner-controlled public support email address.  
 **Store graphics:** BLOCKED — prepare a 512×512 app icon, feature graphic (1024×500), and phone screenshots from the final tested app.  
-**Android App Bundle:** NOT BUILT. The Trusted Web Activity Android project has not yet been generated from the configuration, and no release keystore is present.  
+**Android App Bundle:** NOT BUILT. The Trusted Web Activity Android project has not yet been generated from the configuration, and no release keystore is present. A Play-ready AAB cannot be signed until a secure owner-controlled upload key is available. Do not use the debug test APK signing identity for production.  
 **Android test APK:** BUILT successfully as a debug-only WebView test wrapper on 1 January 2027. GitHub Actions run: https://github.com/tboateng2012b-debug/theophilus-boateng-tech-learning/actions/runs/53141284797. This is not a signed production release.  
-**Mobile homepage checks:** PASSED in Playwright emulation for iPhone 13 (390px) and Pixel 7 (412px) on 1 January 2027. Both returned HTTP 200, had no horizontal overflow or browser JavaScript errors, displayed all 10 clickable resource cards in a two-column grid, and successfully opened the official Kali resource. Screenshots artifact: https://github.com/tboateng2012b-debug/theophilus-boateng-tech-learning/actions/runs/53145429116/artifacts/18402994554. These are browser-emulated viewport checks, not tests on physical devices.  
+**Mobile homepage checks:** PASSED in Playwright emulation for iPhone 13 (390px) and Pixel 7 (412px) on 1 January 2027 against the earlier 12-profile homepage. Both returned HTTP 200, had no horizontal overflow or browser JavaScript errors, displayed all 10 clickable resource cards in a two-column grid, and successfully opened the official Kali resource. Screenshots artifact: https://github.com/tboateng2012b-debug/theophilus-boateng-tech-learning/actions/runs/53145429116/artifacts/18402994554. Six additional illustrated profiles and an assertion to load all 18 portraits were committed afterward; the updated 18-profile version still needs a successful rerun. These are browser-emulated viewport checks, not tests on physical devices.  
 **Signing:** NOT CONFIGURED. Generate and protect the upload key securely; never commit the keystore or passwords to Git.  
+**D-U-N-S:** Enquiry sent to D&B Ghana on 1 January 2027; latest Gmail check found no incoming reply. No D-U-N-S number confirmed.  
 **Digital Asset Links:** NOT CONFIGURED. Publish the real SHA-256 signing certificate fingerprint at `/.well-known/assetlinks.json` after the signing identity is finalized.
 
 ## Website publication status
 
-The latest homepage commit `54c2a5783371721935c0a95a548cf85a91fb690d`, including clickable cybersecurity resource cards and responsive mobile layout improvements, has now been deployed to Vercel production and reached READY status. Production URL: https://theophilus-boateng-tech-learning.vercel.app/
+The last successfully deployed homepage commit `54c2a5783371721935c0a95a548cf85a91fb690d` includes clickable cybersecurity resource cards and responsive mobile layout improvements. The production URL is https://theophilus-boateng-tech-learning.vercel.app/. Six additional illustrated learner portraits (18 total) have since been committed to GitHub main, but that newer gallery update is NOT YET deployed: Vercel's deployment API returned a daily free-tier limit (HTTP 402; retry after 24 hours). Do not claim the new six portraits are live until a deployment reaches READY.
 
 ## Release checklist
 
