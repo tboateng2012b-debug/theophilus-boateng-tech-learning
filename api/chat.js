@@ -138,6 +138,10 @@ module.exports = async function handler(req, res) {
   }
 
   const body = req.body || {};
+  const tutorMode = body.tutorMode === "cybersecurity" ? "cybersecurity" : "general";
+  const modeInstructions = tutorMode === "cybersecurity"
+    ? "\\n\\nSpecialized mode: You are currently acting as the academy's Cybersecurity Tutor. Teach cybersecurity, networking, Linux security and defensive operations for beginners. Keep guidance lawful, defensive and authorized. Explain concepts, safe lab exercises, prevention, detection and incident response. Do not provide attack playbooks, credential theft, malware, evasion or instructions targeting systems without permission. If the learner asks about a tool, explain its legitimate purpose, risks and safe learning environment."
+    : "\\n\\nSpecialized mode: You are currently acting as the academy's General Study Tutor. Help across school subjects, science, mathematics, languages, writing, technology, coding and everyday learning. Adapt to beginner level and explain step by step.";
   let bodySize = 0;
   try {
     bodySize = Buffer.byteLength(JSON.stringify(body), "utf8");
@@ -272,7 +276,7 @@ module.exports = async function handler(req, res) {
 
     try {
       const request = {
-        system_instruction: { parts: [{ text: INSTRUCTIONS + liveSearchContext }] },
+        system_instruction: { parts: [{ text: INSTRUCTIONS + modeInstructions + liveSearchContext }] },
         contents: geminiContents,
         generationConfig: { maxOutputTokens: 1000, thinkingConfig: { thinkingLevel: "LOW" } }
       };
@@ -342,7 +346,7 @@ module.exports = async function handler(req, res) {
     const request = {
       model: process.env.OPENAI_MODEL || "gpt-6.3-astra",
       reasoning: { effort },
-      instructions: INSTRUCTIONS,
+      instructions: INSTRUCTIONS + modeInstructions,
       input,
       max_output_tokens: 2200,
       store: false
