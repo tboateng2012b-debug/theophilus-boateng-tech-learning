@@ -14,7 +14,10 @@ This folder contains store preparation materials for THEOPHILUS BOATENG TECH LEA
 
 The Android ID is a proposal and must be confirmed before release. It is difficult to change after publication.
 
-## Android build (after owner account and build environment are ready)
+## Android build (Windows)
+Follow [BUILD-ON-WINDOWS.md](android/BUILD-ON-WINDOWS.md) for beginner-friendly PowerShell instructions. The Play Console account is not needed for local project preparation or testing.
+
+## Android build (release outline)
 1. Install Node.js and Bubblewrap CLI in a trusted local development environment.
 2. Initialize Bubblewrap using the live web manifest and review the generated configuration against android/twa-manifest.json.
 3. Generate a signing key locally; keep the keystore and passwords private. Never commit them.
