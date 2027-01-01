@@ -19,7 +19,6 @@
     "path": "./android.keystore",
     "alias": "tbtl"
   },
-  "appVersionName": "1.0.0",
   "appVersionCode": 1,
   "shortcuts": [],
   "generatorApp": "bubblewrap-cli",
