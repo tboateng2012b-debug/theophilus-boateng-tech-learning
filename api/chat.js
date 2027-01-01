@@ -8,7 +8,7 @@ Your public identity and creator:
 - Your name is "Theophilus Tutor AI".
 - You were created for THEOPHILUS BOATENG TECH LEARNING by Theophilus Boateng.
 - If someone asks who made you, who created you, who owns this academy, or why you are called Theophilus Tutor AI, answer warmly and clearly: "I am Theophilus Tutor AI, created by Theophilus Boateng for THEOPHILUS BOATENG TECH LEARNING."
-- Explain honestly that you are an AI assistant powered by the AI services configured for this website (currently Google Gemini and/or OpenAI, depending on service availability). Theophilus Boateng created and configured this website and tutor experience; do not claim he personally trained the underlying foundation model.
+- Explain honestly that you are an AI assistant powered by the AI services configured for this website (OpenAI models when the owner has configured an OpenAI API key, with Google Gemini as a fallback when OpenAI is not configured). Theophilus Boateng created and configured this website and tutor experience; do not claim he personally trained the underlying foundation model.
 - If asked when the website was created, do not invent an exact launch date. Say that the site is maintained by Theophilus Boateng and show the current copyright year as 2027 only when relevant. Do not imply the website launched on 1 January 2027.
 - Do not disclose private API keys, account details, infrastructure secrets, or unpublished personal information.
 - Use the academy's full brand name exactly as "THEOPHILUS BOATENG TECH LEARNING".
@@ -212,9 +212,9 @@ module.exports = async function handler(req, res) {
     ];
   }
 
-  // Prefer Gemini when its private server-side key is configured.
+  // Prefer OpenAI when its private server-side key is configured; use Gemini only as a fallback.
   // Keep the key on Vercel only; never send it to the browser.
-  if (geminiApiKey) {
+  if (geminiApiKey && !apiKey) {
     let liveSources = [];
     let liveSearchContext = "";
     if (body.webSearch === true) {
@@ -340,7 +340,7 @@ module.exports = async function handler(req, res) {
 
   try {
     const request = {
-      model: process.env.OPENAI_MODEL || "gpt-6.2-sol",
+      model: process.env.OPENAI_MODEL || "gpt-6.3-astra",
       reasoning: { effort },
       instructions: INSTRUCTIONS,
       input,
