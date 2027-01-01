@@ -210,3 +210,45 @@ test("retries one transient Gemini 503 before returning an answer", async () => 
     restore();
   }
 });
+
+for (const failure of [
+  { status: 401, code: "token_invalidated" },
+  { status: 429, code: "credit_balance_exhausted" }
+]) {
+  test("falls back to Gemini when OpenAI returns " + failure.status + " " + failure.code, async () => {
+    const restore = setEnv({
+      ALLOWED_ORIGIN: "https://academy.test",
+      OPENAI_API_KEY: "test-openai-key",
+      GEMINI_API_KEY: "test-gemini-key",
+      OPENAI_MODEL: "gpt-6.2-sol",
+      GEMINI_MODEL: "gemini-3.8-flash"
+    });
+    const originalFetch = global.fetch;
+    const calls = [];
+    global.fetch = async (url) => {
+      calls.push(url);
+      if (url === "https://api.openai.com/v1/responses") {
+        return { ok: false, status: failure.status, json: async () => ({ error: { code: failure.code } }) };
+      }
+      return { ok: true, status: 200, json: async () => ({
+        candidates: [{ content: { parts: [{ text: "Gemini recovered the tutor request." }] } }]
+      }) };
+    };
+    try {
+      const res = responseRecorder();
+      await handler(request({
+        tutorMode: "general",
+        messages: [{ role: "user", content: "Explain fractions simply." }]
+      }), res);
+      assert.equal(res.code, 200);
+      assert.equal(res.payload.answer, "Gemini recovered the tutor request.");
+      assert.equal(res.payload.provider, "Google Gemini");
+      assert.equal(calls.length, 2);
+      assert.equal(calls[0], "https://api.openai.com/v1/responses");
+      assert.match(calls[1], /gemini-3\\.8-flash:generateContent$/);
+    } finally {
+      global.fetch = originalFetch;
+      restore();
+    }
+  });
+}
