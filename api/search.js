@@ -25,9 +25,8 @@ module.exports = async function handler(req, res) {
     return error(res, 403, "This website is not allowed to use the search service.");
   }
 
-  // Start with Tavily's free, rate-limited keyless mode: no account, API key,
-  // credit card, or paid plan is required. A private API key can be added later.
-  const key = process.env.TAVILY_API_KEY;
+  // Use Tavily's free, rate-limited keyless mode only.
+  // Never consume a configured paid API key or enable paid search billing.
 
   const forwarded = req.headers["x-vercel-forwarded-for"] || req.headers["x-forwarded-for"] || "unknown";
   const ip = String(forwarded).split(",")[0].trim().slice(0, 80);
@@ -51,17 +50,12 @@ module.exports = async function handler(req, res) {
 
   try {
     const searchBody = { query, search_depth: "basic", topic: "general", max_results: 7, include_answer: false, include_raw_content: false };
-    const tavilyRequest = (useKey) => fetch("https://api.tavily.com/search", {
+    const upstream = await fetch("https://api.tavily.com/search", {
       method: "POST",
-      headers: { "Content-Type": "application/json", ...(useKey ? { "Authorization": "Bearer " + useKey } : { "X-Tavily-Access-Mode": "keyless" }) },
+      headers: { "Content-Type": "application/json", "X-Tavily-Access-Mode": "keyless" },
       body: JSON.stringify(searchBody),
-      signal: AbortSignal.timeout(12000)
+      signal: AbortSignal.timeout(8000)
     });
-    let upstream = await tavilyRequest(key);
-    if (key && [401, 403, 429].includes(upstream.status)) {
-      console.warn("Tavily keyed search unavailable; trying free keyless search", upstream.status);
-      upstream = await tavilyRequest("");
-    }
     const payload = await upstream.json().catch(() => ({}));
     if (!upstream.ok) {
       console.error("Tavily search returned status", upstream.status);
