@@ -1,0 +1,39 @@
+name: Mobile homepage checks
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'mobile/tests/**'
+      - '.github/workflows/mobile-homepage-test.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  mobile-homepage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install Playwright
+        run: |
+          npm install --no-save playwright@1.55.0
+          npx playwright install --with-deps chromium
+      - name: Test iPhone and Android layouts
+        env:
+          BASE_URL: https://theophilus-boateng-tech-learning.vercel.app/
+        run: node mobile/tests/homepage-mobile-test.cjs
+      - name: Upload mobile screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: TBTL-Mobile-Homepage-Screenshots
+          path: mobile-homepage-*.png
+          if-no-files-found: ignore
+          retention-days: 14
