@@ -7,6 +7,7 @@ on:
     paths:
       - 'index.html'
       - 'mobile/tests/**'
+      - 'store-assets/community/**'
       - '.github/workflows/mobile-homepage-test.yml'
 
 permissions:
