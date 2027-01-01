@@ -333,6 +333,7 @@ input:focus,textarea:focus,select:focus{outline:3px solid rgba(21,94,239,.16)!im
 <label class="sr-only" for="tutorQuestion">Message your Theophilus Tutor AI</label>
 <textarea id="tutorQuestion" maxlength="3000" rows="1" placeholder="Message your academy AI Tutor" aria-label="Message your academy AI Tutor"></textarea>
 <button class="think-toggle" id="tutorThink" type="button" aria-pressed="false" title="Ask for a more structured explanation">◉ Think</button>
+<button class="think-toggle" id="tutorAssignment" type="button" title="Load a realistic networking assignment for Gemini">Real assignment</button>
 <button class="composer-icon mic-button" id="tutorMic" type="button" onclick="startTutorVoice()" aria-label="Start voice chat" title="Speak to your tutor">♩</button>
 <button class="voice-orb" id="tutorVoiceToggle" type="button" onclick="toggleTutorVoice()" aria-label="Start voice chat" aria-pressed="false" title="Start or stop voice chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4M7 6v12M11 3v18M15 7v10M19 10v4M22 11v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
 <button class="send-hidden" id="tutorSend" type="button" onclick="askTutor()">Send</button>
@@ -478,6 +479,14 @@ function clearTutorChat(){tutorHistory=[];try{localStorage.removeItem(TUTOR_MEMO
 loadTutorMemory();latestTutorAnswer=[...tutorHistory].reverse().find(item=>item.role==='assistant')?.content||'';
 document.getElementById('tutorQuestion').addEventListener('keydown',function(event){if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();if(!document.getElementById('tutorSend').disabled)askTutor();}});
 document.getElementById('tutorThink').addEventListener('click',function(){const active=this.getAttribute('aria-pressed')!=='true';this.setAttribute('aria-pressed',String(active));this.title=active?'Structured explanations are on':'Ask for a more structured explanation';});
+document.getElementById('tutorAssignment').addEventListener('click',function(){
+ const field=document.getElementById('tutorQuestion');
+ field.value="REAL-WORLD NETWORK DESIGN ASSIGNMENT\\n\\nA community secondary school in Ghana is expanding its computer network. It has 300 students, 20 teachers, 10 administrative staff and a small computer lab. Design a secure, reliable and affordable network for the school.\\n\\nYour task:\\n1. Recommend a network topology and explain why it fits this school.\\n2. Create an IPv4 addressing plan using private addresses. Show subnet calculations for students, teachers, administration, servers and guest Wi-Fi.\\n3. Propose VLANs and explain which devices belong in each VLAN.\\n4. Give practical firewall rules that restrict unnecessary access between groups.\\n5. Recommend secure Wi-Fi settings for staff, students and visitors.\\n6. List the main network equipment and explain what each item does. Do not invent current prices; mark prices as requiring local quotations.\\n7. Explain backup, internet outage planning and disaster recovery.\\n8. Include a simple text network diagram.\\n9. Identify five likely risks and give a mitigation for each.\\n10. Finish with a short implementation plan in phases.\\n\\nState your assumptions, show all subnetting calculations, explain technical terms for a beginner, and distinguish recommendations from facts that need confirmation during a site survey.";
+ document.getElementById('tutorFreeMode').checked=false;
+ document.getElementById('tutorThink').setAttribute('aria-pressed','true');
+ document.getElementById('tutorQuestion').focus();
+ document.getElementById('tutorStatus').textContent='A realistic school network assignment is ready. Press Send to submit it to the live AI tutor.';
+});
 let tutorAttachmentPreviewUrl=null;
 function clearTutorAttachmentPreview(){
  const preview=document.getElementById('tutorAttachmentPreview'),image=document.getElementById('tutorAttachmentImage');
