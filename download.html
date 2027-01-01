@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Download the Academy App | THEOPHILUS BOATENG TECH LEARNING</title>
+<meta name="description" content="Install THEOPHILUS BOATENG TECH LEARNING on your phone, tablet or computer for convenient access to technology lessons and learning tools.">
+<link rel="canonical" href="https://theophilus-boateng-tech-learning.vercel.app/download.html">
+<link rel="manifest" href="/app.webmanifest"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#155eef">
+<style>body{margin:0;padding:32px 18px;background:#f4f7fb;color:#172b4d;font:16px/1.65 system-ui,sans-serif}main{max-width:760px;margin:7vh auto;background:white;border:1px solid #dce5f0;border-radius:22px;padding:clamp(22px,5vw,48px);box-shadow:0 10px 36px #172b4d12}h1{line-height:1.15}p,li{color:#52627a}.button{display:inline-block;border:0;border-radius:999px;padding:13px 22px;background:#155eef;color:white;font-weight:800;text-decoration:none;cursor:pointer;font-size:1rem}.note{background:#edf4ff;border-radius:12px;padding:16px}a{color:#155eef}footer{margin-top:26px;font-size:.9rem}</style>
+</head><body><main>
+<p><strong>THEOPHILUS BOATENG TECH LEARNING</strong></p>
+<h1>Install the Academy on your device</h1>
+<p>Use the academy like an app on a supported phone, tablet or computer. Installation adds an icon to your device and makes it easier to return to lessons, guides and the AI tutor.</p>
+<button class="button" id="installAcademyApp" type="button">Install / Download Academy</button>
+<div class="note"><h2>How installation works</h2><ul><li><strong>Android / Chrome:</strong> tap Install above, or use the browser menu and choose Install app / Add to Home screen.</li><li><strong>iPhone / iPad:</strong> open this page in Safari, tap Share, then choose Add to Home Screen.</li><li><strong>Computer:</strong> use the Install icon in the address bar when your browser offers it.</li></ul></div>
+<p>The installed app checks for website updates when it reconnects and is opened. Some pages can be available offline after they have been cached. The AI tutor and live search still need an internet connection.</p>
+<p><a href="/">Open the academy website</a></p>
+<footer>Version 1.0 · Free to install. No app-store purchase required.</footer>
+</main>
+<script>
+let installPrompt=null;const button=document.getElementById('installAcademyApp');
+window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;});
+button.addEventListener('click',async()=>{if(!installPrompt){alert('Use your browser menu to choose Install app or Add to Home Screen. On iPhone/iPad, use Safari Share → Add to Home Screen.');return;}installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;});
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('/service-worker.js').catch(()=>{}));
+</script></body></html>
