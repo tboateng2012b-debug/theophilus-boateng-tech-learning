@@ -1,5 +1,5 @@
-const CACHE_NAME = 'tbtl-academy-v1';
-const APP_SHELL = ['/', '/courses.html', '/privacy.html', '/glossary.html', '/capstone.html', '/beginner-cybersecurity-guide.html', '/shopping-guides.html', '/app.webmanifest', '/favicon.svg'];
+const CACHE_NAME = 'tbtl-academy-v2';
+const APP_SHELL = ['/', '/courses.html', '/privacy.html', '/glossary.html', '/capstone.html', '/beginner-cybersecurity-guide.html', '/shopping-guides.html', '/download.html', '/app.webmanifest', '/favicon.svg'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
 });
