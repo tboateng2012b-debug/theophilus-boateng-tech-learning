@@ -55,6 +55,7 @@ const failures = [];
       portraitsLoaded: [...document.querySelectorAll('#community .community-card img')].filter(img => img.complete && img.naturalWidth > 0).length,
       toolColumns: getComputedStyle(document.querySelector('.toolgrid')).gridTemplateColumns.split(' ').length,
       tutor: Boolean(document.querySelector('#tutor')),
+      tutorModes: document.querySelectorAll('#tutorMode option').length,
       search: Boolean(document.querySelector('#academySearchForm'))
     }));
     if (layout.document > layout.viewport + 1 || layout.body > layout.viewport + 1) {
@@ -64,6 +65,7 @@ const failures = [];
     if (layout.communityCards !== 18 || layout.portraitsLoaded !== 18) failures.push(`${deviceName}: expected 18 loaded learner portraits, found ${layout.portraitsLoaded}/${layout.communityCards}`);
     if (layout.toolColumns !== 2) failures.push(`${deviceName}: expected a 2-column security card grid on phone, found ${layout.toolColumns}`);
     if (!layout.tutor || !layout.search || !layout.h1) failures.push(`${deviceName}: a key homepage element is missing`);
+    if (layout.tutorModes !== 2) failures.push(`${deviceName}: expected General Study and Cybersecurity tutor modes, found ${layout.tutorModes}`);
 
     const firstTool = page.locator('a.tool-link').first();
     const popupPromise = page.waitForEvent('popup');
