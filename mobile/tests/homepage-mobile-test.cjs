@@ -72,6 +72,11 @@ const failures = [];
     if (layout.toolColumns !== 2) failures.push(`${deviceName}: expected a 2-column security card grid on phone, found ${layout.toolColumns}`);
     if (!layout.tutor || !layout.search || !layout.h1) failures.push(`${deviceName}: a key homepage element is missing`);
     if (layout.tutorModes !== 2) failures.push(`${deviceName}: expected General Study and Cybersecurity tutor modes, found ${layout.tutorModes}`);
+    if (await page.locator('#studios').count() !== 1) failures.push(`${deviceName}: Learning Studios section is missing from the homepage`);
+    if (await page.locator('#studios a[href="/coding-studio.html"]').count() !== 1) failures.push(`${deviceName}: homepage Coding Studio entry link is missing`);
+    if (await page.locator('#studios a[href="/creative-studio.html"]').count() !== 1) failures.push(`${deviceName}: homepage Creative Studio entry link is missing`);
+    if (await page.locator('#siteNav a[href="#studios"]').count() !== 1) failures.push(`${deviceName}: Learning Studios navigation link is missing`);
+
 
     const firstTool = page.locator('a.tool-link').first();
     const popupPromise = page.waitForEvent('popup');
@@ -119,6 +124,10 @@ const failures = [];
     await page.locator('#videoIdea').fill('How to use strong passwords');
     await page.locator('#makeVideoPrompt').click();
     if (!(await page.locator('#videoOutput').innerText()).includes('How to use strong passwords')) failures.push(`${deviceName}: video storyboard builder did not create a prompt`);
+    if (await page.locator('#generateImage').count() !== 1) failures.push(`${deviceName}: AI image generation control is missing`);
+    if (await page.locator('#generateVideo').count() !== 1) failures.push(`${deviceName}: AI video generation control is missing`);
+    if (await page.locator('#videoStatus').count() !== 1) failures.push(`${deviceName}: video generation status is missing`);
+
     if (pageErrors.length) failures.push(`${deviceName}: browser JavaScript errors on studio pages: ${pageErrors.join('; ')}`);
 
     await context.close();

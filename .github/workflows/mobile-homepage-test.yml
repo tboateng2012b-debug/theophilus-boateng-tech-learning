@@ -6,7 +6,12 @@ on:
     branches: [main]
     paths:
       - 'index.html'
+      - 'coding-studio.html'
+      - 'creative-studio.html'
       - 'api/chat.js'
+      - 'api/generate-image.js'
+      - 'api/generate-video.js'
+      - 'api/video-status.js'
       - 'mobile/tests/**'
       - 'store-assets/community/**'
       - '.github/workflows/mobile-homepage-test.yml'
@@ -27,10 +32,12 @@ jobs:
         run: |
           npm install --no-save playwright@1.55.0
           npx playwright install --with-deps chromium
-      - name: Check AI tutor and image generation backend JavaScript syntax
+      - name: Check AI tutor and media generation backend JavaScript syntax
         run: |
           node --check api/chat.js
           node --check api/generate-image.js
+          node --check api/generate-video.js
+          node --check api/video-status.js
       - name: Test iPhone and Android layouts
         run: node mobile/tests/homepage-mobile-test.cjs
       - name: Upload mobile screenshots
