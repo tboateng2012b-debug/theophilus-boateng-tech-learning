@@ -1,10 +1,29 @@
 const { chromium, devices } = require('playwright');
+const http = require('node:http');
+const fs = require('node:fs');
+const path = require('node:path');
 
-const baseURL = process.env.BASE_URL || 'https://theophilus-boateng-tech-learning.vercel.app/';
+const root = path.resolve(__dirname, '../..');
+const mime = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.json': 'application/json' };
+const server = http.createServer((req, res) => {
+  const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
+  const relative = pathname === '/' ? 'index.html' : pathname.replace(/^\\/+/, '');
+  const file = path.resolve(root, relative);
+  if (!file.startsWith(root + path.sep) && file !== path.join(root, 'index.html')) {
+    res.writeHead(403); res.end('Forbidden'); return;
+  }
+  fs.readFile(file, (error, data) => {
+    if (error) { res.writeHead(404); res.end('Not found'); return; }
+    res.writeHead(200, { 'content-type': mime[path.extname(file)] || 'application/octet-stream' });
+    res.end(data);
+  });
+});
+const baseURL = process.env.BASE_URL || 'http://127.0.0.1:4173/';
 const deviceNames = ['iPhone 13', 'Pixel 7'];
 const failures = [];
 
 (async () => {
+  await new Promise(resolve => server.listen(4173, '127.0.0.1', resolve));
   const browser = await chromium.launch({ headless: true });
   for (const deviceName of deviceNames) {
     const device = devices[deviceName];
@@ -40,6 +59,14 @@ const failures = [];
     if (layout.toolCards !== 10) failures.push(`${deviceName}: expected 10 clickable security resource cards, found ${layout.toolCards}`);
     if (!layout.tutor || !layout.search || !layout.h1) failures.push(`${deviceName}: a key homepage element is missing`);
 
+    const firstTool = page.locator('a.tool-link').first();
+    const popupPromise = page.waitForEvent('popup');
+    await firstTool.click();
+    const popup = await popupPromise;
+    await popup.waitForLoadState('domcontentloaded');
+    if (!popup.url().startsWith('https://www.kali.org/')) failures.push(`${deviceName}: first resource card did not open the official Kali site`);
+    await popup.close();
+
     const links = await page.locator('a.tool-link').evaluateAll(nodes => nodes.map(a => ({
       text: a.innerText.trim(),
       href: a.href,
@@ -59,6 +86,7 @@ const failures = [];
     await context.close();
   }
   await browser.close();
+  await new Promise(resolve => server.close(resolve));
   if (failures.length) {
     console.error('MOBILE HOMEPAGE TEST FAILURES:\n' + failures.map(x => '- ' + x).join('\n'));
     process.exit(1);
