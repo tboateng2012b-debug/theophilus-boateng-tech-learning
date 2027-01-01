@@ -4,7 +4,7 @@
 <body><header><nav class="row" aria-label="Main navigation"><a href="/">THEOPHILUS BOATENG TECH LEARNING</a><a href="/#courses">Courses</a><a href="/#tutor">AI Tutors</a><a href="/coding-studio.html">Coding Studio</a><a href="/creative-studio.html" aria-current="page">Creative Studio</a></nav></header><main>
 <p class="eyebrow">Creative planning tools</p><h1>Image &amp; Video Prompt Studio</h1>
 <p class="muted">Create images and short educational videos from this workspace when the academy owner has securely connected the required AI services. You can also prepare prompts and storyboards before generation is enabled.</p>
-<p class="notice" id="creativeConnectionStatus"><strong>Connection status:</strong> Image generation uses Google Gemini (GEMINI_API_KEY), and the two AI tutors can use the same key. Video generation uses fal AI (FAL_KEY). Both keys must be added privately in Vercel before those services can run. No generation is submitted until a visitor presses a generation button.</p>
+<p class="notice" id="creativeConnectionStatus"><strong>Connection status:</strong> Image generation, both AI tutors and video generation use your private Google Gemini API key (GEMINI_API_KEY). Video creation uses Gemini Omni Flash, Google's current Gemini API video model. No generation is submitted until a visitor presses Generate video.</p>
 <section class="panel"><h2>Build an image prompt</h2>
 <label for="imageSubject">What should the image show?</label><textarea id="imageSubject" placeholder="Example: A friendly technology classroom in Ghana with learners using laptops."></textarea>
 <div class="row"><div><label for="imageStyle">Visual style</label><select id="imageStyle"><option>Photorealistic, natural colours</option><option>Clean educational illustration</option><option>Professional corporate photography</option><option>Minimal flat vector artwork</option></select></div><div><label for="imageFormat">Image format</label><select id="imageFormat"><option>Square 1:1</option><option>Landscape 16:9</option><option>Portrait 4:5</option></select></div></div>
@@ -14,10 +14,10 @@
 <label for="videoIdea">What is the video about?</label><textarea id="videoIdea" placeholder="Example: A 30-second introduction to safe passwords for beginners."></textarea>
 <div class="row"><div><label for="videoLength">Video length</label><select id="videoLength"><option>15 seconds</option><option selected>30 seconds</option><option>60 seconds</option><option>90 seconds</option></select></div><div><label for="videoFormat">Video format</label><select id="videoFormat"><option>Landscape 16:9</option><option>Vertical 9:16</option><option>Square 1:1</option></select></div></div>
 <button type="button" id="makeVideoPrompt">Create video storyboard prompt</button><output id="videoOutput" aria-live="polite">Your video storyboard will appear here.</output><button class="secondary" type="button" id="copyVideo">Copy video prompt</button>
-<div class="row"><div><label for="videoDuration">Generated clip length</label><select id="videoDuration"><option value="6">6 seconds</option><option value="8" selected>8 seconds</option><option value="10">10 seconds</option><option value="12">12 seconds</option><option value="15">15 seconds</option></select></div><div><label for="videoAspect">Generated clip format</label><select id="videoAspect"><option value="16:9">Landscape 16:9</option><option value="9:16">Vertical 9:16</option></select></div></div>
+<div class="row"><div><label for="videoDuration">Generated clip length</label><select id="videoDuration"><option value="6">6 seconds</option><option value="10" selected>10 seconds</option><option value="15">15 seconds</option></select></div><div><label for="videoAspect">Generated clip format</label><select id="videoAspect"><option value="16:9">Landscape 16:9</option><option value="9:16">Vertical 9:16</option></select></div></div>
 <div class="row"><button type="button" id="generateVideo">Generate video with AI</button><button class="secondary" type="button" id="checkVideo" disabled>Check video status</button></div>
-<p id="videoStatus" class="small" role="status">Video generation requires a private FAL_KEY configured in Vercel. Wan 2.7 is billed by generated second; 720p currently costs US$0.10 per second. Your selected clip is 8 seconds by default, about US$0.80 before any taxes or provider fees. No video is requested until you press Generate video.</p>
-<p id="videoCostEstimate" class="small" aria-live="polite"><strong>Estimated video charge:</strong> 8 seconds × US$0.10 = US$0.80 at 720p. Taxes or provider fees may apply. No video is generated until you press the button.</p>
+<p id="videoStatus" class="small" role="status">Google's Veo 3.1 Preview was shut down in the Gemini API on October 22, 2026. This studio uses Gemini Omni Flash instead. Add GEMINI_API_KEY privately in Vercel to activate it. Video generation may incur charges under your Google AI Studio plan. No test or video generation is run automatically.</p>
+<p id="videoCostEstimate" class="small" aria-live="polite"><strong>Google Gemini video generation may incur usage charges. Check your Google AI Studio billing and usage limits before generating.</p>
 <video id="generatedVideo" controls playsinline hidden style="display:none;width:100%;max-height:520px;border-radius:14px;margin-top:14px;background:#071426"></video>
 <a id="downloadGeneratedVideo" hidden download="academy-generated-video.mp4">Download generated video</a>
 <p class="small">Use only photographs, music, logos and footage you own or have permission to use. Check generated media for accuracy before publishing.</p>
@@ -26,7 +26,7 @@
 const imagePrompt=()=>{const s=document.getElementById("imageSubject").value.trim();if(!s){document.getElementById("imageOutput").textContent="Please describe the image first.";return;}document.getElementById("imageOutput").textContent="Create an image showing: "+s+"\nStyle: "+document.getElementById("imageStyle").value+".\nComposition: clear subject, balanced framing, readable details, natural lighting.\nFormat: "+document.getElementById("imageFormat").value+".\nAvoid: distorted text, invented logos, watermarks, unnatural colour grading and misleading details."};
 const videoPrompt=()=>{const s=document.getElementById("videoIdea").value.trim();if(!s){document.getElementById("videoOutput").textContent="Please describe the video first.";return;}const len=document.getElementById("videoLength").value;document.getElementById("videoOutput").textContent="Create a "+len+" educational video about: "+s+"\nFormat: "+document.getElementById("videoFormat").value+".\nStoryboard:\n1. Opening: introduce the topic with a clear title.\n2. Explanation: show the main idea using simple visual examples.\n3. Demonstration: show a safe, beginner-friendly example.\n4. Recap: repeat the key learning points.\n5. Closing: invite viewers to practise and learn more.\nUse clear narration, accurate labels, accessible contrast, smooth transitions and natural colours. Do not invent facts, logos or testimonials."};
 document.getElementById("makeImagePrompt").addEventListener("click",imagePrompt);document.getElementById("makeVideoPrompt").addEventListener("click",videoPrompt);
-const updateVideoCost=()=>{const seconds=Number(document.getElementById("videoDuration").value)||8;document.getElementById("videoCostEstimate").innerHTML="<strong>Estimated video charge:</strong> "+seconds+" seconds × US$0.10 = US$"+(seconds*0.10).toFixed(2)+" at 720p. Taxes or provider fees may apply. No video is generated until you press the button.";};
+const updateVideoCost=()=>{const seconds=Number(document.getElementById("videoDuration").value)||10;document.getElementById("videoCostEstimate").textContent="Selected clip: "+seconds+" seconds. Google Gemini video generation may incur usage charges. Check your Google AI Studio billing and usage limits before generating.";};
 document.getElementById("videoDuration").addEventListener("change",updateVideoCost);
 updateVideoCost();
 let activeVideoTask="";
@@ -36,34 +36,20 @@ document.getElementById("generateVideo").addEventListener("click",async()=>{
  if(!document.getElementById("videoIdea").value.trim()){status.textContent="Describe the video first.";return;}
  if(!document.getElementById("videoOutput").textContent.startsWith("Create a "))videoPrompt();
  const prompt=document.getElementById("videoOutput").textContent;
- button.disabled=true;status.textContent="Connecting to the video service…";
+ button.disabled=true;status.textContent="Checking Google Gemini video connection…";
+ check.disabled=true;
  try{
   const response=await fetch("/api/generate-video",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt,duration:Number(document.getElementById("videoDuration").value),ratio:document.getElementById("videoAspect").value})});
   const data=await response.json().catch(()=>({}));
-  if(!response.ok)throw new Error(data.error||"Video generation is not available right now.");
-  activeVideoTask=data.taskId;check.disabled=false;status.textContent="Video task accepted. Checking progress…";pollVideoStatus();
- }catch(error){status.textContent=error.message||"Could not start video generation.";}
+  if(!response.ok)throw new Error(data.error||"Google Gemini video generation is not available.");
+  if(typeof data.videoData!=="string"||!data.videoData.startsWith("data:video/mp4;base64,"))throw new Error("Google returned an invalid video result.");
+  const video=document.getElementById("generatedVideo"),download=document.getElementById("downloadGeneratedVideo");
+  video.src=data.videoData;video.hidden=false;video.style.display="block";download.href=data.videoData;download.hidden=false;
+  status.textContent="Your Gemini Omni Flash video is ready. Watch it below or download it.";
+ }catch(error){status.textContent=error.message||"Could not generate the video. Please try again later.";}
  finally{button.disabled=false;}
 });
-document.getElementById("checkVideo").addEventListener("click",pollVideoStatus);
-async function pollVideoStatus(){
- if(!activeVideoTask)return;
- const status=document.getElementById("videoStatus"),check=document.getElementById("checkVideo"),video=document.getElementById("generatedVideo"),download=document.getElementById("downloadGeneratedVideo");
- check.disabled=true;status.textContent="Your video is being created. This can take several minutes.";
- try{
-  const response=await fetch("/api/video-status?id="+encodeURIComponent(activeVideoTask),{cache:"no-store"});
-  const data=await response.json().catch(()=>({}));
-  if(!response.ok)throw new Error(data.error||"Could not check video status.");
-  if(data.status==="SUCCEEDED"&&(data.videoData||data.videoUrl)){
-   window.clearTimeout(videoPollTimer);
-   const videoUrl=data.videoData?"data:"+(data.mimeType||"video/mp4")+";base64,"+data.videoData:data.videoUrl;
-   video.src=videoUrl;video.hidden=false;video.style.display="block";download.href=videoUrl;download.hidden=false;status.textContent="Your video is ready. You can watch it below or download it.";return;
-  }
-  if(data.status==="FAILED"||data.status==="CANCELED"){status.textContent=data.error||"The video could not be completed.";check.disabled=false;return;}
-  status.textContent="Video status: "+data.status+". Checking again shortly…";check.disabled=false;videoPollTimer=window.setTimeout(pollVideoStatus,8000);
- }catch(error){status.textContent=error.message||"Could not check video status.";check.disabled=false;}
-}
-
+document.getElementById("checkVideo").addEventListener("click",()=>{document.getElementById("videoStatus").textContent="Video generation is synchronous. Press Generate video to submit a new request.";});
 document.getElementById("generateImage").addEventListener("click",async()=>{
  const status=document.getElementById("imageStatus"),button=document.getElementById("generateImage"),img=document.getElementById("generatedImage"),download=document.getElementById("downloadGeneratedImage");
  if(!document.getElementById("imageSubject").value.trim()){status.textContent="Describe the image first.";return;}
