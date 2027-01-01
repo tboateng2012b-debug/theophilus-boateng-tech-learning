@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - 'index.html'
+      - 'api/chat.js'
       - 'mobile/tests/**'
       - 'store-assets/community/**'
       - '.github/workflows/mobile-homepage-test.yml'
@@ -26,6 +27,8 @@ jobs:
         run: |
           npm install --no-save playwright@1.55.0
           npx playwright install --with-deps chromium
+      - name: Check AI tutor backend JavaScript syntax
+        run: node --check api/chat.js
       - name: Test iPhone and Android layouts
         run: node mobile/tests/homepage-mobile-test.cjs
       - name: Upload mobile screenshots
