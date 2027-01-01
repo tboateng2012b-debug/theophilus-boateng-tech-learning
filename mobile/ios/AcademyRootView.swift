@@ -96,7 +96,7 @@ private struct AcademyWebView: UIViewRepresentable {
     }
 
     func updateUIView(_ uiView: WKWebView, context: Context) {
-        if uiView.url == nil { context.coordinator.load(url) }
+        if uiView.url?.absoluteString != url.absoluteString { context.coordinator.load(url) }
     }
 
     final class Coordinator: NSObject, WKNavigationDelegate {
