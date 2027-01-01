@@ -142,6 +142,12 @@ footer{border-color:#dadce0;color:#5f6368}
 .voice-orb:hover{background:#174ea6}.voice-orb[aria-pressed="true"]{background:#188038;box-shadow:0 0 0 4px #18803822}.voice-orb svg{width:24px;height:24px}
 .send-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .composer-hint{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:8px 12px 0;color:#777d84;font-size:12px}
+.tutor-attachment-preview{display:none;align-items:center;gap:12px;margin:10px 0;padding:10px 12px;border:1px solid #dce5f0;border-radius:14px;background:#f8fbff;color:#172b4d}
+.tutor-attachment-preview.visible{display:flex}
+.tutor-attachment-preview img{width:92px;height:76px;object-fit:contain;border-radius:9px;background:#eaf0f8}
+.tutor-attachment-meta{min-width:0;flex:1;font-size:13px;overflow-wrap:anywhere}
+.tutor-attachment-meta strong{display:block;color:#172b4d}
+.tutor-attachment-remove{border:1px solid #cbd7e6;border-radius:999px;background:#fff;color:#344563;padding:7px 11px;cursor:pointer}
 .visually-hidden-file{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .tutor-settings{margin-top:14px;border-top:1px solid #eceff2;padding-top:12px;color:#3c4043}
@@ -333,6 +339,7 @@ input:focus,textarea:focus,select:focus{outline:3px solid rgba(21,94,239,.16)!im
 </div>
 <div class="composer-hint"><span id="tutorFileName">＋ Attach a file or image</span><span>Enter to send · Shift + Enter for a new line</span></div>
 <input type="file" id="tutorFile" class="visually-hidden-file" aria-label="Choose a learning file" accept=".pdf,.txt,.md,.csv,.json,.png,.jpg,.jpeg,.webp,application/pdf,text/plain,text/markdown,text/csv,application/json,image/png,image/jpeg,image/webp">
+<div class="tutor-attachment-preview" id="tutorAttachmentPreview" aria-live="polite"><img id="tutorAttachmentImage" alt="Preview of the image attached to your tutor question"><div class="tutor-attachment-meta"><strong id="tutorAttachmentTitle">Image attached</strong><span id="tutorAttachmentDetails">The tutor can inspect this image.</span></div><button class="tutor-attachment-remove" id="tutorAttachmentRemove" type="button">Remove</button></div>
 <details class="tutor-settings"><summary>More tutor settings and voice options</summary><div class="tutor-options"><label><input type="checkbox" id="tutorFreeMode"> Use free built-in study mode (prepared notes only; does not use Gemini)</label><label><input type="checkbox" id="tutorWebSearch" checked> Search the web for current information by default (turn off for general questions; free study mode does not use live search)</label><label><input type="checkbox" id="tutorRemember"> Remember this conversation on this device</label></div><div class="file-row"><span class="tiny">Attachments: PDF, TXT, Markdown, CSV, JSON or images (PNG/JPG/WEBP); maximum 3 MB. Live AI can analyse uploaded images and documents. Image editing/generation is not enabled yet. Do not upload passwords, personal records, confidential logs or secret keys.</span></div><div class="chat-actions"><button class="btn alt" id="tutorStopMic" type="button" onclick="stopTutorVoice()" disabled>End voice chat</button><button class="btn alt" id="tutorSpeak" type="button" onclick="speakLatestTutorAnswer()">🔊 Read latest answer</button><button class="btn alt" id="tutorStopSpeech" type="button" onclick="stopTutorSpeech()" disabled>Stop voice</button><button class="btn alt" type="button" onclick="clearTutorChat()">Clear chat and saved memory</button></div><div class="tiny voice-help" id="tutorVoiceStatus" role="status"><p><strong>Live voice chat (hands-free turns)</strong><br>Press the blue voice button or microphone, speak naturally, and pause when you finish. The tutor sends recognized words to the existing AI service, speaks its reply, then listens for your next turn. Press the blue voice button again or End voice chat to stop.</p><p><strong>Voice privacy</strong><br>Microphone access starts only after you press a voice control. Your browser or its speech provider may process audio; the academy does not record or store raw voice audio. Recognized text is sent to the AI tutor while voice chat is active. See our <a href="privacy.html">Privacy Policy</a>.</p></div></details>
 <p class="tiny tutor-privacy-note">Memory is optional and saved only in this browser when enabled. Uploaded files and web searches are processed by the AI provider and search service. AI answers can make mistakes. Cybersecurity help is limited to lawful, defensive and authorized learning.</p></div></section>
 <section class="wrap" id="scholarships"><div class="eyebrow">Opportunities</div><h2>Scholarships and student support</h2><div class="split"><div><p class="sub">We aim to share credible learning opportunities, mentorship and career resources as they become available. Current scholarship availability has not yet been confirmed.</p><p class="tiny">Please verify eligibility, deadlines and funding directly with each programme before applying. We will not request payment to guarantee a scholarship.</p></div><div class="opportunity"><h3>Opportunity announcements</h3><p class="muted">This section is ready for verified scholarship calls, internship opportunities, mentorship programmes and application guidance.</p><span class="tag">Listings coming soon</span></div></div></section>
@@ -427,7 +434,7 @@ async function askTutor(){
  if(document.getElementById('tutorThink').getAttribute('aria-pressed')==='true')question+='\n\nPlease give a careful, well-organized explanation with clear steps, key points and a short example where useful.';
  if(document.getElementById('tutorFreeMode').checked){
   appendTutorMessage('user',question);field.value='';button.disabled=true;status.textContent='Preparing your lesson…';
-  try{const answer=builtInTutorAnswer(question);appendTutorMessage('assistant',answer);tutorHistory.push({role:'user',content:question},{role:'assistant',content:answer});if(tutorHistory.length>12)tutorHistory=tutorHistory.slice(-12);saveTutorMemory();fileInput.value='';status.textContent='Your study answer is ready.';}
+  try{const answer=builtInTutorAnswer(question);appendTutorMessage('assistant',answer);tutorHistory.push({role:'user',content:question},{role:'assistant',content:answer});if(tutorHistory.length>12)tutorHistory=tutorHistory.slice(-12);saveTutorMemory();fileInput.value='';clearTutorAttachmentPreview();document.getElementById('tutorFileName').textContent='＋ Attach a file or image';status.textContent='Your study answer is ready.';}
   finally{button.disabled=false;}return;
  }
  let attachment=null;const file=fileInput.files&&fileInput.files[0];
@@ -451,7 +458,7 @@ async function askTutor(){
   const data=await response.json().catch(()=>({}));
   if(!response.ok)throw new Error(data.error||'The AI service could not answer right now.');
   if(!data.answer)throw new Error('The AI service returned an empty answer.');
-  typing.remove();appendTutorMessage('assistant',data.answer,data.sources);tutorHistory.push({role:'assistant',content:data.answer});if(tutorHistory.length>12)tutorHistory=tutorHistory.slice(-12);saveTutorMemory();fileInput.value='';status.replaceChildren(document.createTextNode('Answer received. '+(data.sources&&data.sources.length?'Sources are listed below the answer.':'')));
+  typing.remove();appendTutorMessage('assistant',data.answer,data.sources);tutorHistory.push({role:'assistant',content:data.answer});if(tutorHistory.length>12)tutorHistory=tutorHistory.slice(-12);saveTutorMemory();fileInput.value='';clearTutorAttachmentPreview();document.getElementById('tutorFileName').textContent='＋ Attach a file or image';status.replaceChildren(document.createTextNode('Answer received. '+(data.sources&&data.sources.length?'Sources are listed below the answer.':'')));
  }catch(error){
   typing.remove();
   if(error.name==='AbortError'){status.textContent='Response stopped. You can ask another question whenever you are ready.';}
@@ -471,7 +478,28 @@ function clearTutorChat(){tutorHistory=[];try{localStorage.removeItem(TUTOR_MEMO
 loadTutorMemory();latestTutorAnswer=[...tutorHistory].reverse().find(item=>item.role==='assistant')?.content||'';
 document.getElementById('tutorQuestion').addEventListener('keydown',function(event){if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();if(!document.getElementById('tutorSend').disabled)askTutor();}});
 document.getElementById('tutorThink').addEventListener('click',function(){const active=this.getAttribute('aria-pressed')!=='true';this.setAttribute('aria-pressed',String(active));this.title=active?'Structured explanations are on':'Ask for a more structured explanation';});
-document.getElementById('tutorFile').addEventListener('change',function(){document.getElementById('tutorFileName').textContent=this.files&&this.files[0]?'Attached: '+this.files[0].name:'＋ Attach a file';});
+let tutorAttachmentPreviewUrl=null;
+function clearTutorAttachmentPreview(){
+ const preview=document.getElementById('tutorAttachmentPreview'),image=document.getElementById('tutorAttachmentImage');
+ if(tutorAttachmentPreviewUrl){URL.revokeObjectURL(tutorAttachmentPreviewUrl);tutorAttachmentPreviewUrl=null;}
+ preview.classList.remove('visible');image.removeAttribute('src');document.getElementById('tutorAttachmentTitle').textContent='Image attached';document.getElementById('tutorAttachmentDetails').textContent='The tutor can inspect this image.';
+}
+document.getElementById('tutorAttachmentRemove').addEventListener('click',function(){
+ const picker=document.getElementById('tutorFile');picker.value='';clearTutorAttachmentPreview();document.getElementById('tutorFileName').textContent='＋ Attach a file or image';
+});
+document.getElementById('tutorFile').addEventListener('change',function(){
+ const file=this.files&&this.files[0],label=document.getElementById('tutorFileName');
+ clearTutorAttachmentPreview();
+ if(!file){label.textContent='＋ Attach a file or image';return;}
+ label.textContent='Attached: '+file.name;
+ if(file.type.startsWith('image/')){
+  tutorAttachmentPreviewUrl=URL.createObjectURL(file);
+  document.getElementById('tutorAttachmentImage').src=tutorAttachmentPreviewUrl;
+  document.getElementById('tutorAttachmentTitle').textContent=file.name;
+  document.getElementById('tutorAttachmentDetails').textContent='Image preview · '+(file.size/1024).toFixed(0)+' KB · The tutor will analyse it with your question.';
+  document.getElementById('tutorAttachmentPreview').classList.add('visible');
+ }
+});
 function verifyCertificate(){const v=document.getElementById('certId').value.trim();document.getElementById('certResult').textContent=v==='TBTL-DEMO-2026'?'Demo reference recognized. This is not an awarded qualification or proof of real certification.':'No sample record found. This page is not connected to a live certificate database.';}
 </script>
 </body></html>
