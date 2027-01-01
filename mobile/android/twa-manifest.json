@@ -1,0 +1,34 @@
+{
+  "packageId": "com.theophilusboateng.techlearning",
+  "host": "theophilus-boateng-tech-learning.vercel.app",
+  "name": "Theophilus Boateng Tech Learning",
+  "launcherName": "TBTL Academy",
+  "display": "standalone",
+  "themeColor": "#155eef",
+  "themeColorDark": "#061329",
+  "navigationColor": "#f4f7fb",
+  "navigationColorDark": "#061329",
+  "navigationDividerColor": "#dadce0",
+  "navigationDividerColorDark": "#21466d",
+  "backgroundColor": "#f4f7fb",
+  "enableNotifications": false,
+  "startUrl": "/",
+  "iconUrl": "https://theophilus-boateng-tech-learning.vercel.app/favicon.svg",
+  "maskableIconUrl": "https://theophilus-boateng-tech-learning.vercel.app/favicon.svg",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "./android.keystore",
+    "alias": "tbtl"
+  },
+  "appVersionName": "1.0.0",
+  "appVersionCode": 1,
+  "shortcuts": [],
+  "generatorApp": "bubblewrap",
+  "webManifestUrl": "https://theophilus-boateng-tech-learning.vercel.app/app.webmanifest",
+  "fallbackType": "customtabs",
+  "features": {
+    "playBilling": {
+      "enabled": false
+    }
+  }
+}
