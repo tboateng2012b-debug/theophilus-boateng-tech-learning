@@ -245,7 +245,7 @@ for (const failure of [
       assert.equal(res.payload.provider, "Google Gemini");
       assert.equal(calls.length, 2);
       assert.equal(calls[0], "https://api.openai.com/v1/responses");
-      assert.match(calls[1], /gemini-3\\.8-flash:generateContent$/);
+      assert.match(calls[1], /gemini-3\.8-flash:generateContent$/);
     } finally {
       global.fetch = originalFetch;
       restore();
