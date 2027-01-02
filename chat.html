@@ -46,6 +46,28 @@
 .modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
 @media(max-width:620px){.modal-card{padding:21px 16px}.chat-mode-tabs{padding:8px 9px 6px}}
 
+.chat-welcome{max-width:980px;margin:26px auto 30px;padding:clamp(20px,4vw,38px);border:1px solid #2c5275;border-radius:26px;background:radial-gradient(circle at 0 0,#173b62 0,transparent 42%),linear-gradient(145deg,#0e2542,#08182c);box-shadow:0 22px 55px #020b1880}
+.chat-welcome-head{display:flex;align-items:flex-start;gap:16px}.welcome-brand-mark{width:58px;height:58px;flex:0 0 58px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(145deg,#2e85f4,#2ad0dd);color:#06172b;font-size:28px;font-weight:950;box-shadow:0 9px 24px #239cda40}
+.welcome-eyebrow{margin:2px 0 6px;color:#72ddf5;font-size:.72rem;letter-spacing:.15em;font-weight:900}
+.chat-welcome h1{margin:0;color:#f3f8ff;font-size:clamp(1.55rem,4vw,2.35rem);letter-spacing:-.045em;line-height:1.12}
+.welcome-lead{max-width:690px;margin:9px 0 0;color:#b8cde1;line-height:1.65}
+.welcome-mode-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:27px 0 15px}
+.welcome-mode-card{min-width:0;min-height:170px;display:flex;flex-direction:column;align-items:flex-start;gap:9px;padding:17px;border:1px solid #2a4b69;border-radius:18px;background:#0a1d34;color:#f1f7ff;text-align:left;cursor:pointer;transition:border-color .15s,transform .15s,background .15s}
+.welcome-mode-card:hover{border-color:#45c4e6;transform:translateY(-2px)}
+.welcome-mode-card.active{border-color:#46c8eb;background:linear-gradient(145deg,#123b60,#0b2038);box-shadow:inset 0 0 0 1px #46c8eb40}
+.welcome-mode-icon{width:44px;height:44px;display:grid;place-items:center;border-radius:14px;font-size:21px;font-weight:900}
+.private-icon{background:#e8f0fe;color:#2368bd}.public-icon{background:#e3f7ed;color:#16834b;font-size:29px}.group-icon{background:#f0eaff;color:#7650b9}
+.welcome-mode-card strong{font-size:1rem}.welcome-mode-card small{color:#a8bfd6;font-size:.8rem;line-height:1.45}
+.welcome-mode-detail{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border:1px solid #2c5172;border-radius:14px;background:#07182d;color:#c5d9eb}
+.welcome-mode-detail strong{color:#f0f7ff}.welcome-mode-detail span{font-size:.85rem;line-height:1.5}
+.welcome-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:21px 0 13px}
+.welcome-primary{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:11px 18px;border-radius:999px;background:linear-gradient(100deg,#2878e9,#17c6df);color:#05172a;font-weight:900}
+.welcome-primary:hover{filter:brightness(1.08)}
+.welcome-home-link{color:#b7d3ec;font-size:.87rem;text-decoration:underline;text-underline-offset:3px}
+.welcome-service-status{padding:11px 13px;border:1px solid #38536b;border-radius:11px;background:#091a2e;color:#a9bfd5;font-size:.81rem;line-height:1.5}
+.chat-welcome.hidden{display:none!important}
+@media(max-width:700px){.chat-welcome{margin:14px 10px 20px;padding:19px;border-radius:19px}.welcome-mode-grid{grid-template-columns:1fr;gap:9px;margin-top:19px}.welcome-mode-card{min-height:0;display:grid;grid-template-columns:44px 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center;padding:13px}.welcome-mode-icon{grid-row:1/3}.welcome-mode-card strong{align-self:end}.welcome-mode-card small{align-self:start}.chat-welcome-head{gap:12px}.welcome-brand-mark{width:46px;height:46px;flex-basis:46px;border-radius:14px;font-size:22px}}
+
 </style>
 </head>
 <body>
@@ -54,8 +76,46 @@
   <div class="top-actions"><span class="user-chip" id="userChip"></span><a class="top-link" href="/">Home</a><a class="top-link" href="/student-login.html">Student account</a><button class="top-button" id="signOutButton" type="button">Sign out</button></div>
 </header>
 <main class="page">
-  <div id="serviceNotice" class="notice">Connecting to the learner chat service…</div>
-  <section id="profileSetup" class="profile-setup hidden">
+    <div id="serviceNotice" class="notice">Connecting to the learner chat service…</div>
+  <section id="chatWelcome" class="chat-welcome" aria-labelledby="chatWelcomeTitle">
+    <div class="chat-welcome-head">
+      <div class="welcome-brand-mark" aria-hidden="true">✉</div>
+      <div>
+        <p class="welcome-eyebrow">THEOPHILUS BOATENG TECH LEARNING</p>
+        <h1 id="chatWelcomeTitle">Messages for Academy Learners</h1>
+        <p class="welcome-lead">Choose a way to connect with other registered learners. Sign in to use private messages, the public lounge and study groups.</p>
+      </div>
+    </div>
+    <div class="welcome-mode-grid" role="tablist" aria-label="Learner chat options">
+      <button class="welcome-mode-card active" type="button" data-welcome-view="private" role="tab" aria-selected="true">
+        <span class="welcome-mode-icon private-icon"><icon-placeholder>🔒</icon-placeholder></span>
+        <strong>Private Chat</strong>
+        <small>One-to-one conversations with another learner.</small>
+      </button>
+      <button class="welcome-mode-card" type="button" data-welcome-view="public" role="tab" aria-selected="false">
+        <span class="welcome-mode-icon public-icon">#</span>
+        <strong>Public Learner Lounge</strong>
+        <small>Join the shared room and talk with the academy community.</small>
+      </button>
+      <button class="welcome-mode-card" type="button" data-welcome-view="groups" role="tab" aria-selected="false">
+        <span class="welcome-mode-icon group-icon">👥</span>
+        <strong>Study Groups</strong>
+        <small>Create a group, give it a name and invite learners.</small>
+      </button>
+    </div>
+    <div class="welcome-mode-detail" id="welcomeModeDetail" role="status" aria-live="polite">
+      <strong>Private Chat</strong>
+      <span>Find a registered learner and start a private conversation. Only the people in that chat can read its messages.</span>
+    </div>
+    <div class="welcome-actions">
+      <a class="welcome-primary" href="/student-login.html?next=%2Fchat.html">Sign in or create a learner account</a>
+      <a class="welcome-home-link" href="/">Return to the academy homepage</a>
+    </div>
+    <div class="welcome-service-status" id="welcomeServiceStatus" role="status" aria-live="polite">
+      Checking the secure chat connection…
+    </div>
+  </section>
+  <section id="profileSetup" class="profile-setup hidden"> class="profile-setup hidden">
     <h1>Set up your learner chat profile</h1>
     <p>Choose the name other registered learners will see. Your email address and password are never shown in the learner directory.</p>
     <form class="profile-form" id="profileForm">
@@ -132,7 +192,14 @@ function initials(name){return String(name||'L').trim().split(/\s+/).slice(0,2).
 function timeLabel(value){try{return new Date(value).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});}catch(e){return '';}}
 function makeAvatar(name,online){const a=document.createElement('span');a.className='avatar';a.textContent=initials(name);if(online){a.title='Online now';}return a;}
 function appendSafeText(parent,text){const p=document.createElement('p');p.textContent=text;parent.appendChild(p);}
-function showSignedOut(){window.location.href='/student-login.html?next=%2Fchat.html';}
+function showSignedOut(){
+  $('chatWelcome').classList.remove('hidden');
+  $('profileSetup').classList.add('hidden');
+  $('chatLayout').classList.add('hidden');
+  $('signOutButton').classList.add('hidden');
+  setNotice('Sign in with your registered learner account to open your conversations.', '');
+  $('welcomeServiceStatus').textContent='Sign-in is required. Your private chats, public lounge and groups are available after the academy connects its secure chat database.';
+}
 function attachChatControls(){
   if($('chatLayout').dataset.controlsBound==='true')return;
   $('chatLayout').dataset.controlsBound='true';
@@ -217,18 +284,51 @@ async function openPublicChat(){
   finally{button.disabled=false;button.querySelector('small').textContent='Open chat for registered academy learners';}
 }
 
+function initWelcomeTabs(){
+  const descriptions={
+    private:['Private Chat','Find a registered learner and start a private conversation. Only the people in that chat can read its messages.'],
+    public:['Public Learner Lounge','Join the shared academy room. Messages are visible to registered learners who open the public lounge.'],
+    groups:['Study Groups','Create a named study group, invite registered learners and share messages and media with your group.']
+  };
+  document.querySelectorAll('[data-welcome-view]').forEach(button=>button.addEventListener('click',()=>{
+    const key=button.dataset.welcomeView,detail=descriptions[key];
+    document.querySelectorAll('[data-welcome-view]').forEach(item=>{
+      const active=item===button;item.classList.toggle('active',active);item.setAttribute('aria-selected',String(active));
+    });
+    $('welcomeModeDetail').replaceChildren();
+    const title=document.createElement('strong');title.textContent=detail[0];
+    const text=document.createElement('span');text.textContent=detail[1];
+    $('welcomeModeDetail').append(title,text);
+  }));
+}
+function showChatWelcomeStatus(message,isError){
+  $('chatWelcome').classList.remove('hidden');
+  $('profileSetup').classList.add('hidden');
+  $('chatLayout').classList.add('hidden');
+  $('welcomeServiceStatus').textContent=message;
+  $('welcomeServiceStatus').style.borderColor=isError?'#8c6540':'';
+  $('welcomeServiceStatus').style.background=isError?'#261e14':'';
+  $('welcomeServiceStatus').style.color=isError?'#f9dfb4':'';
+}
 async function init(){
+  initWelcomeTabs();
   $('signOutButton').addEventListener('click',async()=>{if(supabase)await supabase.auth.signOut();showSignedOut();});
   try{
     const response=await fetch('/api/supabase-config',{cache:'no-store'});
-    if(!response.ok)throw new Error('The academy has not connected its Supabase learner-account service yet. The site owner must connect Supabase and configure the public project URL and anon key before chat can go live.');
+    if(!response.ok){
+      showChatWelcomeStatus('The chat choices are visible, but secure messaging is not connected yet. The academy still needs its Supabase sign-in, database and private media storage connection.',true);
+      setNotice('Learner Chat is displayed. Secure account and message storage setup is still required.','bad');
+      $('signOutButton').classList.add('hidden');
+      return;
+    }
     const cfg=await response.json();
-    if(!cfg.url||!cfg.anonKey)throw new Error('Supabase configuration is incomplete.');
-    if(!window.supabase?.createClient)throw new Error('The account library could not load. Check your internet connection.');
+    if(!cfg.url||!cfg.anonKey)throw new Error('The secure chat configuration is incomplete.');
+    if(!window.supabase?.createClient)throw new Error('The learner account library could not load. Check your internet connection.');
     supabase=window.supabase.createClient(cfg.url,cfg.anonKey);
     const {data,error}=await supabase.auth.getUser();
     if(error||!data.user){showSignedOut();return;}
     user=data.user;
+    $('chatWelcome').classList.add('hidden');
     $('userChip').textContent='Signed in · '+(user.email||'Learner account');
     const {data:ownProfile,error:profileError}=await supabase.from('chat_profiles').select('user_id,display_name,is_discoverable').eq('user_id',user.id).maybeSingle();
     if(profileError)throw profileError;
@@ -239,7 +339,11 @@ async function init(){
     attachChatControls();
     await Promise.all([loadDirectory(),loadChats()]);
     connectRealtime();
-  }catch(error){setNotice(error.message||'The learner chat service could not start.', 'bad');$('signOutButton').classList.add('hidden');}
+  }catch(error){
+    showChatWelcomeStatus(error.message||'The learner chat service could not start.',true);
+    setNotice(error.message||'The learner chat service could not start.','bad');
+    $('signOutButton').classList.add('hidden');
+  }
 }
 async function saveProfile(event){
   event.preventDefault();
