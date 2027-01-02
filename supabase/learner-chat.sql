@@ -174,7 +174,9 @@ revoke all on public.chat_profiles, public.chat_conversations, public.chat_membe
 
 grant select, insert, update on public.chat_profiles to authenticated;
 grant select on public.chat_conversations to authenticated;
-grant select, update on public.chat_members to authenticated;
+grant select on public.chat_members to authenticated;
+revoke update on public.chat_members from authenticated;
+grant update (last_read_at) on public.chat_members to authenticated;
 grant select, insert, update, delete on public.chat_messages to authenticated;
 grant select, insert, delete on public.chat_blocks to authenticated;
 
