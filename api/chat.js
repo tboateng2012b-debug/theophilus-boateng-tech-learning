@@ -131,13 +131,22 @@ module.exports = async function handler(req, res) {
     return sendError(res, 429, "Too many questions were sent from this connection. Please wait a few minutes and try again.");
   }
 
-  const apiKey = process.env.OPENAI_API_KEY;
-  const geminiApiKey = process.env.GEMINI_API_KEY;
+  const body = req.body || {};
+  const requestedProvider = ["openai", "gemini", "auto"].includes(body.provider) ? body.provider : "auto";
+  // Provider selection is explicit for model switching. "auto" keeps the original
+  // OpenAI-first, Gemini-fallback behaviour. Keys stay server-side.
+  const apiKey = requestedProvider === "gemini" ? "" : String(process.env.OPENAI_API_KEY || "").trim();
+  const geminiApiKey = requestedProvider === "openai" ? "" : String(process.env.GEMINI_API_KEY || "").trim();
+
+  if (requestedProvider === "openai" && !apiKey) {
+    return sendError(res, 503, "ChatGPT / GPT is not connected yet. The academy owner must add OPENAI_API_KEY in Vercel.");
+  }
+  if (requestedProvider === "gemini" && !geminiApiKey) {
+    return sendError(res, 503, "Google Gemini is not connected yet. The academy owner must add GEMINI_API_KEY in Vercel.");
+  }
   if (!apiKey && !geminiApiKey) {
     return sendError(res, 503, "The AI tutor has not been configured. The site owner must add a Gemini or OpenAI server-side API key.");
   }
-
-  const body = req.body || {};
   const tutorMode = body.tutorMode === "cybersecurity" ? "cybersecurity" : "general";
   const modeInstructions = tutorMode === "cybersecurity"
     ? "\n\nSpecialized mode: You are currently acting as the academy's Cybersecurity Tutor. Teach cybersecurity, networking, Linux security and defensive operations for beginners. Keep guidance lawful, defensive and authorized. Explain concepts, safe lab exercises, prevention, detection and incident response. Do not provide attack playbooks, credential theft, malware, evasion or instructions targeting systems without permission. If the learner asks about a tool, explain its legitimate purpose, risks and safe learning environment."
