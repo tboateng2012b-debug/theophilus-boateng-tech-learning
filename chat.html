@@ -183,9 +183,9 @@ body{background:#f5f6f7!important;color:#26323b!important}
 
 
 /* Use official Awaso STEM SHS photography; do not show the damaged local placeholder asset. */
-.chat-campus-cover{background-color:#e9e5df;background-image:url("https://awaso-stem.edu.gh/hero-smart-schools.png");background-size:cover;background-position:center}
+.chat-campus-cover{background-color:#e9e5df;background-image:none}
 .chat-campus-cover img{object-fit:cover;object-position:center;height:100%;width:100%;min-height:100%}
-.public-room-banner{background-color:#e9e5df;background-image:url("https://awaso-stem.edu.gh/hero-smart-schools.png");background-size:cover;background-position:center}
+.public-room-banner{background-color:#e9e5df;background-image:none}
 .public-room-banner img{object-fit:cover;object-position:center}
 </style>
 </head>
@@ -198,7 +198,7 @@ body{background:#f5f6f7!important;color:#26323b!important}
     <div id="serviceNotice" class="notice">Connecting to the learner chat service…</div>
   <section id="chatWelcome" class="chat-welcome" aria-labelledby="chatWelcomeTitle">
     <div class="chat-campus-cover">
-      <img src="https://awaso-stem.edu.gh/hero-smart-schools.png" data-fallback-src="https://awaso-stem.edu.gh/storage/media/2026/08/images-39168bbc75d8.webp?v=w1788640630-29146" onerror="if(this.dataset.fallbackSrc){this.onerror=null;this.src=this.dataset.fallbackSrc}" alt="Awaso STEM Senior High School campus" fetchpriority="high">
+      <img src="/assets/awaso-stem-chat-hero.webp" alt="Awaso STEM Senior High School campus portrait" width="850" height="349" fetchpriority="high" decoding="async">
       <div class="chat-campus-cover-caption"><span>AWASO STEM SENIOR HIGH SCHOOL</span><strong>Learn. Connect. Grow.</strong></div>
     </div>
     <div class="chat-welcome-head">
@@ -285,7 +285,7 @@ Choose a chat type above, then sign in with your learner account. Secure messagi
       <div id="conversationView" class="hidden" style="display:flex;flex-direction:column;min-height:0;flex:1">
         <div class="conversation-head"><div class="conversation-person"><span class="avatar" id="peerAvatar">L</span><div style="min-width:0"><strong id="peerName">Learner</strong><small id="peerStatus">Private conversation</small></div></div><div class="conversation-actions"><button class="icon-button danger" id="blockButton" type="button" title="Block this learner" aria-label="Block this learner">⊘</button><button class="icon-button" id="backButton" type="button" title="Back to chats" aria-label="Back to chats">←</button></div></div>
         <div id="publicRoomBanner" class="public-room-banner hidden">
-          <img src="https://awaso-stem.edu.gh/hero-smart-schools.png" data-fallback-src="https://awaso-stem.edu.gh/storage/media/2026/08/images-39168bbc75d8.webp?v=w1788640630-29146" onerror="if(this.dataset.fallbackSrc){this.onerror=null;this.src=this.dataset.fallbackSrc}" alt="Awaso STEM Senior High School campus">
+          <img src="/assets/awaso-stem-chat-hero.webp" data-fallback-src="/assets/awaso-stem-chat-hero.webp" onerror="if(this.dataset.fallbackSrc){this.onerror=null;this.src=this.dataset.fallbackSrc}" alt="Awaso STEM Senior High School campus">
           <div><span>AWASO STEM SENIOR HIGH SCHOOL</span><strong>Public Learner Lounge</strong><small>Welcome to the academy community.</small></div>
         </div>
         <div class="messages" id="messageList" aria-live="polite"><div class="empty-list">Loading conversation…</div></div>
