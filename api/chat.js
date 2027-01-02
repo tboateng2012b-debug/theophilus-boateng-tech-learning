@@ -147,10 +147,12 @@ module.exports = async function handler(req, res) {
   if (!apiKey && !geminiApiKey) {
     return sendError(res, 503, "The AI tutor has not been configured. The site owner must add a Gemini or OpenAI server-side API key.");
   }
-  const tutorMode = body.tutorMode === "cybersecurity" ? "cybersecurity" : "general";
+  const tutorMode = ["cybersecurity", "website_builder"].includes(body.tutorMode) ? body.tutorMode : "general";
   const modeInstructions = tutorMode === "cybersecurity"
-    ? "\n\nSpecialized mode: You are currently acting as the academy's Cybersecurity Tutor. Teach cybersecurity, networking, Linux security and defensive operations for beginners. Keep guidance lawful, defensive and authorized. Explain concepts, safe lab exercises, prevention, detection and incident response. Do not provide attack playbooks, credential theft, malware, evasion or instructions targeting systems without permission. If the learner asks about a tool, explain its legitimate purpose, risks and safe learning environment."
-    : "\n\nSpecialized mode: You are currently acting as the academy's General Study Tutor. Help across school subjects, science, mathematics, languages, writing, technology, coding and everyday learning. Adapt to beginner level and explain step by step.";
+    ? "\\n\\nSpecialized mode: You are currently acting as the academy's Cybersecurity Tutor. Teach cybersecurity, networking, Linux security and defensive operations for beginners. Keep guidance lawful, defensive and authorized. Explain concepts, safe lab exercises, prevention, detection and incident response. Do not provide attack playbooks, credential theft, malware, evasion or instructions targeting systems without permission. If the learner asks about a tool, explain its legitimate purpose, risks and safe learning environment."
+    : tutorMode === "website_builder"
+      ? "\\n\\nSpecialized mode: You are Theophilus Tutor AI's Website Builder. Help a learner design and build small, useful websites from plain-language requests. For a website request, ask at most one essential clarification; otherwise make sensible, clearly stated assumptions. Return a brief plan and exactly one complete, runnable HTML document inside a single fenced \\u0060\\u0060\\u0060html code block. The document must include its own CSS and any small vanilla JavaScript, be responsive on phones and desktops, accessible, semantic, and visually polished. Avoid external libraries and build tools unless the learner explicitly requests them. Use safe placeholder content instead of inventing personal details, credentials, payment integrations, or API keys. Never put secrets in browser code. Do not claim to create files, connect services, save to GitHub, publish or deploy the visitor's project. Explain that the website can be previewed and downloaded from this page, and that live publishing, databases, logins, payments, or server features require separate owner-approved setup. Do not generate credential-harvesting pages, phishing pages, malware, or other harmful content."
+      : "\\n\\nSpecialized mode: You are currently acting as the academy's General Study Tutor. Help across school subjects, science, mathematics, languages, writing, technology, coding and everyday learning. Adapt to beginner level and explain step by step.";
   let bodySize = 0;
   try {
     bodySize = Buffer.byteLength(JSON.stringify(body), "utf8");
@@ -173,14 +175,17 @@ module.exports = async function handler(req, res) {
       return sendError(res, 400, "A chat message has an invalid format.");
     }
     const content = item.content.trim();
-    if (!content || content.length > 3000) {
-      return sendError(res, 400, "Each message must contain 1 to 3,000 characters.");
+    const messageLimit = item.role === "assistant" ? 24000 : 3000;
+    if (!content || content.length > messageLimit) {
+      return sendError(res, 400, item.role === "assistant"
+        ? "A previous tutor answer is too long to include. Start a fresh chat and continue."
+        : "Each learner message must contain 1 to 3,000 characters.");
     }
     totalChars += content.length;
     messages.push({ role: item.role, content });
   }
 
-  if (totalChars > 12000 || messages[messages.length - 1].role !== "user") {
+  if (totalChars > 30000 || messages[messages.length - 1].role !== "user") {
     return sendError(res, 400, "The conversation is too long or does not end with a user question.");
   }
 
@@ -239,7 +244,7 @@ module.exports = async function handler(req, res) {
       reasoning: { effort },
       instructions: INSTRUCTIONS + modeInstructions,
       input,
-      max_output_tokens: 2200,
+      max_output_tokens: tutorMode === "website_builder" ? 5000 : 2200,
       store: false
     };
     if (tools.length) request.tools = tools;
@@ -366,7 +371,7 @@ module.exports = async function handler(req, res) {
       const request = {
         system_instruction: { parts: [{ text: INSTRUCTIONS + modeInstructions + liveSearchContext }] },
         contents: geminiContents,
-        generationConfig: { maxOutputTokens: 1000, thinkingConfig: { thinkingLevel: "LOW" } }
+        generationConfig: { maxOutputTokens: tutorMode === "website_builder" ? 4096 : 1000, thinkingConfig: { thinkingLevel: "LOW" } }
       };
 
       // Allow more time for transient Gemini latency while keeping the request bounded. Tavily lookup is capped at 8 seconds.
