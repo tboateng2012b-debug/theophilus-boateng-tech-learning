@@ -89,9 +89,9 @@ async function init(){
     const {data:ownProfile,error:profileError}=await supabase.from('chat_profiles').select('user_id,display_name,is_discoverable').eq('user_id',user.id).maybeSingle();
     if(profileError)throw profileError;
     profile=ownProfile;
+    $('profileForm').addEventListener('submit',saveProfile);
     if(!profile){$('profileSetup').classList.remove('hidden');$('chatLayout').classList.add('hidden');return;}
     $('profileSetup').classList.add('hidden');$('chatLayout').classList.remove('hidden');
-    $('profileForm').addEventListener('submit',saveProfile);
     $('learnerSearch').addEventListener('input',()=>renderDirectory($('learnerSearch').value));
     $('attachButton').addEventListener('click',()=>$('mediaInput').click());
     $('mediaInput').addEventListener('change',handleFileChoice);
