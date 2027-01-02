@@ -5,6 +5,8 @@ The academy now includes a separate `/chat.html` experience for registered learn
 ## Features implemented in the website
 
 - Private one-to-one chats between registered learner accounts.
+- A shared Public Learner Lounge for all registered learners.
+- Private study groups with a creator, group name and selected learner members.
 - Real-time incoming messages using Supabase Realtime.
 - Learner display names and an opt-in discoverable learner directory.
 - Photo, voice-note, audio-file and video attachments.
@@ -18,7 +20,7 @@ The implementation does not expose a service-role key. Email addresses are not i
 
 The existing Vercel project currently has no Supabase URL or anon/publishable key configured. Therefore account sign-in and learner chat cannot work until a Supabase project is connected.
 
-Connect the intended Supabase project to the Supabase integration, then run the complete SQL migration in `supabase/learner-chat.sql` in that project's SQL Editor. The migration creates chat profiles, direct-message conversations, memberships, messages, block rules, private media storage policies and Realtime publication entries. It is safe to rerun.
+Connect the intended Supabase project to the Supabase integration, then run the complete SQL migration in `supabase/learner-chat.sql` in that project's SQL Editor. The migration creates chat profiles, private direct-message conversations, the shared Public Learner Lounge, group conversations, memberships, messages, block rules, private media storage policies and Realtime publication entries. It adds the `join_public_chat()` and `create_group_chat(title, member_ids)` functions. It is safe to rerun.
 
 The chat app expects the following Vercel Production environment variables:
 
@@ -40,8 +42,10 @@ In Supabase Authentication settings:
 
 1. A learner opens `/student-login.html` and creates or signs in to an account.
 2. They open `/chat.html` and choose a display name and whether to appear in the learner directory.
-3. They select another discoverable registered learner to start a private direct conversation.
-4. Text and media are sent to the authenticated conversation. Storage is private and checks conversation membership.
+3. In **Private**, they select another discoverable registered learner to start a direct conversation.
+4. In **Public**, they open the shared Public Learner Lounge. Messages there are visible to signed-in learners who open the public room.
+5. In **Groups**, they create a named group and select registered learners to invite. Group conversations are private to their members.
+6. Text and media are sent to the selected conversation. Storage is private and checks conversation membership.
 
 ## Media limits
 
@@ -62,3 +66,13 @@ In Supabase Authentication settings:
 - Configure appropriate rate limits, moderation/report handling and data-retention rules before opening chat to a large public audience.
 
 Do not announce real-time messaging as active until the two accounts, realtime delivery and media access tests above have passed.
+
+
+## Conversation types
+
+- **Private:** one-to-one direct messages; reads and writes require membership and are blocked if the pair has blocked one another.
+- **Public:** the seeded Public Learner Lounge. Only authenticated academy learners can use it; messages are shared with signed-in learners who open the room.
+- **Groups:** created through the `create_group_chat` RPC. The creator selects 1–49 other discoverable learners. Only group members can read and send messages.
+
+The chat page exposes separate Private, Public and Groups views. Group names and public-room labels are rendered as text, not HTML. Group creation uses the current learner directory.
+
