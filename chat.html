@@ -14,6 +14,38 @@
 @media(max-width:820px){.page{width:100%;margin:0;padding:12px 10px 22px}.chat-layout{height:calc(100dvh - 104px);min-height:500px;grid-template-columns:290px minmax(0,1fr);border-radius:17px}.topbar{height:62px}.brand small{display:none}}
 @media(max-width:620px){.brand{font-size:.88rem}.brand-icon{width:36px;height:36px;border-radius:12px}.user-chip{display:none}.top-actions{gap:6px}.top-link,.top-button{font-size:.75rem;padding:7px 9px}.page{padding:0}.chat-layout{height:calc(100dvh - 62px);min-height:0;border:0;border-radius:0;grid-template-columns:1fr}.sidebar{border-right:0}.chat-panel{display:none}.chat-layout.in-conversation .sidebar{display:none}.chat-layout.in-conversation .chat-panel{display:flex}.chat-layout:not(.in-conversation) .sidebar{display:flex}.side-head{padding:15px 14px 10px}.section-label{padding:10px 14px 5px}.person,.chat-row{padding:10px 14px}.messages{padding:14px 12px}.bubble-row{max-width:94%}.conversation-head{padding:10px 12px;min-height:62px}.composer-wrap{padding:10px}.tool-button{width:38px;height:40px;flex-basis:38px;border-radius:12px}.send-button{height:40px;padding:0 13px}.composer{gap:6px}.composer textarea{min-height:40px}.composer-hint{font-size:.62rem}.profile-setup{margin:18px 12px;padding:20px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+.chat-mode-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:11px 12px 7px}
+.chat-mode-tab{border:1px solid transparent;background:transparent;color:#9db5ce;border-radius:10px;padding:9px 5px;font-size:.81rem;font-weight:850}
+.chat-mode-tab:hover{background:#102a48;color:#fff}
+.chat-mode-tab.active{background:#183e67;border-color:#32668f;color:#fff;box-shadow:inset 0 0 0 1px #3f83b5}
+.chat-view-panel{display:flex;flex-direction:column;min-height:0;overflow:auto}
+.chat-view-panel.hidden{display:none!important}
+.public-room-button{display:flex;align-items:center;gap:11px;width:calc(100% - 24px);margin:8px 12px 5px;border:1px solid #37668a;border-radius:15px;background:linear-gradient(135deg,#10365e,#0e2744);color:#eef8ff;text-align:left;padding:13px;cursor:pointer}
+.public-room-button:hover{border-color:#42d9f5;box-shadow:0 6px 18px #06132966}
+.public-room-mark{width:40px;height:40px;flex:0 0 40px;border-radius:12px;display:grid;place-items:center;background:#e7f3ff;color:#1764b1;font-size:25px;font-weight:900}
+.public-room-button strong,.public-room-button small{display:block}
+.public-room-button small{color:#9fb9d1;font-size:.72rem;margin-top:3px;line-height:1.35}
+.public-arrow{margin-left:auto;font-size:27px;color:#83dcf1}
+.public-room-note{margin:10px 15px 16px;color:#90a9c1;font-size:.77rem;line-height:1.5}
+.group-create-button{margin:13px 12px 4px;border:0;border-radius:12px;padding:12px 14px;background:linear-gradient(100deg,#2878e9,#17c6df);color:#04172b;font-weight:900;text-align:left}
+.group-create-button:hover,.primary-button:hover{filter:brightness(1.08)}
+.modal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:#020a16c9;backdrop-filter:blur(6px)}
+.modal-card{width:min(520px,100%);max-height:min(85vh,760px);overflow:auto;position:relative;padding:25px;border:1px solid #345b7a;border-radius:22px;background:#0d203a;box-shadow:0 24px 70px #0009}
+.modal-card h2{margin:0 35px 6px 0;color:#f4f8ff;font-size:1.5rem}
+.modal-card p{color:#a9bfd5;font-size:.88rem;margin:6px 0 16px}
+.modal-card label{display:block;font-weight:800;margin:12px 0 6px}
+.modal-card input[type=text]{width:100%;padding:12px;border:1px solid #355775;border-radius:11px;background:#07162a;color:#fff}
+.modal-close{position:absolute;right:16px;top:14px;width:36px;height:36px;border:1px solid #315574;border-radius:10px;background:#102743;color:#e5f3ff;font-size:22px}
+.group-member-choices{max-height:230px;overflow:auto;border:1px solid #294b68;border-radius:13px;background:#081a30}
+.group-member-choice{display:flex!important;align-items:center;gap:10px;margin:0!important;padding:10px 12px;border-bottom:1px solid #193752;font-weight:500!important}
+.group-member-choice:last-child{border-bottom:0}
+.group-member-choice input{width:auto;accent-color:#36b6e9}
+.group-member-choice span{flex:1;min-width:0}
+.group-member-choice small{display:block;color:#819bb4;font-size:.7rem}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+@media(max-width:620px){.modal-card{padding:21px 16px}.chat-mode-tabs{padding:8px 9px 6px}}
+
 </style>
 </head>
 <body>
@@ -36,8 +68,25 @@
   <section id="chatLayout" class="chat-layout hidden" aria-label="Learner messaging">
     <aside class="sidebar">
       <div class="side-head"><h1>Messages</h1><p>Chat with registered academy learners.</p><div class="search-row"><input id="learnerSearch" type="search" placeholder="Find a learner…" autocomplete="off" aria-label="Find a learner"></div></div>
-      <div class="section-label">Your conversations</div><div class="list" id="conversationList"><div class="empty-list">Your chats will appear here.</div></div>
-      <div class="section-label">Learner directory</div><div class="list" id="directoryList"><div class="empty-list">Loading learners…</div></div>
+      <div class="chat-mode-tabs" role="tablist" aria-label="Chat type">
+        <button type="button" class="chat-mode-tab active" data-chat-view="private" role="tab" aria-selected="true">Private</button>
+        <button type="button" class="chat-mode-tab" data-chat-view="public" role="tab" aria-selected="false">Public</button>
+        <button type="button" class="chat-mode-tab" data-chat-view="groups" role="tab" aria-selected="false">Groups</button>
+      </div>
+      <div class="chat-view-panel" id="privateChatSection">
+        <div class="section-label">Private conversations</div><div class="list" id="conversationList"><div class="empty-list">No private chats yet.</div></div>
+        <div class="section-label">Find a learner</div><div class="list" id="directoryList"><div class="empty-list">Loading learners…</div></div>
+      </div>
+      <div class="chat-view-panel hidden" id="publicChatSection">
+        <div class="section-label">Public room</div>
+        <button class="public-room-button" id="openPublicChatButton" type="button"><span class="public-room-mark">#</span><span><strong>Public Learner Lounge</strong><small>Open chat for registered academy learners</small></span><span class="public-arrow">›</span></button>
+        <p class="public-room-note">Messages in this room can be read by every registered learner who opens the public lounge. Do not post private details.</p>
+      </div>
+      <div class="chat-view-panel hidden" id="groupChatSection">
+        <button class="group-create-button" id="createGroupButton" type="button">＋ Create a group</button>
+        <div class="section-label">Your groups</div><div class="list" id="groupConversationList"><div class="empty-list">You have not joined a group yet.</div></div>
+        <p class="public-room-note">Create a study group and invite registered learners to collaborate in a private group conversation.</p>
+      </div>
     </aside>
     <section class="chat-panel" aria-label="Conversation">
       <div id="chatPlaceholder" class="chat-empty"><div class="empty-mark" aria-hidden="true">✉</div><h2>Your academy conversations</h2><p>Select a learner to start a private conversation. Send text, photos, voice notes and videos. Messages are visible only to conversation members.</p></div>
@@ -60,6 +109,17 @@
   </section>
   <p class="footer-note">Private learner messaging · Do not share passwords, sign-in codes, home addresses or other sensitive information.</p>
 </main>
+<div class="modal hidden" id="groupModal" role="dialog" aria-modal="true" aria-labelledby="groupModalTitle">
+  <form class="modal-card" id="groupForm">
+    <button class="modal-close" id="closeGroupModal" type="button" aria-label="Close">×</button>
+    <h2 id="groupModalTitle">Create a study group</h2>
+    <p>Give your group a name and choose the registered learners you want to invite.</p>
+    <label for="groupTitle">Group name</label><input id="groupTitle" maxlength="60" minlength="2" required placeholder="For example, Cybersecurity Study Team">
+    <div class="section-label">Choose group members</div>
+    <div class="group-member-choices" id="groupMemberChoices"><div class="empty-list">Loading registered learners…</div></div>
+    <div class="modal-actions"><button class="top-button" id="cancelGroup" type="button">Cancel</button><button class="primary-button" id="submitGroup" type="submit">Create group</button></div>
+  </form>
+</div>
 <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 <script>
 const BUCKET='learner-chat-media';
