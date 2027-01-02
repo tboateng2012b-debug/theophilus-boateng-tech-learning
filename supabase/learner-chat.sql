@@ -196,10 +196,10 @@ begin
     raise exception 'Group name must be between 2 and 60 characters.';
   end if;
 
-  select coalesce(array_agg(distinct x), array[]::uuid[])
+  select coalesce(array_agg(distinct requested.member_id), array[]::uuid[])
   into v_member_ids
-  from unnest(coalesce(p_member_ids, array[]::uuid[])) as x
-  where x is not null and x <> v_me;
+  from unnest(coalesce(p_member_ids, array[]::uuid[])) as requested(member_id)
+  where requested.member_id is not null and requested.member_id <> v_me;
 
   v_requested_count := cardinality(v_member_ids);
   if v_requested_count < 1 or v_requested_count > 49 then
