@@ -883,7 +883,7 @@ async function askTutor(){
   try{const raw=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(new Error('Could not read the selected file.'));reader.readAsDataURL(file);});const mime={pdf:'application/pdf',txt:'text/plain',md:'text/markdown',csv:'text/csv',json:'application/json',png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',webp:'image/webp'};const encoded=String(raw).split(',')[1];if(!encoded)throw new Error('Could not encode the selected file.');attachment={filename:file.name,file_data:'data:'+mime[ext]+';base64,'+encoded};}
   catch(e){status.textContent=e.message;return;}
  }
- appendTutorMessage('user',question+(attachment?' [Attached: '+attachment.filename+']'));field.value='';tutorHistory.push({role:'user',content:question});
+ appendTutorMessage('user',question+(attachment?' [Attached: '+attachment.filename+']':''));field.value='';tutorHistory.push({role:'user',content:question});
  button.disabled=true;button.textContent='Thinking…';
  const searching=document.getElementById('tutorWebSearch').checked;
  status.replaceChildren(document.createTextNode(selectedProvider==='compare'?'Asking GPT and Gemini to prepare two independent answers…':(searching?'Searching and preparing your answer…':'Thinking and preparing your answer…')));
