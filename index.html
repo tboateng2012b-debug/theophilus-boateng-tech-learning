@@ -335,6 +335,48 @@ input:focus,textarea:focus,select:focus{outline:3px solid rgba(21,94,239,.16)!im
 .buy-site-dialog::backdrop{background:#061329aa;backdrop-filter:blur(3px)}
 .buy-site-dialog h2{color:#12345a;margin:0 0 10px}.buy-site-dialog p,.buy-site-dialog li{color:#425466;line-height:1.65}.buy-site-dialog .buy-price{font-size:1.8rem;font-weight:900;color:#0b6a58;margin:12px 0}.buy-site-dialog .buy-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.buy-site-dialog .buy-actions a,.buy-site-dialog .buy-actions button{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:999px;padding:11px 17px;background:#1267c5;color:#fff;font-weight:800;text-decoration:none;cursor:pointer}.buy-site-dialog .buy-actions button{background:#e8eef5;color:#24364a}
 @media(max-width:480px){.buy-site-fab{right:12px;bottom:12px;padding:12px 16px}.buy-site-dialog{padding:20px}}
+
+/* Distinct toolkit marks and a unified multi-model learning workspace */
+.tool-link{position:relative;background:linear-gradient(180deg,#fff 0%,#f8fbff 100%);color:#27364b;border:1px solid #e2e8f0;box-shadow:0 8px 24px rgba(20,40,70,.055)}
+.tool-link b{font-size:.97rem;line-height:1.35;color:var(--tool-accent,#2368b4);margin-bottom:3px}
+.tool-link small{color:#5d6b7d;line-height:1.55}
+.tool-mark{width:46px;height:46px;display:grid;place-items:center;flex:0 0 46px;margin:0 0 13px;border-radius:14px;background:var(--tool-bg,#eaf2ff);color:var(--tool-accent,#2368b4);border:1px solid var(--tool-border,#d6e5fb);box-shadow:inset 0 1px 0 rgba(255,255,255,.72)}
+.tool-mark span{font-size:.98rem;font-weight:950;letter-spacing:-.06em}
+.tool-burp .tool-mark span,.tool-hexstrike .tool-mark span,.tool-cyberseceval .tool-mark span{font-size:.78rem;letter-spacing:-.04em}
+.tool-kali{--tool-accent:#e66a2c;--tool-bg:#fff1e9;--tool-border:#ffd9c6}
+.tool-burp{--tool-accent:#d85d24;--tool-bg:#fff0e6;--tool-border:#ffd4bd}
+.tool-hexstrike{--tool-accent:#168a65;--tool-bg:#e7faf2;--tool-border:#bdebd9}
+.tool-pentestgpt{--tool-accent:#7352c8;--tool-bg:#f1edff;--tool-border:#dcd2ff}
+.tool-autogpt{--tool-accent:#3159b9;--tool-bg:#eaf0ff;--tool-border:#d1ddff}
+.tool-cai{--tool-accent:#078b91;--tool-bg:#e4f8f7;--tool-border:#c1ebea}
+.tool-cyberseceval{--tool-accent:#1769bd;--tool-bg:#e8f2ff;--tool-border:#cfe2ff}
+.tool-hackgpt{--tool-accent:#a66a12;--tool-bg:#fff6df;--tool-border:#f3e4b8}
+.tool-fraudgpt{--tool-accent:#c3424f;--tool-bg:#fff0f1;--tool-border:#f4cdd1}
+.tool-wormgpt{--tool-accent:#8250b5;--tool-bg:#f5edff;--tool-border:#e2d1f7}
+.academy-workspace-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:17px}
+.academy-workspace-brand{display:flex;align-items:center;gap:12px}
+.academy-workspace-mark{display:grid;place-items:center;width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,#2878e9,#17c6df);color:#061329;font-weight:950;letter-spacing:-.07em;box-shadow:0 8px 22px #16bde433}
+.academy-workspace-brand strong{display:block;color:#f4f8ff;font-size:1.05rem}
+.academy-workspace-brand small{display:block;color:#a9c4dc;font-size:.8rem}
+.academy-workspace-badges{display:flex;gap:8px;flex-wrap:wrap}
+.workspace-provider-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid #365b80;border-radius:999px;background:#091a32;color:#dbeafe;font-size:.77rem;font-weight:800}
+.workspace-provider-chip i{font-style:normal;font-size:1rem}
+.chip-gpt i{color:#55c9a4}
+.chip-gemini i{color:#8c83ff}
+.workspace-model-row{display:grid;grid-template-columns:minmax(220px,.85fr) minmax(0,1.35fr);align-items:end;gap:12px;margin:0 0 18px;padding:14px;border:1px solid #365b80;border-radius:15px;background:#07182f}
+.workspace-model-control label{display:block;margin-bottom:6px;color:#cfe1f4;font-size:.84rem;font-weight:800}
+.workspace-model-control select{width:100%;min-height:44px;border:1px solid #456989;border-radius:10px;padding:9px 12px;background:#0b2240;color:#f4f8ff}
+.workspace-model-control option:disabled{color:#8c9bad}
+.workspace-model-note{min-height:44px;display:flex;align-items:center;color:#c5d8eb;font-size:.84rem;line-height:1.5}
+.chat-compare-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;align-self:stretch}
+.chat-compare-card{min-width:0;padding:14px;border:1px solid #365b80;border-radius:15px;background:#081a33;overflow-wrap:anywhere}
+.chat-compare-card strong{display:block;margin-bottom:8px;color:#eaf7ff;font-size:.9rem}
+.chat-compare-card p{margin:0;color:#e2efff;white-space:pre-wrap}
+.chat-compare-card.is-unavailable{border-color:#8a7130;background:#241f12}
+.chat-compare-card.is-unavailable p{color:#f5dfaa}
+.chat-compare-card .chat-citations{margin-top:10px}
+@media(max-width:620px){.workspace-model-row{grid-template-columns:1fr}.workspace-model-note{min-height:0}.chat-compare-grid{grid-template-columns:1fr}.academy-workspace-head{align-items:flex-start}}
+
 </style>
 
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -493,16 +535,16 @@ input:focus,textarea:focus,select:focus{outline:3px solid rgba(21,94,239,.16)!im
 <section class="wrap" id="roadmap"><div class="eyebrow">A practical route to progress</div><h2>Your 12-week learning roadmap</h2><p class="sub">A suggested self-study sequence. Adjust the pace to your experience and always practise in a lab or on systems where you have explicit permission.</p><div class="path-grid"><article class="path"><span class="tag">WEEKS 1–4</span><h3>Build the foundations</h3><ol class="steps"><li>Computer hardware, operating systems and the internet</li><li>Networking: IP addresses, DNS, HTTP and ports</li><li>Linux terminal, files, users and permissions</li><li>Password managers, MFA, backups and safe browsing</li></ol></article><article class="path"><span class="tag">WEEKS 5–8</span><h3>Understand and assess risk</h3><ol class="steps"><li>Threats, vulnerabilities and risk management</li><li>Web security and OWASP concepts</li><li>Security testing scope, consent and documentation</li><li>Log reading, basic monitoring and evidence handling</li></ol></article><article class="path"><span class="tag">WEEKS 9–12</span><h3>Defend and demonstrate</h3><ol class="steps"><li>Incident response and recovery planning</li><li>AI security, model risks and evaluation</li><li>Complete a defensive mini-project in a lab</li><li>Write a report and present your findings</li></ol></article></div><div class="notice"><strong>Suggested capstone:</strong> create a home-lab security checklist, analyse sample authentication logs, document three defensive improvements and write a short incident-response playbook. Do not scan or test third-party systems.</div><p><button class="btn alt" type="button" onclick="downloadRoadmap()">Download the 12-week study plan</button></p></section>
 <section class="wrap" id="tools"><div class="eyebrow">AI and security toolkit</div><h2>Understand the tools shaping cybersecurity</h2><p class="sub">Choose a card to open its official project page or a trusted defensive learning resource. These links do not install tools on your device. Use security tools only in your own lab or on systems you are explicitly authorized to test.</p>
 <div class="toolgrid" aria-label="Clickable cybersecurity learning resources">
-<a class="tool tool-link" href="https://www.kali.org/get-kali/" target="_blank" rel="noopener noreferrer"><b>Kali Linux</b><small>Official Kali downloads and documentation for authorized lab learning.</small><span class="tool-action">Open official Kali resource ↗</span></a>
-<a class="tool tool-link" href="https://portswigger.net/web-security/" target="_blank" rel="noopener noreferrer"><b>Burp Suite &amp; web security</b><small>Free PortSwigger lessons and interactive labs for learning web security safely.</small><span class="tool-action">Open Web Security Academy ↗</span></a>
-<a class="tool tool-link" href="https://github.com/0x4m4/hexstrike-ai" target="_blank" rel="noopener noreferrer"><b>HexStrike AI</b><small>Read the project overview and safety requirements. Use only in an authorized lab.</small><span class="tool-action">Open project repository ↗</span></a>
-<a class="tool tool-link" href="https://github.com/GreyDGL/PentestGPT" target="_blank" rel="noopener noreferrer"><b>PentestGPT</b><small>Review the research project and its documentation for controlled training environments.</small><span class="tool-action">Open project repository ↗</span></a>
-<a class="tool tool-link" href="https://github.com/Significant-Gravitas/AutoGPT" target="_blank" rel="noopener noreferrer"><b>AutoGPT</b><small>Explore agent workflows, task boundaries and human oversight.</small><span class="tool-action">Open official repository ↗</span></a>
-<a class="tool tool-link" href="https://github.com/aliasrobotics/CAI" target="_blank" rel="noopener noreferrer"><b>CAI</b><small>Read the archived Cybersecurity AI research framework. It is no longer maintained.</small><span class="tool-action">Read archived research ↗</span></a>
-<a class="tool tool-link" href="https://ai.meta.com/llama/purple-llama/" target="_blank" rel="noopener noreferrer"><b>CyberSecEval</b><small>Study Meta's cybersecurity safety evaluations and defensive AI benchmarks.</small><span class="tool-action">Open Meta research ↗</span></a>
-<a class="tool tool-link" href="https://genai.owasp.org/" target="_blank" rel="noopener noreferrer"><b>HackGPT: threat awareness</b><small>Learn defensive generative-AI security concepts through OWASP guidance.</small><span class="tool-action">Open OWASP learning resource ↗</span></a>
-<a class="tool tool-link" href="https://www.cisa.gov/sites/default/files/publications/Phishing%20General%20Security%20Postcard_6.24.2021_508cV2.pdf" target="_blank" rel="noopener noreferrer"><b>FraudGPT: fraud awareness</b><small>Recognize social engineering and phishing warning signs. Defensive learning only.</small><span class="tool-action">Read CISA safety guide ↗</span></a>
-<a class="tool tool-link" href="https://www.cisa.gov/sites/default/files/publications/Phishing%20General%20Security%20Postcard_6.24.2021_508cV2.pdf" target="_blank" rel="noopener noreferrer"><b>WormGPT: threat awareness</b><small>Understand malicious-AI risks and practical ways to recognize phishing attempts.</small><span class="tool-action">Read CISA safety guide ↗</span></a>
+<a class="tool tool-link tool-kali" href="https://www.kali.org/get-kali/" target="_blank" rel="noopener noreferrer"><span class="tool-mark" aria-hidden="true"><span>K</span></span><b>Kali Linux</b><small>Official Kali downloads and documentation for authorized lab learning.</small><span class="tool-action">Open official Kali resource ↗</span></a>
+<a class="tool tool-link tool-burp" href="https://portswigger.net/web-security/" target="_blank" rel="noopener noreferrer"><span class="tool-mark" aria-hidden="true"><span>B</span></span><b>Burp Suite &amp; web security</b><small>Free PortSwigger lessons and interactive labs for learning web security safely.</small><span class="tool-action">Open Web Security Academy ↗</span></a>
+<a class="tool tool-link tool-hexstrike" href="https://github.com/0x4m4/hexstrike-ai" target="_blank" rel="noopener noreferrer"><span class="tool-mark" aria-hidden="true"><span>HX</span></span><b>HexStrike AI</b><small>Read the project overview and safety requirements. Use only in an authorized lab.</small><span class="tool-action">Open project repository ↗</span></a>
+<a class="tool tool-link tool-pentestgpt" href="https://github.com/GreyDGL/PentestGPT" target="_blank" rel="noopener noreferrer"><span class="tool-mark" aria-hidden="true"><span>PG</span></span><b>PentestGPT</b><small>Review the research project and its documentation for controlled training environments.</small><span class="tool-action">Open project repository ↗</span></a>
+<a class="tool tool-link tool-autogpt" href="https://github.com/Significant-Gravitas/AutoGPT" target="_blank" rel="noopener noreferrer"><span class="tool-mark" aria-hidden="true"><span>AG</span></span><b>AutoGPT</b><small>Explore agent workflows, task boundaries and human oversight.</small><span class="tool-action">Open official repository ↗</span></a>
+<a class="tool tool-link tool-cai" href="https://github.com/aliasrobotics/CAI" target="_blank" rel="noopener noreferrer"><span class="tool-mark" aria-hidden="true"><span>CAI</span></span><b>CAI</b><small>Read the archived Cybersecurity AI research framework. It is no longer maintained.</small><span class="tool-action">Read archived research ↗</span></a>
+<a class="tool tool-link tool-cyberseceval" href="https://ai.meta.com/llama/purple-llama/" target="_blank" rel="noopener noreferrer"><span class="tool-mark" aria-hidden="true"><span>CS</span></span><b>CyberSecEval</b><small>Study Meta's cybersecurity safety evaluations and defensive AI benchmarks.</small><span class="tool-action">Open Meta research ↗</span></a>
+<a class="tool tool-link tool-hackgpt" href="https://genai.owasp.org/" target="_blank" rel="noopener noreferrer"><span class="tool-mark" aria-hidden="true"><span>H</span></span><b>HackGPT: threat awareness</b><small>Learn defensive generative-AI security concepts through OWASP guidance.</small><span class="tool-action">Open OWASP learning resource ↗</span></a>
+<a class="tool tool-link tool-fraudgpt" href="https://www.cisa.gov/sites/default/files/publications/Phishing%20General%20Security%20Postcard_6.24.2021_508cV2.pdf" target="_blank" rel="noopener noreferrer"><span class="tool-mark" aria-hidden="true"><span>F</span></span><b>FraudGPT: fraud awareness</b><small>Recognize social engineering and phishing warning signs. Defensive learning only.</small><span class="tool-action">Read CISA safety guide ↗</span></a>
+<a class="tool tool-link tool-wormgpt" href="https://www.cisa.gov/sites/default/files/publications/Phishing%20General%20Security%20Postcard_6.24.2021_508cV2.pdf" target="_blank" rel="noopener noreferrer"><span class="tool-mark" aria-hidden="true"><span>W</span></span><b>WormGPT: threat awareness</b><small>Understand malicious-AI risks and practical ways to recognize phishing attempts.</small><span class="tool-action">Read CISA safety guide ↗</span></a>
 </div>
 <div class="notice"><strong>Responsible-use commitment:</strong> WormGPT and FraudGPT are covered only to help learners recognize and defend against malicious activity. This academy does not provide operational access, prompts or instructions for fraud, phishing, malware, credential theft or unauthorized intrusion.</div>
 </section>
@@ -512,8 +554,17 @@ input:focus,textarea:focus,select:focus{outline:3px solid rgba(21,94,239,.16)!im
 <article class="exercise"><span class="tag">ACCOUNT SECURITY</span><h3>Strengthen an account</h3><p>Choose the protections you would enable on an important email account.</p><label><input type="checkbox" class="securityCheck" value="mfa"> Multi-factor authentication</label><br><label><input type="checkbox" class="securityCheck" value="unique"> Unique password from a password manager</label><br><label><input type="checkbox" class="securityCheck" value="recovery"> Updated recovery options</label><br><label><input type="checkbox" class="securityCheck" value="alerts"> Sign-in alerts</label><br><button class="btn" onclick="checkAccount()">Review my choices</button><div class="feedback" id="accountFeedback" aria-live="polite"></div></article>
 <article class="exercise"><span class="tag">INCIDENT RESPONSE</span><h3>Respond to a suspected breach</h3><p>You notice an unfamiliar sign-in alert. Which action is the best first response?</p><select id="incidentChoice" aria-label="Choose an incident response"><option value="">Choose an answer</option><option value="a">Ignore it unless money disappears</option><option value="b">Use a trusted device to secure the account, revoke unknown sessions and report it</option><option value="c">Forward the alert to everyone in your contacts</option></select><button class="btn" onclick="checkIncident()">Check answer</button><div class="feedback" id="incidentFeedback" aria-live="polite"></div></article>
 </div></section>
-<section class="wrap" id="tutor"><div class="eyebrow">Free study support</div><h2>Meet your academy study tutor</h2><p class="sub">Theophilus Tutor AI can use OpenAI models (ChatGPT) when the academy owner configures an OpenAI API key; Google Gemini is the fallback if OpenAI is not configured. The tutor can answer questions across subjects, explain ideas, solve assignments step by step, check work and handle follow-up questions. It is an AI service, not a newly trained foundation model. Important: ChatGPT subscriptions and OpenAI API usage are separate; API usage may cost money. Live AI is not activated until the owner securely configures a provider key. For offline practice, use the free built-in study mode with prepared lessons only.</p>
-<div class="tutor tutor-chat-shell"><div class="tutor-mode-picker"><label for="tutorMode">Choose your tutor</label><select id="tutorMode" aria-label="Choose your tutor"><option value="general">General Study Tutor — all school subjects</option><option value="cybersecurity">Cybersecurity Tutor — safe, defensive learning</option></select></div>
+<section class="wrap" id="tutor"><div class="eyebrow">Free study support</div><h2>Meet your academy study tutor</h2><p class="sub">Use one academy workspace to switch between ChatGPT / GPT and Google Gemini, or compare both answers side by side when both providers are connected. Ask questions, analyse learning files, use optional web search and keep the conversation in one place. Provider availability depends on private API keys configured by the academy owner; this workspace does not include or impersonate OneGPT.</p>
+<div class="tutor tutor-chat-shell">
+<div class="academy-workspace-head">
+  <div class="academy-workspace-brand"><span class="academy-workspace-mark" aria-hidden="true"><span>TB</span></span><span><strong>Academy AI Workspace</strong><small>One workspace · multiple models</small></span></div>
+  <div class="academy-workspace-badges"><span class="workspace-provider-chip chip-gpt"><i aria-hidden="true">✳</i> GPT</span><span class="workspace-provider-chip chip-gemini"><i aria-hidden="true">✦</i> Gemini</span></div>
+</div>
+<div class="workspace-model-row">
+  <div class="workspace-model-control"><label for="tutorProvider">Choose an AI model</label><select id="tutorProvider" aria-label="Choose an AI model"><option value="auto">Auto select — best available</option><option value="openai">ChatGPT / GPT</option><option value="gemini">Google Gemini</option><option value="compare">Compare GPT + Gemini</option></select></div>
+  <div class="workspace-model-note" id="tutorProviderStatus" role="status" aria-live="polite">Checking which AI models the academy owner has connected…</div>
+</div>
+<div class="tutor-mode-picker"><label for="tutorMode">Choose your tutor</label><select id="tutorMode" aria-label="Choose your tutor"><option value="general">General Study Tutor — all school subjects</option><option value="cybersecurity">Cybersecurity Tutor — safe, defensive learning</option></select></div>
 <div class="chat-status" id="tutorStatus" role="status">Tutor interface ready. Live AI answers need the academy owner to configure a private provider API key. You can still use the built-in study lessons.</div><div class="chat-log" id="tutorLog" aria-live="polite"><div class="chat-message assistant"><strong>Theophilus Tutor AI</strong><p>Hello! What would you like to learn today?</p></div></div>
 <div class="tutor-composer" role="group" aria-label="Message the Theophilus Tutor AI">
 <button class="composer-icon attach-button" id="tutorAttach" type="button" aria-label="Attach a learning file" title="Attach a learning file" onclick="document.getElementById('tutorFile').click()">＋</button>
@@ -629,9 +680,69 @@ let tutorHistory=[];
 function loadTutorMemory(){const remember=document.getElementById('tutorRemember');try{const saved=localStorage.getItem(TUTOR_MEMORY_KEY);if(saved){const parsed=JSON.parse(saved);if(Array.isArray(parsed)&&parsed.length<=12){remember.checked=true;tutorHistory=parsed.filter(x=>x&&['user','assistant'].includes(x.role)&&typeof x.content==='string').slice(-12);const log=document.getElementById('tutorLog');log.innerHTML='';tutorHistory.forEach(m=>appendTutorMessage(m.role,m.content));document.getElementById('tutorStatus').textContent='Previous conversation restored from this device.';}}}catch(e){localStorage.removeItem(TUTOR_MEMORY_KEY);}}
 function saveTutorMemory(){try{if(document.getElementById('tutorRemember').checked)localStorage.setItem(TUTOR_MEMORY_KEY,JSON.stringify(tutorHistory.slice(-12)));else localStorage.removeItem(TUTOR_MEMORY_KEY);}catch(e){document.getElementById('tutorStatus').textContent='This browser could not save local chat memory.';}}
 document.getElementById('tutorRemember').addEventListener('change',saveTutorMemory);
-function appendTutorMessage(role,text,sources){if(role==='assistant')latestTutorAnswer=String(text||'');const log=document.getElementById('tutorLog');const item=document.createElement('div');item.className='chat-message '+role;const heading=document.createElement('strong');heading.textContent=role==='user'?'You':'Theophilus Tutor AI';const body=document.createElement('p');body.textContent=text;item.append(heading,body);if(Array.isArray(sources)&&sources.length){const list=document.createElement('ul');list.className='chat-citations';sources.forEach(source=>{if(!source||typeof source.url!=='string'||!/^https?:\/\//i.test(source.url))return;const li=document.createElement('li');const link=document.createElement('a');link.href=source.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=source.title||source.url;li.appendChild(link);list.appendChild(li);});if(list.childNodes.length)item.appendChild(list);}log.appendChild(item);log.scrollTop=log.scrollHeight;}
+function appendTutorMessage(role,text,sources,providerLabel){if(role==='assistant')latestTutorAnswer=String(text||'');const log=document.getElementById('tutorLog');const item=document.createElement('div');item.className='chat-message '+role;const heading=document.createElement('strong');heading.textContent=role==='user'?'You':(providerLabel||'Theophilus Tutor AI');const body=document.createElement('p');body.textContent=text;item.append(heading,body);if(Array.isArray(sources)&&sources.length){const list=document.createElement('ul');list.className='chat-citations';sources.forEach(source=>{if(!source||typeof source.url!=='string'||!/^https?:\/\//i.test(source.url))return;const li=document.createElement('li');const link=document.createElement('a');link.href=source.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=source.title||source.url;li.appendChild(link);list.appendChild(li);});if(list.childNodes.length)item.appendChild(list);}log.appendChild(item);log.scrollTop=log.scrollHeight;}
 let tutorRequestController=null;
 function stopTutorRequest(){if(tutorRequestController){tutorRequestController.abort();}}
+let tutorProviderAvailability={openai:false,gemini:false,autoAvailable:false,compareAvailable:false};
+
+async function refreshTutorProviderStatus(){
+ const select=document.getElementById('tutorProvider'),status=document.getElementById('tutorProviderStatus');
+ if(!select||!status)return;
+ try{
+  const response=await fetch('/api/tutor-status',{method:'GET',cache:'no-store'});
+  if(!response.ok)throw new Error('Provider status could not be checked.');
+  const data=await response.json();
+  const providers=data.providers||{};
+  tutorProviderAvailability={
+   openai:!!(providers.openai&&providers.openai.configured),
+   gemini:!!(providers.gemini&&providers.gemini.configured),
+   autoAvailable:!!data.autoAvailable,
+   compareAvailable:!!data.compareAvailable
+  };
+  select.querySelector('option[value="openai"]').disabled=!tutorProviderAvailability.openai;
+  select.querySelector('option[value="gemini"]').disabled=!tutorProviderAvailability.gemini;
+  select.querySelector('option[value="compare"]').disabled=!tutorProviderAvailability.compareAvailable;
+  select.querySelector('option[value="auto"]').disabled=!tutorProviderAvailability.autoAvailable;
+  if((select.value==='openai'&&!tutorProviderAvailability.openai)||(select.value==='gemini'&&!tutorProviderAvailability.gemini)||(select.value==='compare'&&!tutorProviderAvailability.compareAvailable)||(select.value==='auto'&&!tutorProviderAvailability.autoAvailable)){
+   select.value=tutorProviderAvailability.openai?'openai':(tutorProviderAvailability.gemini?'gemini':'auto');
+  }
+  const available=[];
+  if(tutorProviderAvailability.openai)available.push('ChatGPT / GPT');
+  if(tutorProviderAvailability.gemini)available.push('Google Gemini');
+  if(available.length===2)status.textContent='Connected: GPT and Gemini. Switch models or compare both answers. Comparison sends one request to each provider.';
+  else if(available.length===1)status.textContent='Connected: '+available[0]+'. The other model will appear after the owner configures its private API key.';
+  else status.textContent='No live AI provider is connected yet. The academy owner must add OPENAI_API_KEY or GEMINI_API_KEY in Vercel. Free built-in study mode remains available.';
+ }catch(error){
+  status.textContent='Could not check live model availability. The owner can verify the private provider settings in Vercel.';
+ }
+}
+
+async function sendTutorProvider(provider,payload,signal){
+ const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},signal,body:JSON.stringify({...payload,provider})});
+ const data=await response.json().catch(()=>({}));
+ if(!response.ok)throw new Error(data.error||'The selected AI provider could not answer right now.');
+ if(!data.answer)throw new Error('The AI provider returned an empty answer.');
+ return data;
+}
+
+function appendTutorComparison(results){
+ const log=document.getElementById('tutorLog'),grid=document.createElement('div');
+ grid.className='chat-compare-grid';
+ results.forEach(result=>{
+  const card=document.createElement('article');card.className='chat-compare-card'+(result.error?' is-unavailable':'');
+  const heading=document.createElement('strong');heading.textContent=result.label;
+  const answer=document.createElement('p');answer.textContent=result.error?'Not available: '+result.error.message:result.data.answer;
+  card.append(heading,answer);
+  if(result.data&&Array.isArray(result.data.sources)&&result.data.sources.length){
+   const list=document.createElement('ul');list.className='chat-citations';
+   result.data.sources.forEach(source=>{if(!source||typeof source.url!=='string'||!/^https?:\/\//i.test(source.url))return;const li=document.createElement('li');const link=document.createElement('a');link.href=source.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=source.title||source.url;li.appendChild(link);list.appendChild(li);});
+   if(list.childNodes.length)card.appendChild(list);
+  }
+  grid.appendChild(card);
+ });
+ log.appendChild(grid);log.scrollTop=log.scrollHeight;
+}
+
 async function askTutor(){
  const field=document.getElementById('tutorQuestion'),button=document.getElementById('tutorSend'),status=document.getElementById('tutorStatus'),fileInput=document.getElementById('tutorFile');
  if(tutorRequestController)return;
@@ -644,6 +755,12 @@ async function askTutor(){
   try{const answer=builtInTutorAnswer(question);appendTutorMessage('assistant',answer);tutorHistory.push({role:'user',content:question},{role:'assistant',content:answer});if(tutorHistory.length>12)tutorHistory=tutorHistory.slice(-12);saveTutorMemory();fileInput.value='';clearTutorAttachmentPreview();document.getElementById('tutorFileName').textContent='＋ Attach a file or image';status.textContent='Your study answer is ready.';}
   finally{button.disabled=false;}return;
  }
+ const selectedProvider=document.getElementById('tutorProvider')?document.getElementById('tutorProvider').value:'auto';
+ if(selectedProvider==='auto'&&!tutorProviderAvailability.autoAvailable){status.textContent='No live model is connected. Ask the academy owner to add an OpenAI or Gemini API key, or turn on free built-in study mode.';return;}
+ if(selectedProvider==='openai'&&!tutorProviderAvailability.openai){status.textContent='ChatGPT / GPT is not connected yet. The academy owner must configure OPENAI_API_KEY in Vercel.';return;}
+ if(selectedProvider==='gemini'&&!tutorProviderAvailability.gemini){status.textContent='Google Gemini is not connected yet. The academy owner must configure GEMINI_API_KEY in Vercel.';return;}
+ if(selectedProvider==='compare'&&!tutorProviderAvailability.compareAvailable){status.textContent='Side-by-side comparison needs both GPT and Gemini API keys configured by the academy owner.';return;}
+
  let attachment=null;const file=fileInput.files&&fileInput.files[0];
  if(file){
   if(file.size>3*1024*1024){status.textContent='That file is larger than 3 MB. Please choose a smaller file.';return;}
@@ -652,20 +769,39 @@ async function askTutor(){
   try{const raw=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(new Error('Could not read the selected file.'));reader.readAsDataURL(file);});const mime={pdf:'application/pdf',txt:'text/plain',md:'text/markdown',csv:'text/csv',json:'application/json',png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',webp:'image/webp'};const encoded=String(raw).split(',')[1];if(!encoded)throw new Error('Could not encode the selected file.');attachment={filename:file.name,file_data:'data:'+mime[ext]+';base64,'+encoded};}
   catch(e){status.textContent=e.message;return;}
  }
- appendTutorMessage('user',question+(attachment?' [Attached: '+attachment.filename+']':''));field.value='';tutorHistory.push({role:'user',content:question});
+ appendTutorMessage('user',question+(attachment?' [Attached: '+attachment.filename+']'));field.value='';tutorHistory.push({role:'user',content:question});
  button.disabled=true;button.textContent='Thinking…';
  const searching=document.getElementById('tutorWebSearch').checked;
- status.replaceChildren(document.createTextNode(searching?'Searching and preparing your answer…':'Thinking and preparing your answer…'));
+ status.replaceChildren(document.createTextNode(selectedProvider==='compare'?'Asking GPT and Gemini to prepare two independent answers…':(searching?'Searching and preparing your answer…':'Thinking and preparing your answer…')));
  const stop=document.createElement('button');stop.type='button';stop.className='tutor-stop-button';stop.textContent='■ Stop';stop.setAttribute('aria-label','Stop generating the answer');stop.addEventListener('click',stopTutorRequest);status.appendChild(stop);
  const log=document.getElementById('tutorLog'),typing=document.createElement('div');typing.className='chat-message assistant tutor-typing';typing.setAttribute('role','status');typing.setAttribute('aria-label','Theophilus Tutor AI is thinking');
- const label=document.createElement('strong');label.textContent='Theophilus Tutor AI';const line=document.createElement('div');line.className='typing-line';line.append(document.createTextNode('Thinking'));for(let n=0;n<3;n++){const dot=document.createElement('span');dot.className='typing-dot';line.appendChild(dot);}typing.append(label,line);log.appendChild(typing);log.scrollTop=log.scrollHeight;
+ const label=document.createElement('strong');label.textContent=selectedProvider==='compare'?'GPT + Gemini are thinking':'Theophilus Tutor AI';const line=document.createElement('div');line.className='typing-line';line.append(document.createTextNode('Thinking'));for(let n=0;n<3;n++){const dot=document.createElement('span');dot.className='typing-dot';line.appendChild(dot);}typing.append(label,line);log.appendChild(typing);log.scrollTop=log.scrollHeight;
  tutorRequestController=new AbortController();
+ const requestPayload={messages:tutorHistory,webSearch:searching,attachment,tutorMode:document.getElementById("tutorMode").value};
  try{
-  const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},signal:tutorRequestController.signal,body:JSON.stringify({messages:tutorHistory,webSearch:searching,attachment,tutorMode:document.getElementById("tutorMode").value})});
-  const data=await response.json().catch(()=>({}));
-  if(!response.ok)throw new Error(data.error||'The AI service could not answer right now.');
-  if(!data.answer)throw new Error('The AI service returned an empty answer.');
-  typing.remove();appendTutorMessage('assistant',data.answer,data.sources);tutorHistory.push({role:'assistant',content:data.answer});if(tutorHistory.length>12)tutorHistory=tutorHistory.slice(-12);saveTutorMemory();fileInput.value='';clearTutorAttachmentPreview();document.getElementById('tutorFileName').textContent='＋ Attach a file or image';status.replaceChildren(document.createTextNode('Answer received. '+(data.sources&&data.sources.length?'Sources are listed below the answer.':'')));
+  const chosen=selectedProvider==='compare'?['openai','gemini']:[selectedProvider];
+  const results=await Promise.all(chosen.map(async provider=>{
+   const providerLabel=provider==='openai'?'ChatGPT / GPT':(provider==='gemini'?'Google Gemini':'Theophilus Tutor AI');
+   try{return {provider,label:providerLabel,data:await sendTutorProvider(provider,requestPayload,tutorRequestController.signal)};}
+   catch(error){return {provider,label:providerLabel,error};}
+  }));
+  typing.remove();
+  const successes=results.filter(result=>result.data&&result.data.answer);
+  if(selectedProvider==='compare'){
+   appendTutorComparison(results);
+   successes.forEach(result=>tutorHistory.push({role:'assistant',content:result.data.answer}));
+   if(successes.length===2)status.replaceChildren(document.createTextNode('Comparison complete. Both models answered independently.'));
+   else if(successes.length===1)status.replaceChildren(document.createTextNode('One model answered. The other provider could not complete this comparison; see its panel for details.'));
+   else status.replaceChildren(document.createTextNode('Neither provider could complete the comparison. Check the model connection details above.'));
+  }else{
+   if(!successes.length)throw (results[0].error||new Error('The AI provider could not answer right now.'));
+   const result=successes[0];
+   const displayLabel=selectedProvider==='auto'?(result.data.provider==='Google Gemini'?'Google Gemini':(result.data.model?'ChatGPT / GPT':'Theophilus Tutor AI')):result.label;
+   appendTutorMessage('assistant',result.data.answer,result.data.sources,displayLabel);
+   tutorHistory.push({role:'assistant',content:result.data.answer});
+   status.replaceChildren(document.createTextNode('Answer received. '+(result.data.sources&&result.data.sources.length?'Sources are listed below the answer.':'')));
+  }
+  if(tutorHistory.length>12)tutorHistory=tutorHistory.slice(-12);saveTutorMemory();fileInput.value='';clearTutorAttachmentPreview();document.getElementById('tutorFileName').textContent='＋ Attach a file or image';
  }catch(error){
   typing.remove();
   if(error.name==='AbortError'){status.textContent='Response stopped. You can ask another question whenever you are ready.';}
@@ -747,5 +883,6 @@ if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.se
   document.querySelectorAll('.nav-submenu a').forEach(link=>link.addEventListener('click',()=>{document.querySelectorAll('.nav-group').forEach(group=>group.open=false);document.getElementById('siteNav')?.classList.remove('open');document.getElementById('menuBtn')?.setAttribute('aria-expanded','false');}));
   const brand=document.querySelector('.search-brand');if(brand){const note=document.createElement('span');note.className='daily-colour-note';note.innerHTML="<span class='daily-colour-dot' aria-hidden='true'></span><span>Fresh accent colour · 60 changes every day</span>";brand.insertAdjacentElement('afterend',note);}
 })();
+refreshTutorProviderStatus();
 </script>
 </body></html>
