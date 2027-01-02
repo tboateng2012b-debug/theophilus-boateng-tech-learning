@@ -406,6 +406,19 @@ input:focus,textarea:focus,select:focus{outline:3px solid rgba(21,94,239,.16)!im
 .hub-option-copy small{font-size:.75rem;color:#62758a;line-height:1.4}
 .hub-option-arrow{color:#2878c8;font-size:20px;font-weight:900}
 @media(max-width:760px){.academy-chat-hub-grid{grid-template-columns:1fr}.academy-chat-hub-option{min-height:76px}.academy-chat-hub{margin-top:16px;padding:17px;border-radius:17px}}
+
+.tutor-build-launch{display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:9px 14px;border:1px solid #d6b69f;border-radius:999px;background:#fbf3ed;color:#76513d;font-weight:800;cursor:pointer}
+.tutor-build-launch:hover{background:#f4e6dc;border-color:#c99b7d}
+.website-builder-helper{margin:-5px 0 14px;color:#68747d;font-size:.82rem;line-height:1.5}
+.website-preview-card{margin-top:14px;padding:12px;border:1px solid #dfe3e6;border-radius:15px;background:#fff;white-space:normal}
+.website-preview-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:9px;color:#27343d}
+.website-preview-bar strong{font-size:.92rem}
+.website-preview-bar span{color:#7b858c;font-size:.72rem}
+.website-preview-frame{display:block;width:100%;height:430px;border:1px solid #e1e4e7;border-radius:10px;background:#fff}
+.website-preview-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px}
+.website-preview-actions .btn{border:0;background:#b98262;color:#fff}
+.website-preview-actions span{font-size:.75rem;color:#73808a}
+@media(max-width:640px){.website-preview-frame{height:350px}.tutor-build-launch{width:100%;justify-content:center}}
 </style>
 
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -612,8 +625,8 @@ input:focus,textarea:focus,select:focus{outline:3px solid rgba(21,94,239,.16)!im
   <div class="workspace-model-control"><label for="tutorProvider">Choose an AI model</label><select id="tutorProvider" aria-label="Choose an AI model"><option value="auto">Auto select — best available</option><option value="openai">ChatGPT / GPT</option><option value="gemini">Google Gemini</option><option value="compare">Compare GPT + Gemini</option></select></div>
   <div class="workspace-model-note" id="tutorProviderStatus" role="status" aria-live="polite">Checking which AI models the academy owner has connected…</div>
 </div>
-<div class="tutor-mode-picker"><label for="tutorMode">Choose your tutor</label><select id="tutorMode" aria-label="Choose your tutor"><option value="general">General Study Tutor — all school subjects</option><option value="cybersecurity">Cybersecurity Tutor — safe, defensive learning</option></select></div>
-<div class="chat-status" id="tutorStatus" role="status">Tutor interface ready. Live AI answers need the academy owner to configure a private provider API key. You can still use the built-in study lessons.</div><div class="chat-log" id="tutorLog" aria-live="polite"><div class="chat-message assistant"><strong>Theophilus Tutor AI</strong><p>Hello! What would you like to learn today?</p></div></div>
+<div class="tutor-mode-picker"><label for="tutorMode">Choose your tutor</label><select id="tutorMode" aria-label="Choose your tutor"><option value="general">General Study Tutor — all school subjects</option><option value="cybersecurity">Cybersecurity Tutor — safe, defensive learning</option><option value="website_builder">Website Builder — create and preview websites</option></select><button class="tutor-build-launch" id="tutorBuildWebsite" type="button">✦ Build a website</button></div><p class="website-builder-helper" id="websiteBuilderHelper">Ask questions across your subjects, or choose Website Builder to generate a website, preview it safely and download the HTML. Generated websites are not published automatically.</p>
+<div class="chat-status" id="tutorStatus" role="status">Checking the academy's live AI connections. Ask general questions, study cybersecurity or build a website with the tutor.</div><div class="chat-log" id="tutorLog" aria-live="polite"><div class="chat-message assistant"><strong>Theophilus Tutor AI</strong><p>Hello! What would you like to learn today?</p></div></div>
 <div class="tutor-composer" role="group" aria-label="Message the Theophilus Tutor AI">
 <button class="composer-icon attach-button" id="tutorAttach" type="button" aria-label="Attach a learning file" title="Attach a learning file" onclick="document.getElementById('tutorFile').click()">＋</button>
 <label class="sr-only" for="tutorQuestion">Message your Theophilus Tutor AI</label>
@@ -728,7 +741,41 @@ let tutorHistory=[];
 function loadTutorMemory(){const remember=document.getElementById('tutorRemember');try{const saved=localStorage.getItem(TUTOR_MEMORY_KEY);if(saved){const parsed=JSON.parse(saved);if(Array.isArray(parsed)&&parsed.length<=12){remember.checked=true;tutorHistory=parsed.filter(x=>x&&['user','assistant'].includes(x.role)&&typeof x.content==='string').slice(-12);const log=document.getElementById('tutorLog');log.innerHTML='';tutorHistory.forEach(m=>appendTutorMessage(m.role,m.content));document.getElementById('tutorStatus').textContent='Previous conversation restored from this device.';}}}catch(e){localStorage.removeItem(TUTOR_MEMORY_KEY);}}
 function saveTutorMemory(){try{if(document.getElementById('tutorRemember').checked)localStorage.setItem(TUTOR_MEMORY_KEY,JSON.stringify(tutorHistory.slice(-12)));else localStorage.removeItem(TUTOR_MEMORY_KEY);}catch(e){document.getElementById('tutorStatus').textContent='This browser could not save local chat memory.';}}
 document.getElementById('tutorRemember').addEventListener('change',saveTutorMemory);
-function appendTutorMessage(role,text,sources,providerLabel){if(role==='assistant')latestTutorAnswer=String(text||'');const log=document.getElementById('tutorLog');const item=document.createElement('div');item.className='chat-message '+role;const heading=document.createElement('strong');heading.textContent=role==='user'?'You':(providerLabel||'Theophilus Tutor AI');const body=document.createElement('p');body.textContent=text;item.append(heading,body);if(Array.isArray(sources)&&sources.length){const list=document.createElement('ul');list.className='chat-citations';sources.forEach(source=>{if(!source||typeof source.url!=='string'||!/^https?:\/\//i.test(source.url))return;const li=document.createElement('li');const link=document.createElement('a');link.href=source.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=source.title||source.url;li.appendChild(link);list.appendChild(li);});if(list.childNodes.length)item.appendChild(list);}log.appendChild(item);log.scrollTop=log.scrollHeight;}
+function extractWebsiteHtml(answer){
+ const matches=[...String(answer||'').matchAll(/```(?:html|htm)?\\s*([\\s\\S]*?)```/gi)];
+ const candidate=matches.map(match=>match[1].trim()).find(code=>/<(!doctype\\s+html|html[\\s>])/i.test(code)&&/<body[\\s>]/i.test(code));
+ if(!candidate||candidate.length>60000)return '';
+ return candidate;
+}
+function addWebsitePreview(container,answer){
+ const html=extractWebsiteHtml(answer);
+ if(!html)return;
+ const card=document.createElement('section');card.className='website-preview-card';
+ const bar=document.createElement('div');bar.className='website-preview-bar';
+ const title=document.createElement('strong');title.textContent='Website preview';
+ const note=document.createElement('span');note.textContent='Sandboxed preview · not published';
+ bar.append(title,note);
+ const frame=document.createElement('iframe');frame.className='website-preview-frame';frame.title='Preview of the website generated by Theophilus Tutor AI';frame.setAttribute('sandbox','allow-scripts');frame.setAttribute('referrerpolicy','no-referrer');frame.loading='lazy';
+ const csp='<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data: https:; style-src \'unsafe-inline\' https:; script-src \'unsafe-inline\'; font-src data: https:; connect-src \'none\'; form-action \'none\'; object-src \'none\'; base-uri \'none\'; frame-src \'none\'">';
+ const safeHtml=/<head[\\s>]/i.test(html)?html.replace(/<head([^>]*)>/i,match=>match+csp):csp+html;
+ frame.srcdoc=safeHtml;
+ const actions=document.createElement('div');actions.className='website-preview-actions';
+ const download=document.createElement('button');download.type='button';download.className='btn';download.textContent='Download HTML';
+ download.addEventListener('click',()=>{
+  const blob=new Blob([html],{type:'text/html;charset=utf-8'});const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download='academy-website.html';document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ });
+ const caution=document.createElement('span');caution.textContent='Forms, server features and publishing need separate setup.';
+ actions.append(download,caution);card.append(bar,frame,actions);container.appendChild(card);
+}
+function appendTutorMessage(role,text,sources,providerLabel){
+ if(role==='assistant')latestTutorAnswer=String(text||'');
+ const log=document.getElementById('tutorLog'),item=document.createElement('div');item.className='chat-message '+role;
+ const heading=document.createElement('strong');heading.textContent=role==='user'?'You':(providerLabel||'Theophilus Tutor AI');
+ const body=document.createElement('p');body.textContent=text;item.append(heading,body);
+ if(Array.isArray(sources)&&sources.length){const list=document.createElement('ul');list.className='chat-citations';sources.forEach(source=>{if(!source||typeof source.url!=='string'||!/^https?:\\/\\//i.test(source.url))return;const li=document.createElement('li');const link=document.createElement('a');link.href=source.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=source.title||source.url;li.appendChild(link);list.appendChild(li);});if(list.childNodes.length)item.appendChild(list);}
+ if(role==='assistant'&&document.getElementById('tutorMode')?.value==='website_builder')addWebsitePreview(item,text);
+ log.appendChild(item);log.scrollTop=log.scrollHeight;
+}
 let tutorRequestController=null;
 function stopTutorRequest(){if(tutorRequestController){tutorRequestController.abort();}}
 let tutorProviderAvailability={openai:false,gemini:false,autoAvailable:false,compareAvailable:false};
@@ -798,6 +845,7 @@ async function askTutor(){
  if(!question){status.textContent='Please type a question first.';return;}
  if(question.length>3000){status.textContent='Please keep your question under 3,000 characters.';return;}
  if(document.getElementById('tutorThink').getAttribute('aria-pressed')==='true')question+='\n\nPlease give a careful, well-organized explanation with clear steps, key points and a short example where useful.';
+ if(document.getElementById('tutorMode').value==='website_builder'&&document.getElementById('tutorFreeMode').checked){status.textContent='Website Builder needs a connected live AI model. Turn off built-in study mode to create a website.';return;}
  if(document.getElementById('tutorFreeMode').checked){
   appendTutorMessage('user',question);field.value='';button.disabled=true;status.textContent='Preparing your lesson…';
   try{const answer=builtInTutorAnswer(question);appendTutorMessage('assistant',answer);tutorHistory.push({role:'user',content:question},{role:'assistant',content:answer});if(tutorHistory.length>12)tutorHistory=tutorHistory.slice(-12);saveTutorMemory();fileInput.value='';clearTutorAttachmentPreview();document.getElementById('tutorFileName').textContent='＋ Attach a file or image';status.textContent='Your study answer is ready.';}
@@ -869,6 +917,27 @@ function clearTutorChat(){tutorHistory=[];try{localStorage.removeItem(TUTOR_MEMO
 loadTutorMemory();latestTutorAnswer=[...tutorHistory].reverse().find(item=>item.role==='assistant')?.content||'';
 document.getElementById('tutorQuestion').addEventListener('keydown',function(event){if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();if(!document.getElementById('tutorSend').disabled)askTutor();}});
 document.getElementById('tutorThink').addEventListener('click',function(){const active=this.getAttribute('aria-pressed')!=='true';this.setAttribute('aria-pressed',String(active));this.title=active?'Structured explanations are on':'Ask for a more structured explanation';});
+const tutorModeSelect=document.getElementById('tutorMode');
+const tutorBuildButton=document.getElementById('tutorBuildWebsite');
+function applyTutorMode(mode){
+ const field=document.getElementById('tutorQuestion'),free=document.getElementById('tutorFreeMode'),status=document.getElementById('tutorStatus');
+ if(mode==='website_builder'){
+  if(free.checked)free.checked=false;
+  field.placeholder='Describe the website you want to build…';
+  document.getElementById('websiteBuilderHelper').textContent='Describe your website in ordinary language. The tutor will generate a complete HTML page, show a sandboxed preview and let you download it. It will not publish automatically.';
+  status.textContent='Website Builder is ready. Describe the site, its audience, sections and preferred colours.';
+ }else{
+  field.placeholder='Message your academy AI Tutor';
+  document.getElementById('websiteBuilderHelper').textContent='Ask questions across your subjects, or choose Website Builder to generate a website, preview it safely and download the HTML. Generated websites are not published automatically.';
+ }
+}
+tutorModeSelect.addEventListener('change',()=>applyTutorMode(tutorModeSelect.value));
+tutorBuildButton.addEventListener('click',()=>{
+ tutorModeSelect.value='website_builder';applyTutorMode('website_builder');
+ document.getElementById('tutorFreeMode').checked=false;
+ document.getElementById('tutorQuestion').focus();
+});
+applyTutorMode(tutorModeSelect.value);
 document.getElementById('tutorAssignment').addEventListener('click',function(){
  const field=document.getElementById('tutorQuestion');
  field.value="REAL-WORLD NETWORK DESIGN ASSIGNMENT\\n\\nA community secondary school in Ghana is expanding its computer network. It has 300 students, 20 teachers, 10 administrative staff and a small computer lab. Design a secure, reliable and affordable network for the school.\\n\\nYour task:\\n1. Recommend a network topology and explain why it fits this school.\\n2. Create an IPv4 addressing plan using private addresses. Show subnet calculations for students, teachers, administration, servers and guest Wi-Fi.\\n3. Propose VLANs and explain which devices belong in each VLAN.\\n4. Give practical firewall rules that restrict unnecessary access between groups.\\n5. Recommend secure Wi-Fi settings for staff, students and visitors.\\n6. List the main network equipment and explain what each item does. Do not invent current prices; mark prices as requiring local quotations.\\n7. Explain backup, internet outage planning and disaster recovery.\\n8. Include a simple text network diagram.\\n9. Identify five likely risks and give a mitigation for each.\\n10. Finish with a short implementation plan in phases.\\n\\nState your assumptions, show all subnetting calculations, explain technical terms for a beginner, and distinguish recommendations from facts that need confirmation during a site survey.";
