@@ -715,4 +715,33 @@ async function blockCurrentLearner(){
 window.addEventListener('pagehide',()=>{if(presenceChannel)supabase?.removeChannel(presenceChannel);if(feedChannel)supabase?.removeChannel(feedChannel);if(recorder&&recorder.state==='recording')recorder.stop();});
 init();
 </script>
+
+<script>
+(function loadAwasoLearnerHero(){
+  const paths = Array.from({length:12}, (_, index) =>
+    '/assets/awaso-learner-hero/part-' + String(index).padStart(2, '0') + '.txt'
+  );
+  const targets = document.querySelectorAll('.chat-campus-cover img, .public-room-banner img');
+  if (!targets.length) return;
+  Promise.all(paths.map(async (path) => {
+    const response = await fetch(path, {cache:'force-cache'});
+    if (!response.ok) throw new Error('Could not load school-image segment: ' + path);
+    const value = (await response.text()).trim();
+    if (!/^[A-Za-z0-9+/=]+$/.test(value)) throw new Error('Invalid school-image segment.');
+    return value;
+  })).then((parts) => {
+    const binary = atob(parts.join(''));
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    const objectUrl = URL.createObjectURL(new Blob([bytes], {type:'image/webp'}));
+    const testImage = new Image();
+    testImage.onload = () => targets.forEach((target) => { target.src = objectUrl; });
+    testImage.onerror = () => URL.revokeObjectURL(objectUrl);
+    testImage.src = objectUrl;
+  }).catch((error) => {
+    console.warn('Awaso learner hero image could not be refreshed; keeping the previous banner.', error);
+  });
+})();
+</script>
+
 </body></html>
