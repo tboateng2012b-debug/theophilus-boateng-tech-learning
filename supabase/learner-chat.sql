@@ -93,6 +93,28 @@ revoke all on function public.chat_is_blocked(uuid, uuid) from public;
 grant execute on function public.chat_is_member(uuid, uuid) to authenticated;
 grant execute on function public.chat_is_blocked(uuid, uuid) to authenticated;
 
+create or replace function public.chat_can_message(p_conversation_id uuid, p_user_id uuid default auth.uid())
+returns boolean
+language sql
+stable
+security definer
+set search_path = public, auth
+as $
+  select public.chat_is_member(p_conversation_id, p_user_id)
+    and not exists (
+      select 1
+      from public.chat_members other_member
+      join public.chat_blocks b
+        on (b.blocker_id = p_user_id and b.blocked_id = other_member.user_id)
+        or (b.blocker_id = other_member.user_id and b.blocked_id = p_user_id)
+      where other_member.conversation_id = p_conversation_id
+        and other_member.user_id <> p_user_id
+    );
+$;
+
+revoke all on function public.chat_can_message(uuid, uuid) from public;
+grant execute on function public.chat_can_message(uuid, uuid) to authenticated;
+
 create or replace function public.start_direct_chat(p_target_user_id uuid)
 returns uuid
 language plpgsql
@@ -231,7 +253,7 @@ create policy "Members send messages as themselves"
 on public.chat_messages for insert to authenticated
 with check (
   sender_id = (select auth.uid())
-  and public.chat_is_member(conversation_id, (select auth.uid()))
+  and public.chat_can_message(conversation_id, (select auth.uid()))
 );
 
 drop policy if exists "Learners edit their own messages" on public.chat_messages;
