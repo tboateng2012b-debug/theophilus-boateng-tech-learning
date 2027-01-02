@@ -421,7 +421,7 @@ input:focus,textarea:focus,select:focus{outline:3px solid rgba(21,94,239,.16)!im
    <button type="button" id="academyClearSearch" aria-label="Clear search" title="Clear">×</button>
    <button type="submit" class="search-submit">Search</button>
   </form>
-  <label class="search-web-toggle"><input type="checkbox" id="academyWebSearch"> Search across the internet</label>
+  <label class="search-web-toggle"><input type="checkbox" id="academyWebSearch" checked> Search across the internet (on by default)</label>
   <p class="search-status" id="academySearchStatus" role="status" aria-live="polite"></p>
   <div class="search-shortcuts">
    <a href="#tutor">✎ <span>Ask AI Tutor</span></a>
@@ -434,7 +434,7 @@ input:focus,textarea:focus,select:focus{outline:3px solid rgba(21,94,239,.16)!im
    <a href="#tools">◇ <span>Cybersecurity Tools</span></a>
   </div>
   <div class="search-results" id="academySearchResults" aria-live="polite"></div>
-  <p class="search-web-note">Internet-wide search uses an external search provider. Search results link to their original publishers.</p>
+  <p class="search-web-note">Internet-wide search is enabled by default. Type your question and press Enter or Search to see results from across the web. Results link to their original publishers.</p>
  </div>
  <div class="search-home-footer"><span>Ghana</span><nav><a href="#about">About</a><a href="#courses">Learning resources</a><a href="privacy.html">Privacy</a><a href="#faq">Help</a></nav></div>
 </section>
@@ -477,7 +477,7 @@ input:focus,textarea:focus,select:focus{outline:3px solid rgba(21,94,239,.16)!im
    status.textContent='Internet search results. Open a result to visit its original website.';
   }catch(error){status.textContent=error.message||'Internet search is temporarily unavailable.';}
  }
- form.addEventListener('submit',e=>{e.preventDefault();const q=input.value.trim();if(!q)return; if(web.checked)webSearch(q);else{status.textContent='Searching academy resources';localSearch(q);}});
+ form.addEventListener('submit',e=>{e.preventDefault();const q=input.value.trim();if(!q){status.textContent='Enter a search phrase first.';input.focus();return;}if(web.checked){webSearch(q);}else{status.textContent='Searching academy resources';localSearch(q);}});
  input.addEventListener('input',()=>{if(!web.checked&&input.value.trim().length>=2){status.textContent='';localSearch(input.value);}else if(!input.value.trim()){results.replaceChildren();status.textContent='';}});
  clear.addEventListener('click',()=>{input.value='';results.replaceChildren();status.textContent='';input.focus();});
 })();
