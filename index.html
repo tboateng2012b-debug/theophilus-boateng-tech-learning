@@ -474,7 +474,9 @@ input:focus,textarea:focus,select:focus{outline:3px solid rgba(21,94,239,.16)!im
    if(!response.ok)throw new Error(data.error||'Internet search is not connected yet.');
    if(!Array.isArray(data.results)||!data.results.length)throw new Error('No web results were returned. Try a different search phrase.');
    data.results.forEach(item=>card(item.title,item.url,item.snippet,item.displayUrl||new URL(item.url).hostname));
-   status.textContent='Internet search results. Open a result to visit its original website.';
+   status.textContent=data.fallback
+    ? (data.message||'The automatic search connector reached its free limit. Choose Google, Bing or DuckDuckGo below to open live results.')
+    : 'Internet search results. Open a result to visit its original website.';
   }catch(error){status.textContent=error.message||'Internet search is temporarily unavailable.';}
  }
  form.addEventListener('submit',e=>{e.preventDefault();const q=input.value.trim();if(!q){status.textContent='Enter a search phrase first.';input.focus();return;}if(web.checked){webSearch(q);}else{status.textContent='Searching academy resources';localSearch(q);}});
