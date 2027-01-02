@@ -377,6 +377,15 @@ input:focus,textarea:focus,select:focus{outline:3px solid rgba(21,94,239,.16)!im
 .chat-compare-card .chat-citations{margin-top:10px}
 @media(max-width:620px){.workspace-model-row{grid-template-columns:1fr}.workspace-model-note{min-height:0}.chat-compare-grid{grid-template-columns:1fr}.academy-workspace-head{align-items:flex-start}}
 
+.academy-chat-entry{width:100%;display:flex;align-items:center;gap:13px;margin:13px 0 2px;padding:13px 16px;border:1px solid #cfe0f5;border-radius:16px;background:linear-gradient(110deg,#f4f8ff,#eef8ff);color:#21364d;text-align:left;box-shadow:0 4px 15px #17365b0b;transition:transform .15s,border-color .15s,box-shadow .15s}
+.academy-chat-entry:hover{transform:translateY(-1px);border-color:#8ebcf0;box-shadow:0 7px 20px #17365b15}
+.academy-chat-entry-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(145deg,#2878e9,#17c6df);color:#06172b;font-size:21px;font-weight:900}
+.academy-chat-entry-copy{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.academy-chat-entry-copy strong{font-size:.94rem;color:#1e3a5b}
+.academy-chat-entry-copy small{font-size:.75rem;color:#5b6e82;line-height:1.35}
+.academy-chat-entry-action{flex:0 0 auto;color:#1768bf;font-weight:850;font-size:.83rem}
+@media(max-width:460px){.academy-chat-entry{gap:9px;padding:11px}.academy-chat-entry-icon{width:37px;height:37px;flex-basis:37px}.academy-chat-entry-copy strong{font-size:.82rem}.academy-chat-entry-copy small{font-size:.68rem}.academy-chat-entry-action{font-size:.75rem}}
+
 </style>
 
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -421,6 +430,11 @@ input:focus,textarea:focus,select:focus{outline:3px solid rgba(21,94,239,.16)!im
    <button type="button" id="academyClearSearch" aria-label="Clear search" title="Clear">×</button>
    <button type="submit" class="search-submit">Search</button>
   </form>
+  <a class="academy-chat-entry" href="/chat.html" aria-label="Open Messages for Academy Learners">
+    <span class="academy-chat-entry-icon" aria-hidden="true">✉</span>
+    <span class="academy-chat-entry-copy"><strong>Messages for Academy Learners</strong><small>Private chats · Public Learner Lounge · Study Groups</small></span>
+    <span class="academy-chat-entry-action">Open chat →</span>
+  </a>
   <label class="search-web-toggle"><input type="checkbox" id="academyWebSearch" checked> Search across the internet (on by default)</label>
   <p class="search-status" id="academySearchStatus" role="status" aria-live="polite"></p>
   <div class="search-shortcuts">
