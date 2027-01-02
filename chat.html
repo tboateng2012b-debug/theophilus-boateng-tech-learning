@@ -125,7 +125,7 @@
 const BUCKET='learner-chat-media';
 const MAX_IMAGE=8*1024*1024,MAX_AUDIO=10*1024*1024,MAX_VIDEO=25*1024*1024;
 const $=id=>document.getElementById(id);
-let supabase=null,user=null,profile=null,activeConversation=null,activePeer=null,pendingFile=null,recorder=null,recordedChunks=[],recordTimer=null,feedChannel=null,presenceChannel=null,onlineLearners=new Set(),directoryCache=[],conversationCache=[];
+let supabase=null,user=null,profile=null,activeConversation=null,activePeer=null,activeConversationMeta={},pendingFile=null,recorder=null,recordedChunks=[],recordTimer=null,feedChannel=null,presenceChannel=null,onlineLearners=new Set(),directoryCache=[],conversationCache=[];
 function toast(message){const el=$('toast');el.textContent=message;el.classList.remove('hidden');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.add('hidden'),4200);}
 function setNotice(message,type){const el=$('serviceNotice');el.textContent=message;el.className='notice'+(type?' '+type:'');}
 function initials(name){return String(name||'L').trim().split(/\s+/).slice(0,2).map(s=>s[0]||'').join('').toUpperCase()||'L';}
@@ -133,6 +133,90 @@ function timeLabel(value){try{return new Date(value).toLocaleTimeString([], {hou
 function makeAvatar(name,online){const a=document.createElement('span');a.className='avatar';a.textContent=initials(name);if(online){a.title='Online now';}return a;}
 function appendSafeText(parent,text){const p=document.createElement('p');p.textContent=text;parent.appendChild(p);}
 function showSignedOut(){window.location.href='/student-login.html?next=%2Fchat.html';}
+function attachChatControls(){
+  if($('chatLayout').dataset.controlsBound==='true')return;
+  $('chatLayout').dataset.controlsBound='true';
+  $('learnerSearch').addEventListener('input',()=>renderDirectory($('learnerSearch').value));
+  $('attachButton').addEventListener('click',()=>$('mediaInput').click());
+  $('mediaInput').addEventListener('change',handleFileChoice);
+  $('removeFile').addEventListener('click',clearPendingFile);
+  $('messageForm').addEventListener('submit',sendMessage);
+  $('recordButton').addEventListener('click',toggleRecording);
+  $('backButton').addEventListener('click',closeConversation);
+  $('blockButton').addEventListener('click',blockCurrentLearner);
+  $('messageText').addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();$('messageForm').requestSubmit();}});
+  document.querySelectorAll('[data-chat-view]').forEach(button=>button.addEventListener('click',()=>switchChatView(button.dataset.chatView)));
+  $('openPublicChatButton').addEventListener('click',openPublicChat);
+  $('createGroupButton').addEventListener('click',openGroupModal);
+  $('closeGroupModal').addEventListener('click',closeGroupModal);
+  $('cancelGroup').addEventListener('click',closeGroupModal);
+  $('groupForm').addEventListener('submit',createGroup);
+  $('groupModal').addEventListener('click',event=>{if(event.target===$('groupModal'))closeGroupModal();});
+}
+
+function switchChatView(view){
+  const valid=['private','public','groups'].includes(view)?view:'private';
+  document.querySelectorAll('[data-chat-view]').forEach(button=>{
+    const active=button.dataset.chatView===valid;
+    button.classList.toggle('active',active);
+    button.setAttribute('aria-selected',String(active));
+  });
+  $('privateChatSection').classList.toggle('hidden',valid!=='private');
+  $('publicChatSection').classList.toggle('hidden',valid!=='public');
+  $('groupChatSection').classList.toggle('hidden',valid!=='groups');
+  if(window.matchMedia('(max-width: 620px)').matches){
+    $('chatLayout').classList.remove('in-conversation');
+    $('conversationView').classList.add('hidden');
+    $('chatPlaceholder').classList.remove('hidden');
+  }
+}
+
+function openGroupModal(){
+  const choices=$('groupMemberChoices');choices.replaceChildren();
+  if(!directoryCache.length){
+    const empty=document.createElement('div');empty.className='empty-list';empty.textContent='No other registered, discoverable learners are available yet.';choices.appendChild(empty);
+  }else{
+    directoryCache.forEach(person=>{
+      const label=document.createElement('label');label.className='group-member-choice';
+      const input=document.createElement('input');input.type='checkbox';input.name='groupMember';input.value=person.user_id;
+      const name=document.createElement('span');name.textContent=person.display_name;
+      const detail=document.createElement('small');detail.textContent='Registered academy learner';name.appendChild(detail);
+      label.append(input,name);choices.appendChild(label);
+    });
+  }
+  $('groupModal').classList.remove('hidden');$('groupTitle').focus();
+}
+function closeGroupModal(){
+  $('groupModal').classList.add('hidden');$('groupForm').reset();
+}
+async function createGroup(event){
+  event.preventDefault();
+  const title=$('groupTitle').value.trim();
+  const memberIds=[...document.querySelectorAll('input[name="groupMember"]:checked')].map(input=>input.value);
+  if(title.length<2||title.length>60){toast('Choose a group name between 2 and 60 characters.');return;}
+  if(!memberIds.length){toast('Choose at least one other learner for your group.');return;}
+  const button=$('submitGroup');button.disabled=true;button.textContent='Creating…';
+  try{
+    const {data,error}=await supabase.rpc('create_group_chat',{p_title:title,p_member_ids:memberIds});
+    if(error)throw error;
+    closeGroupModal();await loadChats();switchChatView('groups');
+    const created=conversationCache.find(chat=>chat.id===data);
+    if(created)await openConversation(created.id,created.peer,{isGroup:true,isPublic:false,title:created.title});
+    toast('Your group has been created. Invited learners can now find it in Groups.');
+  }catch(error){toast(error.message||'The group could not be created.');}
+  finally{button.disabled=false;button.textContent='Create group';}
+}
+async function openPublicChat(){
+  const button=$('openPublicChatButton');button.disabled=true;button.querySelector('small').textContent='Joining public room…';
+  try{
+    const {data,error}=await supabase.rpc('join_public_chat');
+    if(error)throw error;
+    await loadChats();switchChatView('public');
+    await openConversation(data,{user_id:null,display_name:'Public Learner Lounge'},{isGroup:true,isPublic:true,title:'Public Learner Lounge'});
+  }catch(error){toast(error.message||'The public learner room is not ready yet. The site owner may need to apply the chat database setup.');}
+  finally{button.disabled=false;button.querySelector('small').textContent='Open chat for registered academy learners';}
+}
+
 async function init(){
   $('signOutButton').addEventListener('click',async()=>{if(supabase)await supabase.auth.signOut();showSignedOut();});
   try{
@@ -152,15 +236,7 @@ async function init(){
     $('profileForm').addEventListener('submit',saveProfile);
     if(!profile){$('profileSetup').classList.remove('hidden');$('chatLayout').classList.add('hidden');return;}
     $('profileSetup').classList.add('hidden');$('chatLayout').classList.remove('hidden');
-    $('learnerSearch').addEventListener('input',()=>renderDirectory($('learnerSearch').value));
-    $('attachButton').addEventListener('click',()=>$('mediaInput').click());
-    $('mediaInput').addEventListener('change',handleFileChoice);
-    $('removeFile').addEventListener('click',clearPendingFile);
-    $('messageForm').addEventListener('submit',sendMessage);
-    $('recordButton').addEventListener('click',toggleRecording);
-    $('backButton').addEventListener('click',closeConversation);
-    $('blockButton').addEventListener('click',blockCurrentLearner);
-    $('messageText').addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();$('messageForm').requestSubmit();}});
+    attachChatControls();
     await Promise.all([loadDirectory(),loadChats()]);
     connectRealtime();
   }catch(error){setNotice(error.message||'The learner chat service could not start.', 'bad');$('signOutButton').classList.add('hidden');}
@@ -174,6 +250,7 @@ async function saveProfile(event){
     const {data,error}=await supabase.from('chat_profiles').upsert({user_id:user.id,display_name:displayName,is_discoverable:$('discoverable').checked,updated_at:new Date().toISOString()},{onConflict:'user_id'}).select('user_id,display_name,is_discoverable').single();
     if(error)throw error;profile=data;$('profileSetup').classList.add('hidden');$('chatLayout').classList.remove('hidden');
     $('profileForm').removeEventListener('submit',saveProfile);
+    attachChatControls();
     await Promise.all([loadDirectory(),loadChats()]);connectRealtime();
   }catch(error){toast(error.message||'Your profile could not be saved.');}finally{button.disabled=false;}
 }
@@ -197,39 +274,57 @@ async function loadDirectory(){
   if(error)throw error;directoryCache=data||[];renderDirectory($('learnerSearch').value);
 }
 async function loadChats(){
-  const list=$('conversationList');
   const {data:members,error:memberError}=await supabase.from('chat_members').select('conversation_id,last_read_at').eq('user_id',user.id);
   if(memberError)throw memberError;
-  const ids=(members||[]).map(x=>x.conversation_id);
+  const ids=[...new Set((members||[]).map(x=>x.conversation_id))];
   if(!ids.length){conversationCache=[];renderChats();return;}
   const [conversations,otherMembers,messages]=await Promise.all([
-    supabase.from('chat_conversations').select('id,title,is_group,updated_at').in('id',ids),
+    supabase.from('chat_conversations').select('id,title,is_group,is_public,updated_at').in('id',ids),
     supabase.from('chat_members').select('conversation_id,user_id').in('conversation_id',ids).neq('user_id',user.id),
-    supabase.from('chat_messages').select('conversation_id,body,attachment_kind,created_at,sender_id').in('conversation_id',ids).order('created_at',{ascending:false}).limit(Math.min(100,ids.length*10))
+    supabase.from('chat_messages').select('conversation_id,body,attachment_kind,created_at,sender_id').in('conversation_id',ids).order('created_at',{ascending:false}).limit(Math.min(200,ids.length*12))
   ]);
   if(conversations.error)throw conversations.error;if(otherMembers.error)throw otherMembers.error;if(messages.error)throw messages.error;
   const peerIds=[...new Set((otherMembers.data||[]).map(x=>x.user_id))];
   const profiles=peerIds.length?await supabase.from('chat_profiles').select('user_id,display_name').in('user_id',peerIds):{data:[],error:null};
   if(profiles.error)throw profiles.error;
   const profileMap=new Map((profiles.data||[]).map(p=>[p.user_id,p]));
-  const peerMap=new Map((otherMembers.data||[]).map(m=>[m.conversation_id,profileMap.get(m.user_id)]));
-  const latest=new Map();(messages.data||[]).forEach(m=>{if(!latest.has(m.conversation_id))latest.set(m.conversation_id,m);});
-  conversationCache=(conversations.data||[]).map(c=>({id:c.id,updated_at:c.updated_at,peer:peerMap.get(c.id),last:latest.get(c.id)})).filter(c=>c.peer).sort((a,b)=>new Date(b.updated_at)-new Date(a.updated_at));
+  const othersByConversation=new Map();
+  (otherMembers.data||[]).forEach(member=>{
+    if(!othersByConversation.has(member.conversation_id))othersByConversation.set(member.conversation_id,[]);
+    const person=profileMap.get(member.user_id);if(person)othersByConversation.get(member.conversation_id).push(person);
+  });
+  const latest=new Map();(messages.data||[]).forEach(message=>{if(!latest.has(message.conversation_id))latest.set(message.conversation_id,message);});
+  conversationCache=(conversations.data||[]).map(conversation=>{
+    const others=othersByConversation.get(conversation.id)||[];
+    const peer=conversation.is_public
+      ? {user_id:null,display_name:conversation.title||'Public Learner Lounge'}
+      : conversation.is_group
+        ? {user_id:null,display_name:conversation.title||'Group chat',memberCount:others.length+1}
+        : (others[0]||{user_id:null,display_name:'Learner'});
+    return {...conversation,peer,last:latest.get(conversation.id)};
+  }).sort((a,b)=>new Date(b.updated_at)-new Date(a.updated_at));
   renderChats();
 }
-function renderChats(){
-  const list=$('conversationList');list.replaceChildren();
-  if(!conversationCache.length){const empty=document.createElement('div');empty.className='empty-list';empty.textContent='No conversations yet. Choose a learner below to say hello.';list.appendChild(empty);return;}
-  conversationCache.forEach(chat=>{
+function renderChatRows(container,chats,kind){
+  const list=$(container);list.replaceChildren();
+  if(!chats.length){const empty=document.createElement('div');empty.className='empty-list';empty.textContent=kind==='groups'?'No groups yet. Create a group and invite learners.':'No private chats yet. Choose a learner below to start one.';list.appendChild(empty);return;}
+  chats.forEach(chat=>{
     const button=document.createElement('button');button.type='button';button.className='chat-row'+(activeConversation===chat.id?' active':'');
-    const avatar=makeAvatar(chat.peer.display_name,onlineLearners.has(chat.peer.user_id));
+    const avatar=makeAvatar(chat.peer.display_name,chat.peer.user_id?onlineLearners.has(chat.peer.user_id):false);
+    if(chat.is_group||chat.is_public){avatar.textContent=chat.is_public?'#':'G';avatar.style.borderRadius='12px';}
     const main=document.createElement('span');main.className='chat-main';
     const name=document.createElement('span');name.className='chat-name';name.textContent=chat.peer.display_name;
     const preview=document.createElement('span');preview.className='chat-preview';
-    preview.textContent=chat.last?(chat.last.body||('Sent a '+chat.last.attachment_kind)):'Start a conversation';
-    const dot=document.createElement('span');dot.className='online-dot'+(onlineLearners.has(chat.peer.user_id)?' on':'');
-    main.append(name,preview);button.append(avatar,main,dot);button.addEventListener('click',()=>openConversation(chat.id,chat.peer));list.appendChild(button);
+    preview.textContent=chat.last?(chat.last.body||('Sent a '+chat.last.attachment_kind)):(chat.is_public?'Shared with academy learners':chat.is_group?'Group conversation':'Start a conversation');
+    const dot=document.createElement('span');dot.className='online-dot'+(chat.peer.user_id&&onlineLearners.has(chat.peer.user_id)?' on':'');
+    main.append(name,preview);button.append(avatar,main,dot);
+    button.addEventListener('click',()=>openConversation(chat.id,chat.peer,{isGroup:chat.is_group,isPublic:chat.is_public,title:chat.title}));
+    list.appendChild(button);
   });
+}
+function renderChats(){
+  renderChatRows('conversationList',conversationCache.filter(chat=>!chat.is_group&&!chat.is_public),'private');
+  renderChatRows('groupConversationList',conversationCache.filter(chat=>chat.is_group&&!chat.is_public),'groups');
 }
 async function startChatWith(person){
   try{
@@ -239,22 +334,25 @@ async function startChatWith(person){
     await openConversation(data,person);
   }catch(error){toast(error.message||'Could not open a conversation with this learner.');}
 }
-async function openConversation(id,peer){
-  activeConversation=id;activePeer=peer;
+async function openConversation(id,peer,options={}){
+  activeConversation=id;activePeer=peer;activeConversationMeta=options;
   $('chatLayout').classList.add('in-conversation');$('chatPlaceholder').classList.add('hidden');$('conversationView').classList.remove('hidden');
-  $('peerName').textContent=peer.display_name;$('peerAvatar').textContent=initials(peer.display_name);
-  $('peerStatus').textContent=onlineLearners.has(peer.user_id)?'Online now':'Private conversation';
+  $('peerName').textContent=options.title||peer.display_name;
+  $('peerAvatar').textContent=options.isPublic?'#':(options.isGroup?'G':initials(peer.display_name));
+  $('peerAvatar').style.borderRadius=options.isGroup||options.isPublic?'12px':'50%';
+  $('peerStatus').textContent=options.isPublic?'Public room · registered learners':options.isGroup?'Private group · '+(peer.memberCount||'several')+' members':(peer.user_id&&onlineLearners.has(peer.user_id)?'Online now':'Private conversation');
+  $('blockButton').classList.toggle('hidden',!!options.isGroup||!!options.isPublic);
   $('messageList').replaceChildren();const loading=document.createElement('div');loading.className='empty-list';loading.textContent='Loading messages…';$('messageList').appendChild(loading);
   renderChats();
   const {data,error}=await supabase.from('chat_messages').select('id,conversation_id,sender_id,body,attachment_path,attachment_kind,mime_type,file_size,created_at').eq('conversation_id',id).order('created_at',{ascending:true}).limit(100);
   if(error){toast(error.message||'Could not load this conversation.');return;}
   $('messageList').replaceChildren();
-  if(!data.length){const empty=document.createElement('div');empty.className='day-label';empty.textContent='This is the beginning of your conversation. Say hello!';$('messageList').appendChild(empty);}
+  if(!data.length){const empty=document.createElement('div');empty.className='day-label';empty.textContent=options.isPublic?'Be welcoming. This public conversation is visible to registered learners.':options.isGroup?'Your group is ready. Send the first message!':'This is the beginning of your private conversation. Say hello!';$('messageList').appendChild(empty);}
   for(const message of data)await renderMessage(message);
   $('messageList').scrollTop=$('messageList').scrollHeight;await markRead(id);
 }
 function closeConversation(){
-  activeConversation=null;activePeer=null;$('chatLayout').classList.remove('in-conversation');
+  activeConversation=null;activePeer=null;activeConversationMeta={};$('chatLayout').classList.remove('in-conversation');
   $('conversationView').classList.add('hidden');$('chatPlaceholder').classList.remove('hidden');renderChats();
 }
 async function markRead(id){
@@ -359,7 +457,7 @@ async function toggleRecording(){
   }catch(error){toast('Microphone permission is needed to record a voice note.');}
 }
 async function blockCurrentLearner(){
-  if(!activePeer)return;
+  if(!activePeer||activeConversationMeta.isGroup||activeConversationMeta.isPublic||!activePeer.user_id)return;
   if(!confirm('Block '+activePeer.display_name+'? They will not be able to start a new chat with you.'))return;
   const {error}=await supabase.from('chat_blocks').insert({blocker_id:user.id,blocked_id:activePeer.user_id});
   if(error){toast(error.message||'This learner could not be blocked.');return;}
