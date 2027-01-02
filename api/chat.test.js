@@ -252,3 +252,36 @@ for (const failure of [
     }
   });
 }
+
+test("routes Website Builder mode to OpenAI and requests a complete HTML document", async () => {
+  const restore = setEnv({
+    ALLOWED_ORIGIN: "https://academy.test",
+    OPENAI_API_KEY: "test-openai-key",
+    OPENAI_MODEL: "gpt-6.2-sol"
+  });
+  const originalFetch = global.fetch;
+  let sent;
+  global.fetch = async (url, options) => {
+    assert.equal(url, "https://api.openai.com/v1/responses");
+    sent = JSON.parse(options.body);
+    return { ok: true, status: 200, json: async () => ({
+      output: [{ content: [{ type: "output_text", text: "Plan: a responsive page.\n\n```html\n<!doctype html><html><head><title>Test</title></head><body><h1>Hello</h1></body></html>\n```" }] }]
+    }) };
+  };
+  try {
+    const res = responseRecorder();
+    await handler(request({
+      tutorMode: "website_builder",
+      messages: [{ role: "user", content: "Build a simple school portfolio website." }]
+    }), res);
+    assert.equal(res.code, 200);
+    assert.equal(sent.model, "gpt-6.2-sol");
+    assert.equal(sent.max_output_tokens, 5000);
+    assert.match(sent.instructions, /Website Builder/);
+    assert.match(sent.instructions, /fenced code block labelled html/);
+    assert.match(res.payload.answer, /<!doctype html>/i);
+  } finally {
+    global.fetch = originalFetch;
+    restore();
+  }
+});
