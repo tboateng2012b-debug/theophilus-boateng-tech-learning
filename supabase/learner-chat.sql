@@ -13,14 +13,22 @@ create table if not exists public.chat_profiles (
 
 create table if not exists public.chat_conversations (
   id uuid primary key default gen_random_uuid(),
-  created_by uuid not null references auth.users(id) on delete cascade,
+  created_by uuid references auth.users(id) on delete cascade,
   is_group boolean not null default false,
+  is_public boolean not null default false,
   title text,
   direct_pair_key text unique,
+  public_key text,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
   constraint chat_group_title check (not is_group or (title is not null and char_length(title) between 2 and 60))
 );
+-- Keep existing deployments compatible when this migration is applied after private chat.
+alter table public.chat_conversations alter column created_by drop not null;
+alter table public.chat_conversations add column if not exists is_public boolean not null default false;
+alter table public.chat_conversations add column if not exists public_key text;
+create unique index if not exists chat_conversations_public_key_uidx
+  on public.chat_conversations(public_key) where public_key is not null;
 
 create table if not exists public.chat_members (
   conversation_id uuid not null references public.chat_conversations(id) on delete cascade,
@@ -68,9 +76,17 @@ security definer
 set search_path = public, auth
 as $$
   select exists (
-    select 1 from public.chat_members m
-    where m.conversation_id = p_conversation_id
-      and m.user_id = p_user_id
+    select 1
+    from public.chat_conversations c
+    where c.id = p_conversation_id
+      and (
+        c.is_public = true
+        or exists (
+          select 1 from public.chat_members m
+          where m.conversation_id = c.id
+            and m.user_id = p_user_id
+        )
+      )
   );
 $$;
 
@@ -99,21 +115,123 @@ language sql
 stable
 security definer
 set search_path = public, auth
-as $
-  select public.chat_is_member(p_conversation_id, p_user_id)
-    and not exists (
-      select 1
-      from public.chat_members other_member
-      join public.chat_blocks b
-        on (b.blocker_id = p_user_id and b.blocked_id = other_member.user_id)
-        or (b.blocker_id = other_member.user_id and b.blocked_id = p_user_id)
-      where other_member.conversation_id = p_conversation_id
-        and other_member.user_id <> p_user_id
-    );
-$;
+as $$
+  select exists (
+    select 1
+    from public.chat_conversations c
+    where c.id = p_conversation_id
+      and public.chat_is_member(c.id, p_user_id)
+      and (
+        c.is_group = true
+        or c.is_public = true
+        or not exists (
+          select 1
+          from public.chat_members other_member
+          join public.chat_blocks b
+            on (b.blocker_id = p_user_id and b.blocked_id = other_member.user_id)
+            or (b.blocker_id = other_member.user_id and b.blocked_id = p_user_id)
+          where other_member.conversation_id = c.id
+            and other_member.user_id <> p_user_id
+        )
+      )
+  );
+$$;
 
 revoke all on function public.chat_can_message(uuid, uuid) from public;
 grant execute on function public.chat_can_message(uuid, uuid) to authenticated;
+
+create or replace function public.join_public_chat()
+returns uuid
+language plpgsql
+security definer
+set search_path = public, auth
+as $$
+declare
+  v_me uuid := auth.uid();
+  v_conversation_id uuid;
+begin
+  if v_me is null then
+    raise exception 'Sign in before joining the public learner chat.';
+  end if;
+
+  select id into v_conversation_id
+  from public.chat_conversations
+  where public_key = 'academy-public-lounge'
+    and is_public = true
+  limit 1;
+
+  if v_conversation_id is null then
+    raise exception 'The Public Learner Lounge has not been created. The site owner must apply the learner chat database setup.';
+  end if;
+
+  insert into public.chat_members(conversation_id, user_id)
+  values (v_conversation_id, v_me)
+  on conflict (conversation_id, user_id) do nothing;
+
+  return v_conversation_id;
+end;
+$$;
+
+revoke all on function public.join_public_chat() from public;
+grant execute on function public.join_public_chat() to authenticated;
+
+create or replace function public.create_group_chat(p_title text, p_member_ids uuid[])
+returns uuid
+language plpgsql
+security definer
+set search_path = public, auth
+as $$
+declare
+  v_me uuid := auth.uid();
+  v_title text := trim(coalesce(p_title, ''));
+  v_member_ids uuid[];
+  v_conversation_id uuid;
+  v_requested_count integer;
+  v_valid_count integer;
+begin
+  if v_me is null then
+    raise exception 'Sign in before creating a group.';
+  end if;
+  if char_length(v_title) < 2 or char_length(v_title) > 60 then
+    raise exception 'Group name must be between 2 and 60 characters.';
+  end if;
+
+  select coalesce(array_agg(distinct x), array[]::uuid[])
+  into v_member_ids
+  from unnest(coalesce(p_member_ids, array[]::uuid[])) as x
+  where x is not null and x <> v_me;
+
+  v_requested_count := cardinality(v_member_ids);
+  if v_requested_count < 1 or v_requested_count > 49 then
+    raise exception 'Choose between 1 and 49 other registered learners for your group.';
+  end if;
+
+  select count(*) into v_valid_count
+  from public.chat_profiles p
+  where p.user_id = any(v_member_ids)
+    and p.is_discoverable = true
+    and not public.chat_is_blocked(v_me, p.user_id);
+
+  if v_valid_count <> v_requested_count then
+    raise exception 'One or more selected learners are unavailable. Refresh the learner directory and try again.';
+  end if;
+
+  insert into public.chat_conversations(created_by, is_group, is_public, title)
+  values (v_me, true, false, v_title)
+  returning id into v_conversation_id;
+
+  insert into public.chat_members(conversation_id, user_id)
+  values (v_conversation_id, v_me);
+
+  insert into public.chat_members(conversation_id, user_id)
+  select v_conversation_id, unnest(v_member_ids);
+
+  return v_conversation_id;
+end;
+$$;
+
+revoke all on function public.create_group_chat(text, uuid[]) from public;
+grant execute on function public.create_group_chat(text, uuid[]) to authenticated;
 
 create or replace function public.start_direct_chat(p_target_user_id uuid)
 returns uuid
@@ -165,6 +283,11 @@ $$;
 
 revoke all on function public.start_direct_chat(uuid) from public;
 grant execute on function public.start_direct_chat(uuid) to authenticated;
+
+-- A single public room for all authenticated academy learners.
+insert into public.chat_conversations(created_by, is_group, is_public, title, public_key)
+values (null, true, true, 'Public Learner Lounge', 'academy-public-lounge')
+on conflict (public_key) where public_key is not null do nothing;
 
 create or replace function public.chat_touch_conversation()
 returns trigger
