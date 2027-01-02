@@ -1,6 +1,6 @@
 # Academy AI Tutor: deployment and feature guide
 
-The homepage chat interface and Vercel API endpoint are prepared to connect the academy to an OpenAI model through the Responses API. This does not train a new foundation model. It gives learners an AI tutor powered by an existing model, guided by academy-specific teaching and safety instructions.
+The homepage chat interface and Vercel API endpoint connect the academy to existing OpenAI and Google Gemini models through their APIs. This does not train a new foundation model. It gives learners an AI tutor guided by academy-specific teaching and safety instructions. The public readiness endpoint reports whether provider keys are configured; it never exposes key contents.
 
 ## Features prepared
 
@@ -8,8 +8,7 @@ The homepage chat interface and Vercel API endpoint are prepared to connect the 
 - The tutor can answer general learning questions and teach cybersecurity, networking, Windows, Linux, AI literacy, defensive security and incident response.
 - Its teaching instructions encourage beginner-friendly explanations, examples, step-by-step lessons, knowledge checks and recaps.
 - Conversation context is sent with each request to support multi-turn chat.
-- Default model: `gpt-6.3-astra` with medium reasoning effort, a current flagship reasoning model recommended for demanding reasoning, coding and research tasks.
-- Optional lower-cost configuration: `gpt-6.1-terra`. Confirm model access and current API pricing in your OpenAI project before selecting it.
+- Default OpenAI model in the current API route: `gpt-6.2-sol` with medium reasoning effort. The OpenAI model catalogue documents this model for everyday work and agentic coding. Confirm current API pricing and project access before changing the model.
 - Model availability depends on the OpenAI API project and billing configuration.
 
 ### 2. Conversation memory
@@ -32,7 +31,15 @@ The homepage chat interface and Vercel API endpoint are prepared to connect the 
 - Do not upload passwords, API keys, personal records, private authentication logs, confidential employer data or other sensitive content.
 - Uploaded documents are untrusted input. The tutor must not execute code, macros or instructions embedded in documents.
 
-### 5. Cybersecurity teaching
+### 5. Website Builder
+- Learners can select **Website Builder** or press **Build a website** in the tutor workspace.
+- The AI is asked to return one complete, self-contained HTML page with embedded CSS and small vanilla JavaScript.
+- When the answer contains a complete HTML code block, the page displays it in a sandboxed iframe and offers a downloadable `.html` file.
+- The preview sandbox has scripts enabled only inside the isolated frame, without same-origin access; its Content Security Policy blocks network connections and form submissions.
+- This creates a downloadable front-end prototype. It does not publish to Vercel, write to GitHub, create a database, implement real account sign-in, or configure payment services. Those require separate owner-approved setup and review.
+- Website Builder requires a connected live AI provider; the free built-in prepared-notes mode does not generate websites.
+
+### 6. Cybersecurity teaching
 - The tutor is instructed to teach beginners with definitions, examples, small steps, safe practice, knowledge checks and recaps.
 - Topics include networking, Windows, Linux, account protection, security awareness, defensive log analysis, incident response and AI safety.
 - It is restricted to lawful, defensive and explicitly authorized learning. It must not provide operational help for fraud, phishing, credential theft, malware, evasion or unauthorized intrusion.
@@ -47,7 +54,7 @@ GitHub Pages only hosts static files. It cannot execute `api/chat.js`. Deploy th
 4. In Vercel Project Settings → Environment Variables, add:
    - `OPENAI_API_KEY`: your private OpenAI API key
    - `ALLOWED_ORIGIN`: the exact public origin of the Vercel website, for example `https://your-project.vercel.app` (no trailing slash)
-   - `OPENAI_MODEL`: `gpt-6.3-astra` for the strongest reasoning configuration described here, or `gpt-6.1-terra` for a lower-cost alternative
+   - `OPENAI_MODEL`: `gpt-6.2-sol` (the current API route default); review the official model catalogue before changing it
    - `OPENAI_REASONING_EFFORT`: `medium` to start; consider `high` for harder tutoring questions if the additional latency and cost are acceptable
 5. Redeploy after adding or changing environment variables.
 6. Open the Vercel website, visit **AI Tutor**, and test a harmless question such as: “Explain multi-factor authentication to a beginner.”
@@ -83,4 +90,4 @@ Important limitations before public student access:
 - [Web search tool](https://developers.openai.com/api/docs/guides/tools-web-search)
 - [File input guide](https://developers.openai.com/api/docs/guides/pdf-files)
 
-This is an integration starter. The live tutor still requires a Vercel deployment, a valid API key stored only as a server-side environment variable, correct allowed-origin configuration, API billing and further production security work.
+The live tutor uses server-side API keys configured in Vercel. Provider API usage may incur charges under the owner's existing AI-provider account. Do not expose keys in the browser or GitHub. Keep rate limits, spending alerts and abuse monitoring in place before broad public use.
